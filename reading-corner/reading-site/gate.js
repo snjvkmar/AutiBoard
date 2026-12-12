@@ -10,37 +10,6 @@
   var PASS_HASH = "23v3szjxkw4";            // hash of the password (lower-case), not the password itself
   var KEY = "rc.unlocked";
 
-  /* ---------- offline app (PWA): register the service worker on every page ---------- */
-  var SELF = document.currentScript && document.currentScript.src;
-  if ("serviceWorker" in navigator && SELF && (location.protocol === "https:" || location.hostname === "localhost")) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register(new URL("sw.js", SELF).href).then(function (reg) {
-        function offer(w) {                     // a new version is ready: ask before switching
-          if (!w || !navigator.serviceWorker.controller || document.getElementById("sw-update")) return;
-          var no = false; try { no = localStorage.getItem("rc.lang2") === "no"; } catch (e) {}
-          var b = document.createElement("button");
-          b.id = "sw-update"; b.type = "button";
-          b.textContent = no ? "Ny versjon klar. Trykk for å oppdatere" : "Update available. Tap to reload";
-          b.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99998;" +
-            "border:0;border-radius:999px;padding:12px 20px;min-height:48px;background:#2E3A44;color:#fff;" +
-            "font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer";
-          b.addEventListener("click", function () { w.postMessage("SKIP_WAITING"); });
-          document.body.appendChild(b);
-        }
-        if (reg.waiting) offer(reg.waiting);
-        reg.addEventListener("updatefound", function () {
-          var w = reg.installing;
-          if (w) w.addEventListener("statechange", function () { if (w.state === "installed") offer(w); });
-        });
-      }).catch(function () {});
-      var reloading = false;
-      navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (reloading || !document.getElementById("sw-update")) return;
-        reloading = true; location.reload();
-      });
-    });
-  }
-
   function hash(str) {                   // small non-reversible-looking hash (cyrb53)
     var h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7;
     for (var i = 0, ch; i < str.length; i++) {
@@ -67,7 +36,7 @@
   var NO = false; try { NO = localStorage.getItem("rc.lang2") === "no"; } catch (e) {}
   var START_NO = NO;
   var T = {
-    title: ["AutiBoard", "AutiBoard"], ask: ["Enter the family password", "Skriv inn familiepassordet"],
+    title: ["My Reading Corner", "Min lesekrok"], ask: ["Enter the family password", "Skriv inn familiepassordet"],
     open: ["Open", "Åpne"], err: ["That's not right. Try again.", "Det var feil. Prøv igjen."], lang: ["Language", "Språk"]
   };
   function t(k) { return T[k][NO ? 1 : 0]; }
@@ -123,7 +92,6 @@
       e.preventDefault();
       if (hash(input.value.trim().toLowerCase()) === PASS_HASH) {
         set(PASS_HASH);
-        try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}  // ask the browser to keep saved settings
         if (NO !== START_NO || ASK) {                 // re-open the page in the chosen language
           location.replace(location.pathname + location.hash); return;
         }

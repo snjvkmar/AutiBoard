@@ -1,4 +1,4 @@
-# AutiBoard: setup guide
+# My Reading Corner: setup guide
 
 **Total cost: about US$10.50 a year (around ₹900) for a .com domain. Hosting is free.**
 
@@ -13,27 +13,17 @@
 
 ---
 
-## 1. Put the site online (free, deploys from GitHub)
+## 1. Put the site online (free, about 10 minutes)
 
-Every push to `main` deploys the site, and every other branch gets its own preview URL to test on the tablet first.
+1. Unzip `reading-corner.zip`. You get a folder called `reading-site` containing `index.html`, `stories.js`, `app.js`, `styles.css`, `sw.js`, `manifest.json`, `icons/` and `images/`.
+2. Go to **dash.cloudflare.com** and sign up for a free account.
+3. In the left menu, open **Compute (Workers) → Workers & Pages** and click **Create**.
+4. Choose the **Pages** tab, then **Upload assets** (sometimes shown as "Drag and drop your files").
+5. Project name: `reading-corner` (this becomes `reading-corner.pages.dev`; if the name is taken, add a suffix, for example `reading-corner-ash`).
+6. Drag the **`reading-site` folder** (not the zip) onto the upload box, then click **Deploy site**.
+7. Open `https://reading-corner.pages.dev` on the tablet. The site is live at this point, even before you buy a domain.
 
-1. Go to **dash.cloudflare.com** → **Compute (Workers) → Workers & Pages** → **Create** → **Pages** tab → **Import an existing Git repository**.
-2. Connect GitHub and pick the `AutiBoard` repository.
-3. Build settings:
-   - Production branch: `main`
-   - Framework preset: `None`
-   - Build command: `python3 reading-corner/tools/build_sw.py`
-   - Build output directory: `reading-corner/reading-site`
-   - Root directory: leave empty
-4. Click **Save and Deploy**. The site appears at `https://<project-name>.pages.dev`.
-
-The build command stamps `sw.js` with the commit id and the list of app files, so each release gets a fresh offline cache and the app shows "Update available. Tap to reload".
-
-> A project made with drag-and-drop (Direct Upload) cannot be switched to Git. Make a new Git project as above, check it works, then move your custom domain to it (**Custom domains** tab) and delete the old project.
-
-To test locally: `cd reading-corner/reading-site && python3 -m http.server 8000`, then open `http://localhost:8000`. After changing files, run `python3 reading-corner/tools/build_sw.py` if you want to test offline mode.
-
----
+> Cloudflare renames menu items now and then. If a label is different, look for "Pages" and "Upload assets / Direct Upload".
 
 ## 2. Buy the domain (about $10.44/yr)
 

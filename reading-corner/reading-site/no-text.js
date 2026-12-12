@@ -2,6 +2,7 @@
    Left side = the English text in stories.js, right side = Norsk.
    To change a translation, edit the right side. */
 window.NO_TEXT = {
+  "My Reading Corner": "Min lesekrok",
   "CoComelon": "CoComelon",
   "Two-Letter Blends": "Bokstavlyder", "10 pairs": "10 par",
   "Counting": "Telling", "2 games": "2 spill", "3 games": "3 spill",

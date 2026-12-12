@@ -356,5 +356,8 @@
   if (startId && STORIES.some(function (s) { return s.id === startId; })) openStory(startId, 0);
   else renderLibrary();
 
-  // offline support is registered by gate.js on every page
+  // works offline after the first visit
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
 })();
