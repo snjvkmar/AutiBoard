@@ -549,6 +549,9 @@
     who.appendChild(el("h2", "", name));
     if (ME && ME.email) who.appendChild(el("p", "g-muted", ME.email));
     m.appendChild(who);
+    var out = el("p", "s-signout"), so = el("a", "", L("Sign out", "Logg ut"));
+    so.href = "/cdn-cgi/access/logout";                 // ends the Cloudflare Access sign-in on this device
+    out.appendChild(so); m.appendChild(out);
     var chips = el("div", "s-chips");
     secs.slice(1).forEach(function (x) {
       var b = el("button", "s-chip", x[3]); b.type = "button";
@@ -575,7 +578,10 @@
     var c = card(m, L("Account and people", "Konto og personer"),
       can("managePeople") ? L("Invite the other parent or a caregiver, and choose what they can see.", "Inviter den andre forelderen eller en omsorgsperson, og velg hva de kan se.")
         : L("Your account, consent and data.", "Kontoen din, samtykke og data."));
-    linkBtn(c, "account", L("Open account", "Åpne konto"), true);
+    var r = el("div", "g-row");
+    linkBtn(r, "account", L("Open account", "Åpne konto"), true);
+    linkBtn(r, "/cdn-cgi/access/logout", L("Sign out", "Logg ut"), true);
+    c.appendChild(r);
   }
   function setCheckins(m) {
     var c = card(m, L("Check-in rhythm", "Hvor ofte kartlegging"), L("How often AutiBoard suggests a check-in.", "Hvor ofte AutiBoard foreslår en kartlegging."));
