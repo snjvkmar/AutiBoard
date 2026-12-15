@@ -23,7 +23,7 @@
   "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "autiboard-photos", "jurisdiction": "eu" }],
   "vars": {
     "ACCESS_TEAM": "withered-cloud-536d.cloudflareaccess.com",   // Zero Trust > Settings > Team domain
-    "ACCESS_AUD": "1f0ac582261ab57c7f307bec28f0fd9c321716e5590644466c93d3fa468be038",               // Access > Applications > AutiBoard > Overview > Application Audience (AUD) Tag
+    "ACCESS_AUD": "4388bc60a98d124d6d2543c28a992c8412306c1eff4900fbc8ba9a3a73a61e6c",               // Access > Applications > AutiBoard > Overview > Application Audience (AUD) Tag
     "ADMIN_EMAILS": "snjvkmar@gmail.com"                // site admins (comma-separated): invite new families; see ACCOUNTS-SETUP.md
   },
   "observability": { "enabled": true }
