@@ -356,6 +356,7 @@ body.mode-child #grown { display: none !important; }
 .s-avatar { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center;
   background: var(--accent); color: var(--accent-ink); font-size: 2.6rem; font-weight: 700; }
 .s-who h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 4px; }
+.s-signout { text-align: center; margin: -16px 0 20px; font-weight: 700; }
 .s-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 24px; }
 .s-chip { font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
 .s-chip:hover { border-color: var(--ink-soft); }
