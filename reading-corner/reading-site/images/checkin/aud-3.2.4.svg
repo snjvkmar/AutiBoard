@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="200" width="400" height="100" fill="#EFE6DC"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Card 1: Mom / Caregiver (Selected) -->
+  <rect x="44" y="78" width="94" height="136" rx="12" fill="#F9DCD5" stroke="#A84A32" stroke-width="2"/>
+  <circle cx="91" cy="126" r="18" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+  <path d="M72 132 C70 110, 86 102, 102 110 C110 114, 112 124, 108 132 C100 118, 82 118, 72 132 Z" fill="#7A5A4A"/>
+  <path d="M64 196 C66 168, 116 168, 118 196 Z" fill="#B87B64"/>
+
+  <!-- Card 2: Dad / Teacher -->
+  <rect x="153" y="78" width="94" height="136" rx="12" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+  <circle cx="200" cy="126" r="18" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+  <path d="M182 122 C184 106, 216 106, 218 122 C210 114, 190 114, 182 122 Z" fill="#5F4336"/>
+  <path d="M173 196 C175 168, 225 168, 227 196 Z" fill="#8FA695"/>
+
+  <!-- Card 3: Peer -->
+  <rect x="262" y="78" width="94" height="136" rx="12" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+  <circle cx="309" cy="130" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+  <path d="M294 126 C296 112, 322 112, 324 126 Z" fill="#B88E68"/>
+  <path d="M286 196 C288 172, 330 172, 332 196 Z" fill="#E6C59E"/>
+
+  <!-- Child's hand pointing to Card 1 -->
+  <path d="M108 264 L93 186" stroke="#F0CBB5" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="92" cy="182" r="7" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+</svg>

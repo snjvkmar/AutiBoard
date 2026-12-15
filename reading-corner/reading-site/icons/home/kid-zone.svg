@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <rect width="240" height="240" rx="24" fill="#F5F3F0"/>
+  <!-- Picture activity card -->
+  <g transform="rotate(-7 64 124)">
+    <rect x="28" y="68" width="72" height="104" rx="10" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="2"/>
+    <!-- House illustration on card -->
+    <polygon points="64,92 44,112 84,112" fill="#A84A32"/>
+    <rect x="49" y="112" width="30" height="28" rx="3" fill="#87B59F"/>
+    <rect x="59" y="124" width="10" height="16" rx="2" fill="#5F1503"/>
+  </g>
+  <!-- Wooden blocks -->
+  <!-- Terracotta triangle -->
+  <polygon points="134,74 116,104 152,104" fill="#BD5A40" stroke="#A84A32" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Sage square -->
+  <rect x="160" y="74" width="28" height="28" rx="4" fill="#87B59F" stroke="#6D9A85" stroke-width="2"/>
+  <!-- Warm sand square -->
+  <rect x="196" y="74" width="24" height="28" rx="4" fill="#E6C59E" stroke="#C9A378" stroke-width="2"/>
+  <!-- Long wooden plank -->
+  <rect x="122" y="114" width="66" height="22" rx="4" fill="#E2B98B" stroke="#C59867" stroke-width="2"/>
+  <!-- Blue-slate cylinder -->
+  <rect x="196" y="114" width="22" height="24" rx="6" fill="#7D9BAE" stroke="#5F7E91" stroke-width="2"/>
+  <!-- Half-circle arch -->
+  <path d="M126 168 A20 20 0 0 1 166 168 Z" fill="#6D9A85" stroke="#54806C" stroke-width="2"/>
+  <!-- Low sage arch -->
+  <path d="M174 168 A20 20 0 0 1 214 168 Z" fill="#9EB5AA" stroke="#7E998C" stroke-width="2"/>
+</svg>

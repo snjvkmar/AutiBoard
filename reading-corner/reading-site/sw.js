@@ -1,10 +1,11 @@
 /* AutiBoard service worker.
    - App shell (pages, scripts, styles, icons, sounds) is precached on install
-     under a versioned cache name and served cache-first.
-   - Everything else (images, data) is network-first, cached as it is viewed.
+     under a versioned cache name.
+   - Every request is network-first (always the newest files when online); the caches are the
+     offline fallback, refreshed as files are fetched.
    - Old caches are deleted on activate.
    VERSION and SHELL are filled in by reading-corner/tools/build_sw.py. */
-const VERSION = "7f866971";
+const VERSION = "02e77067";
 const SHELL_CACHE = "autiboard-shell-" + VERSION;
 const RUNTIME_CACHE = "autiboard-runtime-v2";
 const SHELL = [
@@ -56,10 +57,20 @@ const SHELL = [
   "gate.js",
   "i-see.html",
   "i18n.js",
+  "icons/home/activities.svg",
+  "icons/home/kid-zone.svg",
+  "icons/home/progress.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
   "icons/icon.svg",
+  "icons/settings/checkins.svg",
+  "icons/settings/ipad.svg",
+  "icons/settings/language.svg",
+  "icons/settings/overview.svg",
+  "icons/settings/people.svg",
+  "icons/settings/pin.svg",
+  "icons/settings/voice.svg",
   "index.html",
   "lock.js",
   "manifest.json",
@@ -131,19 +142,21 @@ self.addEventListener("fetch", (e) => {
   // family photos, profile and vocab pack are cached so the app works offline
   if (url.pathname.includes("/api/") && !/\/api\/(photos\/|profile$|vocab$)/.test(url.pathname)) return;
 
+  // Network first for everything, so pages, styles and scripts are always the same version when online
+  // (cache-first once mixed a new page with an old stylesheet). The caches are the offline fallback.
   e.respondWith(
-    caches.open(SHELL_CACHE).then((shell) =>
-      shell.match(req, { ignoreSearch: true }).then((hit) => {
-        if (hit) return hit;                              // cache-first for the app shell
-        return fetch(req)                                 // network-first for the rest
-          .then(clean)
-          .then((res) => {
-            if (res.ok) { const copy = res.clone(); caches.open(RUNTIME_CACHE).then((c) => c.put(req, copy)); }
-            return res;
-          })
-          .catch(() => caches.match(req, { ignoreSearch: true }).then((r) =>
-            r || (req.mode === "navigate" ? shell.match("./") : Response.error())));
+    fetch(req, { cache: "no-cache" })
+      .then(clean)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(SHELL_CACHE).then((shell) => shell.match(req, { ignoreSearch: true }).then((hit) =>
+            caches.open(hit ? SHELL_CACHE : RUNTIME_CACHE).then((c) => c.put(hit ? new URL(hit.url).pathname : req, copy))));
+        }
+        return res;
       })
-    )
+      .catch(() => caches.open(SHELL_CACHE).then((shell) => shell.match(req, { ignoreSearch: true })
+        .then((hit) => hit || caches.match(req, { ignoreSearch: true }))
+        .then((r) => r || (req.mode === "navigate" ? shell.match("./") : Response.error()))))
   );
 });

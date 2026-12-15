@@ -5,8 +5,8 @@
       "emoji": "⚽",
       "minutes": 5,
       "skills": [
-        "social.turns",
-        "body.ball"
+        "social-intelligence.collaborative-play-leisure",
+        "physical-autonomy.gross-motor-development"
       ],
       "title": {
         "en": "Ball rolling",
@@ -36,8 +36,8 @@
       "emoji": "🛋️",
       "minutes": 10,
       "skills": [
-        "body.big-movements",
-        "understand.directions"
+        "physical-autonomy.gross-motor-development",
+        "auditory-comprehension.complex-syntactic-following"
       ],
       "title": {
         "en": "Cushion obstacle course",
@@ -67,7 +67,7 @@
       "emoji": "🟠",
       "minutes": 10,
       "skills": [
-        "body.hands"
+        "physical-autonomy.fine-motor-development"
       ],
       "title": {
         "en": "Playdough pinch and roll",
@@ -97,8 +97,8 @@
       "emoji": "🥢",
       "minutes": 5,
       "skills": [
-        "body.hands",
-        "thinking.matching-sorting"
+        "physical-autonomy.fine-motor-development",
+        "visual-spatial.identity-feature-matching"
       ],
       "title": {
         "en": "Pom-pom sorting",
@@ -128,8 +128,8 @@
       "emoji": "🐻",
       "minutes": 5,
       "skills": [
-        "body.big-movements",
-        "social.copying"
+        "physical-autonomy.gross-motor-development",
+        "observational-learning.gross-fine-motor"
       ],
       "title": {
         "en": "Animal moves",
@@ -159,7 +159,7 @@
       "emoji": "🧼",
       "minutes": 3,
       "skills": [
-        "daily.toilet-washing"
+        "physical-autonomy.daily-living-self"
       ],
       "title": {
         "en": "Washing hands",
@@ -189,8 +189,7 @@
       "emoji": "🍎",
       "minutes": 5,
       "skills": [
-        "express.asking",
-        "express.saying-no"
+        "expressive-outreach.functional-requesting"
       ],
       "title": {
         "en": "Snack-time choices",
@@ -220,8 +219,8 @@
       "emoji": "👏",
       "minutes": 5,
       "skills": [
-        "social.copying",
-        "connect.joining-in"
+        "observational-learning.gross-fine-motor",
+        "collaborative-engagement.instructional-response-motivation"
       ],
       "title": {
         "en": "Copy me",
@@ -251,8 +250,8 @@
       "emoji": "🫧",
       "minutes": 5,
       "skills": [
-        "connect.shared-attention",
-        "express.asking"
+        "social-intelligence.social-pragmatics-awareness",
+        "expressive-outreach.functional-requesting"
       ],
       "title": {
         "en": "Bubbles: ready, steady…",
@@ -282,7 +281,7 @@
       "emoji": "🧥",
       "minutes": 5,
       "skills": [
-        "daily.dressing"
+        "physical-autonomy.daily-living-self"
       ],
       "title": {
         "en": "Putting on a jacket",
@@ -312,8 +311,8 @@
       "emoji": "🧸",
       "minutes": 5,
       "skills": [
-        "understand.directions",
-        "understand.words"
+        "auditory-comprehension.complex-syntactic-following",
+        "auditory-comprehension.lexical-selection"
       ],
       "title": {
         "en": "Fetch it",
@@ -343,7 +342,7 @@
       "emoji": "⏳",
       "minutes": 3,
       "skills": [
-        "feelings.change-waiting"
+        "environmental-flow.routine-mechanics-transitions"
       ],
       "title": {
         "en": "Wait for it",
@@ -373,8 +372,8 @@
       "emoji": "☕",
       "minutes": 10,
       "skills": [
-        "social.pretend",
-        "social.playing-together"
+        "observational-learning.object-functional-modeling",
+        "social-intelligence.collaborative-play-leisure"
       ],
       "title": {
         "en": "Teddy's tea party",
@@ -404,7 +403,7 @@
       "emoji": "🙂",
       "minutes": 5,
       "skills": [
-        "feelings.feelings"
+        "social-intelligence.emotional-perspective-logic"
       ],
       "title": {
         "en": "Feelings faces",

@@ -1,61 +1,50 @@
 {
   "id": "autiboard-framework",
-  "version": "1.0.0-draft",
+  "version": "2.7.0-skillmapper",
   "about": {
     "en": "AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.",
     "no": "AutiBoards eget rammeverk der foreldre og omsorgspersoner noterer hvordan et barn har det i hverdagen. Det er ikke en diagnostisk test eller en klinisk vurdering."
   },
   "draft": {
-    "no": "Norwegian text is a first draft and has not been proofread yet."
+    "en": "Questions come from the Skill Mapper parent questionnaire.",
+    "no": "Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk."
   },
   "checkinWeeks": 8,
   "scale": [
     {
-      "id": "not-yet",
-      "value": 0,
-      "label": {
-        "en": "Not yet",
-        "no": "Ikke ennå"
-      },
-      "help": {
-        "en": "Hasn't shown this so far.",
-        "no": "Har ikke vist dette så langt."
-      }
-    },
-    {
-      "id": "starting",
+      "id": "beginner",
       "value": 1,
       "label": {
-        "en": "Starting",
-        "no": "På vei"
+        "en": "Beginner",
+        "no": "Nybegynner"
       },
       "help": {
-        "en": "Does it with a lot of help or prompting.",
-        "no": "Gjør det med mye hjelp eller påminnelse."
+        "en": "Just starting with this.",
+        "no": "Har så vidt begynt med dette."
       }
     },
     {
-      "id": "getting-there",
+      "id": "learner",
       "value": 2,
       "label": {
-        "en": "Getting there",
-        "no": "Nesten"
+        "en": "Learner",
+        "no": "Lærer"
       },
       "help": {
-        "en": "Does it with a little help, or only in one familiar place.",
-        "no": "Gjør det med litt hjelp, eller bare på ett kjent sted."
+        "en": "Does it with some help.",
+        "no": "Gjør det med litt hjelp."
       }
     },
     {
-      "id": "got-it",
+      "id": "expert",
       "value": 3,
       "label": {
-        "en": "Got it",
-        "no": "Kan det"
+        "en": "Expert",
+        "no": "Ekspert"
       },
       "help": {
-        "en": "Does it alone, with different people and in different places.",
-        "no": "Gjør det selv, med ulike personer og på ulike steder."
+        "en": "Does it on their own.",
+        "no": "Gjør det selv."
       }
     },
     {
@@ -73,209 +62,1619 @@
   ],
   "sources": [
     {
-      "id": "cdc",
-      "title": "US CDC \"Learn the Signs. Act Early.\" developmental milestones, a US government resource. Used only for the topics of questions; all wording is AutiBoard's own.",
-      "url": "https://www.cdc.gov/act-early/milestones/index.html"
-    },
-    {
-      "id": "everyday",
-      "title": "Written for AutiBoard from everyday family situations."
+      "id": "skill-mapper",
+      "title": "Skill Mapper: parent questionnaire (1 Beginner, 2 Learner, 3 Expert) and, for Collaborative Engagement, the skill items (0 to 4)."
     }
   ],
   "dimensions": [
     {
-      "id": "connect",
+      "id": "collaborative-engagement",
       "title": {
-        "en": "Connecting and attention",
-        "no": "Kontakt og oppmerksomhet"
+        "en": "Collaborative Engagement",
+        "no": "Collaborative Engagement"
       },
       "short": {
-        "en": "Connecting",
-        "no": "Kontakt"
+        "en": "Engagement",
+        "no": "Engagement"
       },
       "description": {
-        "en": "Sharing attention with a grown-up, joining in, staying with an activity and getting used to new people.",
-        "no": "Å dele oppmerksomhet med en voksen, bli med, holde fokus på en aktivitet og bli vant til nye personer."
+        "en": "The learner's ability to remain regulated, respond to a teacher, and value social interaction.",
+        "no": "The learner's ability to remain regulated, respond to a teacher, and value social interaction."
       },
       "skills": [
         {
-          "id": "connect.shared-attention",
+          "id": "collaborative-engagement.instructor-rapport-pairing",
           "title": {
-            "en": "Shared attention",
-            "no": "Felles oppmerksomhet"
+            "en": "Instructor Rapport & Pairing",
+            "no": "Instructor Rapport & Pairing"
           },
           "description": {
-            "en": "Looks between you and something interesting, to share it.",
-            "no": "Ser mellom deg og noe spennende for å dele det."
+            "en": "Building trust and comfort with the instructor",
+            "no": "Building trust and comfort with the instructor"
           },
           "questions": [
             {
-              "id": "connect.shared-attention.1",
-              "text": {
-                "en": "When {child} sees something exciting, like a dog or a plane, what do they do?",
-                "no": "Når {child} ser noe spennende, som en hund eller et fly, hva gjør hen?"
+              "id": "collaborative-engagement.instructor-rapport-pairing.2",
+              "code": "ENG-1.1.1",
+              "title": {
+                "en": "Social Proximity & Tolerance",
+                "no": "Social Proximity & Tolerance"
               },
-              "source": "cdc",
+              "text": {
+                "en": "When your child is playing with a favorite toy, how do they react if you sit right next to them?",
+                "no": "When your child is playing with a favorite toy, how do they react if you sit right next to them?"
+              },
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Looks at it but doesn't check whether you've seen it too.",
-                  "no": "Ser på det, men sjekker ikke om du også har sett det."
+                "beginner": {
+                  "en": "Moves away right away or gets upset when you sit close.",
+                  "no": "Moves away right away or gets upset when you sit close."
                 },
-                "starting": {
-                  "en": "Looks at you and back again if you point and say \"Look!\" first.",
-                  "no": "Ser på deg og tilbake igjen hvis du peker og sier «Se!» først."
+                "learner": {
+                  "en": "Stays nearby for a bit if you are quiet, but sometimes moves away.",
+                  "no": "Stays nearby for a bit if you are quiet, but sometimes moves away."
                 },
-                "getting-there": {
-                  "en": "Looks or points to show you, mostly with family at home.",
-                  "no": "Ser eller peker for å vise deg, mest med familien hjemme."
-                },
-                "got-it": {
-                  "en": "Shows you, points or calls you over to share it, with different grown-ups.",
-                  "no": "Viser deg, peker eller roper på deg for å dele det, med ulike voksne."
+                "expert": {
+                  "en": "Stays relaxed and keeps playing happily with you nearby.",
+                  "no": "Stays relaxed and keeps playing happily with you nearby."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends on the day.",
+                "no": "Hard to tell, or it depends on the day."
+              },
+              "img": "images/checkin/eng-1.1.1.svg"
+            },
+            {
+              "id": "collaborative-engagement.instructor-rapport-pairing.3",
+              "code": "ENG-1.1.2",
+              "title": {
+                "en": "Acknowledgment of Presence",
+                "no": "Acknowledgment of Presence"
+              },
+              "text": {
+                "en": "When you walk into the room or hold out a favorite toy, what does your child do?",
+                "no": "When you walk into the room or hold out a favorite toy, what does your child do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Keeps doing what they are doing and rarely notices you entered.",
+                  "no": "Keeps doing what they are doing and rarely notices you entered."
+                },
+                "learner": {
+                  "en": "Looks up or comes closer if you say their name or wave the toy.",
+                  "no": "Looks up or comes closer if you say their name or wave the toy."
+                },
+                "expert": {
+                  "en": "Looks at you right away, moves closer, or reaches for the toy.",
+                  "no": "Looks at you right away, moves closer, or reaches for the toy."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they noticed.",
+                "no": "Hard to tell if they noticed."
+              },
+              "img": "images/checkin/eng-1.1.2.svg"
+            },
+            {
+              "id": "collaborative-engagement.instructor-rapport-pairing.4",
+              "code": "ENG-1.1.3",
+              "title": {
+                "en": "Collaborative Play Interaction",
+                "no": "Collaborative Play Interaction"
+              },
+              "text": {
+                "en": "If you gently join their play (like adding a block to their tower), how do they react?",
+                "no": "If you gently join their play (like adding a block to their tower), how do they react?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Stops playing, pulls the toys away, or gets upset.",
+                  "no": "Stops playing, pulls the toys away, or gets upset."
+                },
+                "learner": {
+                  "en": "Lets you join for a moment, as long as you don't change their game too much.",
+                  "no": "Lets you join for a moment, as long as you don't change their game too much."
+                },
+                "expert": {
+                  "en": "Lets you join in and keeps playing happily with you.",
+                  "no": "Lets you join in and keeps playing happily with you."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried this recently.",
+                "no": "I haven't tried this recently."
+              },
+              "img": "images/checkin/eng-1.1.3.svg"
+            }
+          ]
+        },
+        {
+          "id": "collaborative-engagement.instructional-response-motivation",
+          "title": {
+            "en": "Instructional Response & Motivation",
+            "no": "Instructional Response & Motivation"
+          },
+          "description": {
+            "en": "Responding to instructional cues and maintaining motivation",
+            "no": "Responding to instructional cues and maintaining motivation"
+          },
+          "questions": [
+            {
+              "id": "collaborative-engagement.instructional-response-motivation.2",
+              "code": "ENG-1.2.1",
+              "title": {
+                "en": "Simple Task Initiation",
+                "no": "Simple Task Initiation"
+              },
+              "text": {
+                "en": "When it is time to start an activity and you say \"Come here\" or \"Sit down,\" what does your child do?",
+                "no": "When it is time to start an activity and you say \"Come here\" or \"Sit down,\" what does your child do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Ignores the request, runs away, or gets upset when asked to sit or start.",
+                  "no": "Ignores the request, runs away, or gets upset when asked to sit or start."
+                },
+                "learner": {
+                  "en": "Needs a gentle reminder, hand gesture, or extra time before coming over.",
+                  "no": "Needs a gentle reminder, hand gesture, or extra time before coming over."
+                },
+                "expert": {
+                  "en": "Comes over or sits down right away on their own.",
+                  "no": "Comes over or sits down right away on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends on the activity.",
+                "no": "Hard to tell, or it depends on the activity."
+              },
+              "img": "images/checkin/eng-1.2.1.svg"
+            },
+            {
+              "id": "collaborative-engagement.instructional-response-motivation.3",
+              "code": "ENG-1.2.2",
+              "title": {
+                "en": "Incentive Responsiveness",
+                "no": "Incentive Responsiveness"
+              },
+              "text": {
+                "en": "If you show your child a favorite toy or treat they can earn after a quick activity, how do they respond?",
+                "no": "If you show your child a favorite toy or treat they can earn after a quick activity, how do they respond?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't connect doing the activity with getting the reward, or refuses to try.",
+                  "no": "Doesn't connect doing the activity with getting the reward, or refuses to try."
+                },
+                "learner": {
+                  "en": "Tries the activity, though they may need reminders about the reward along the way.",
+                  "no": "Tries the activity, though they may need reminders about the reward along the way."
+                },
+                "expert": {
+                  "en": "Happily finishes the short activity to get their reward.",
+                  "no": "Happily finishes the short activity to get their reward."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried using rewards this way.",
+                "no": "I haven't tried using rewards this way."
+              },
+              "img": "images/checkin/eng-1.2.2.svg"
+            },
+            {
+              "id": "collaborative-engagement.instructional-response-motivation.4",
+              "code": "ENG-1.2.3",
+              "title": {
+                "en": "Varied Reward Adaptation",
+                "no": "Varied Reward Adaptation"
+              },
+              "text": {
+                "en": "How does your child react to simple praise—like \"Good job!\", clapping, or a high-five—instead of toys or snacks?",
+                "no": "How does your child react to simple praise—like \"Good job!\", clapping, or a high-five—instead of toys or snacks?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Rarely reacts to praise or high-fives; only responds to favorite toys or treats.",
+                  "no": "Rarely reacts to praise or high-fives; only responds to favorite toys or treats."
+                },
+                "learner": {
+                  "en": "Notices and likes praise sometimes, though toys or snacks still work much better.",
+                  "no": "Notices and likes praise sometimes, though toys or snacks still work much better."
+                },
+                "expert": {
+                  "en": "Smiles, feels proud, and stays motivated just from your praise or high-fives.",
+                  "no": "Smiles, feels proud, and stays motivated just from your praise or high-fives."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if praise motivates them.",
+                "no": "Hard to tell if praise motivates them."
+              },
+              "img": "images/checkin/eng-1.2.3.svg"
+            }
+          ]
+        },
+        {
+          "id": "collaborative-engagement.self-regulation-persistence",
+          "title": {
+            "en": "Self-Regulation & Persistence",
+            "no": "Self-Regulation & Persistence"
+          },
+          "description": {
+            "en": "Maintaining engagement and managing frustration during tasks",
+            "no": "Maintaining engagement and managing frustration during tasks"
+          },
+          "questions": [
+            {
+              "id": "collaborative-engagement.self-regulation-persistence.2",
+              "code": "ENG-1.3.1",
+              "title": {
+                "en": "Sustained Task Duration",
+                "no": "Sustained Task Duration"
+              },
+              "text": {
+                "en": "When your child is doing an activity they don't especially like (such as a puzzle or clean-up), how long can they stick with it?",
+                "no": "When your child is doing an activity they don't especially like (such as a puzzle or clean-up), how long can they stick with it?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Walks away, loses focus, or gets upset within seconds of starting.",
+                  "no": "Walks away, loses focus, or gets upset within seconds of starting."
+                },
+                "learner": {
+                  "en": "Sticks with it for a minute or two, though they need encouragement to keep going.",
+                  "no": "Sticks with it for a minute or two, though they need encouragement to keep going."
+                },
+                "expert": {
+                  "en": "Stays focused for 2–5 minutes or more on their own until it is done.",
+                  "no": "Stays focused for 2–5 minutes or more on their own until it is done."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends on the task.",
+                "no": "Hard to tell, or it depends on the task."
+              },
+              "img": "images/checkin/eng-1.3.1.svg"
+            },
+            {
+              "id": "collaborative-engagement.self-regulation-persistence.3",
+              "code": "ENG-1.3.2",
+              "title": {
+                "en": "Waiting & Impulse Control",
+                "no": "Waiting & Impulse Control"
+              },
+              "text": {
+                "en": "When your child sees a favorite snack or toy they can't have right away, how well can they wait for 10–30 seconds?",
+                "no": "When your child sees a favorite snack or toy they can't have right away, how well can they wait for 10–30 seconds?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Grabs for the item right away, cries, or gets upset when asked to wait even a few seconds.",
+                  "no": "Grabs for the item right away, cries, or gets upset when asked to wait even a few seconds."
+                },
+                "learner": {
+                  "en": "Can wait briefly with a reminder (\"Wait a moment\"), though they get fidgety or impatient.",
+                  "no": "Can wait briefly with a reminder (\"Wait a moment\"), though they get fidgety or impatient."
+                },
+                "expert": {
+                  "en": "Keeps a calm body and waits patiently until you say it is ready.",
+                  "no": "Keeps a calm body and waits patiently until you say it is ready."
+                }
+              },
+              "unsure": {
+                "en": "I haven't noticed, or it depends on how much they want the item.",
+                "no": "I haven't noticed, or it depends on how much they want the item."
+              },
+              "img": "images/checkin/eng-1.3.2.svg"
+            },
+            {
+              "id": "collaborative-engagement.self-regulation-persistence.4",
+              "code": "ENG-1.3.3",
+              "title": {
+                "en": "Error Tolerance",
+                "no": "Error Tolerance"
+              },
+              "text": {
+                "en": "When your child makes a mistake and you gently say \"Try again\" or show them the right way, how do they react?",
+                "no": "When your child makes a mistake and you gently say \"Try again\" or show them the right way, how do they react?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Gets frustrated, cries, gives up right away, or refuses to try again.",
+                  "no": "Gets frustrated, cries, gives up right away, or refuses to try again."
+                },
+                "learner": {
+                  "en": "Sometimes tries again, though they may hesitate, sigh, or need extra encouragement.",
+                  "no": "Sometimes tries again, though they may hesitate, sigh, or need extra encouragement."
+                },
+                "expert": {
+                  "en": "Stays calm and happily tries the activity again.",
+                  "no": "Stays calm and happily tries the activity again."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or I usually avoid correcting them.",
+                "no": "Hard to tell, or I usually avoid correcting them."
+              },
+              "img": "images/checkin/eng-1.3.3.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual-spatial",
+      "title": {
+        "en": "Visual–Spatial Processing",
+        "no": "Visual–Spatial Processing"
+      },
+      "short": {
+        "en": "Seeing and sorting",
+        "no": "Seeing and sorting"
+      },
+      "description": {
+        "en": "Interpreting the world through sight, including matching, sorting, and patterns.",
+        "no": "Interpreting the world through sight, including matching, sorting, and patterns."
+      },
+      "skills": [
+        {
+          "id": "visual-spatial.identity-feature-matching",
+          "title": {
+            "en": "Identity & Feature Matching",
+            "no": "Identity & Feature Matching"
+          },
+          "description": {
+            "en": "Matching objects and images based on identity and features",
+            "no": "Matching objects and images based on identity and features"
+          },
+          "questions": [
+            {
+              "id": "visual-spatial.identity-feature-matching.1",
+              "code": "VIS-1.1",
+              "title": {
+                "en": "Identical Object Correspondence",
+                "no": "Identical Object Correspondence"
+              },
+              "text": {
+                "en": "If you hand your child an everyday item (like a spoon or a red block) and ask them to find the exact same one on the table, what do they do?",
+                "no": "If you hand your child an everyday item (like a spoon or a red block) and ask them to find the exact same one on the table, what do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Picks up a random item, plays with the object instead, or doesn't seem to notice they match.",
+                  "no": "Picks up a random item, plays with the object instead, or doesn't seem to notice they match."
+                },
+                "learner": {
+                  "en": "Finds the matching item when you point near it or give a small hint.",
+                  "no": "Finds the matching item when you point near it or give a small hint."
+                },
+                "expert": {
+                  "en": "Finds and matches the exact same item right away on their own.",
+                  "no": "Finds and matches the exact same item right away on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried this activity with them yet.",
+                "no": "I haven't tried this activity with them yet."
+              },
+              "img": "images/checkin/vis-1.1.svg"
+            },
+            {
+              "id": "visual-spatial.identity-feature-matching.2",
+              "code": "VIS-1.2",
+              "title": {
+                "en": "Object-to-Picture Association",
+                "no": "Object-to-Picture Association"
+              },
+              "text": {
+                "en": "When your child holds a real object (like an apple or a toy car) and sees a photo of it in a book or on a card, can they match the two?",
+                "no": "When your child holds a real object (like an apple or a toy car) and sees a photo of it in a book or on a card, can they match the two?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't yet connect real objects with flat pictures of them.",
+                  "no": "Doesn't yet connect real objects with flat pictures of them."
+                },
+                "learner": {
+                  "en": "Matches obvious items with a little help or verbal prompt (\"Where is the apple picture?\").",
+                  "no": "Matches obvious items with a little help or verbal prompt (\"Where is the apple picture?\")."
+                },
+                "expert": {
+                  "en": "Easily matches real objects to their photos on their own.",
+                  "no": "Easily matches real objects to their photos on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried matching objects to pictures yet.",
+                "no": "I haven't tried matching objects to pictures yet."
+              },
+              "img": "images/checkin/vis-1.2.svg"
+            },
+            {
+              "id": "visual-spatial.identity-feature-matching.3",
+              "code": "VIS-1.3",
+              "title": {
+                "en": "Non-Identical Matching",
+                "no": "Non-Identical Matching"
+              },
+              "text": {
+                "en": "Can your child match two things that are the same type of object even if they look different (for example, matching a big red chair to a small wooden chair, or two different dogs)?",
+                "no": "Can your child match two things that are the same type of object even if they look different (for example, matching a big red chair to a small wooden chair, or two different dogs)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Only matches items that look 100% identical, or doesn't match yet.",
+                  "no": "Only matches items that look 100% identical, or doesn't match yet."
+                },
+                "learner": {
+                  "en": "Matches them if they look fairly similar, but gets confused if they look very different.",
+                  "no": "Matches them if they look fairly similar, but gets confused if they look very different."
+                },
+                "expert": {
+                  "en": "Easily groups or matches items of the same kind, even when their color, size, or style is different.",
+                  "no": "Easily groups or matches items of the same kind, even when their color, size, or style is different."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or we haven't practiced this.",
+                "no": "Hard to tell, or we haven't practiced this."
+              },
+              "img": "images/checkin/vis-1.3.svg"
+            }
+          ]
+        },
+        {
+          "id": "visual-spatial.categorical-organization",
+          "title": {
+            "en": "Categorical Organization",
+            "no": "Categorical Organization"
+          },
+          "description": {
+            "en": "Sorting and grouping items by attributes and categories",
+            "no": "Sorting and grouping items by attributes and categories"
+          },
+          "questions": [
+            {
+              "id": "visual-spatial.categorical-organization.1",
+              "code": "VIS-2.1",
+              "title": {
+                "en": "Binary Sorting",
+                "no": "Binary Sorting"
+              },
+              "text": {
+                "en": "If you give your child a mixed pile of items and ask them to sort them into two clear groups (such as \"Big vs. Small\" or \"Animals vs. Food\"), how do they do?",
+                "no": "If you give your child a mixed pile of items and ask them to sort them into two clear groups (such as \"Big vs. Small\" or \"Animals vs. Food\"), how do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Mixes everything together, lines items up randomly, or doesn't group them by type.",
+                  "no": "Mixes everything together, lines items up randomly, or doesn't group them by type."
+                },
+                "learner": {
+                  "en": "Sorts a few items accurately, though they need reminders or make mistakes halfway through.",
+                  "no": "Sorts a few items accurately, though they need reminders or make mistakes halfway through."
+                },
+                "expert": {
+                  "en": "Sorts the whole pile into the two right groups on their own once shown where each group goes.",
+                  "no": "Sorts the whole pile into the two right groups on their own once shown where each group goes."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried sorting games with them yet.",
+                "no": "I haven't tried sorting games with them yet."
+              },
+              "img": "images/checkin/vis-2.1.svg"
+            },
+            {
+              "id": "visual-spatial.categorical-organization.2",
+              "code": "VIS-2.2",
+              "title": {
+                "en": "Attribute-Based Selection",
+                "no": "Attribute-Based Selection"
+              },
+              "text": {
+                "en": "When several toys or items are spread out in front of your child and you ask for one by its look (like \"Give me the blue one\" or \"Find the big ball\"), what happens?",
+                "no": "When several toys or items are spread out in front of your child and you ask for one by its look (like \"Give me the blue one\" or \"Find the big ball\"), what happens?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Grabs the closest item without looking for the color, shape, or size you asked for.",
+                  "no": "Grabs the closest item without looking for the color, shape, or size you asked for."
+                },
+                "learner": {
+                  "en": "Finds the item if there are only 2 or 3 choices, or if you point in the general area.",
+                  "no": "Finds the item if there are only 2 or 3 choices, or if you point in the general area."
+                },
+                "expert": {
+                  "en": "Scans the clutter and picks the right item quickly on their own.",
+                  "no": "Scans the clutter and picks the right item quickly on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are guessing or looking for the feature.",
+                "no": "Hard to tell if they are guessing or looking for the feature."
+              },
+              "img": "images/checkin/vis-2.2.svg"
+            },
+            {
+              "id": "visual-spatial.categorical-organization.3",
+              "code": "VIS-2.3",
+              "title": {
+                "en": "Complex Categorization",
+                "no": "Complex Categorization"
+              },
+              "text": {
+                "en": "Can your child sort items or pictures by how we use them—such as \"things we wear\" vs. \"things we eat\" or \"things that go\"?",
+                "no": "Can your child sort items or pictures by how we use them—such as \"things we wear\" vs. \"things we eat\" or \"things that go\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't group items by how they are used yet.",
+                  "no": "Doesn't group items by how they are used yet."
+                },
+                "learner": {
+                  "en": "Sorts familiar categories (like food vs. clothes) with a little help or an example first.",
+                  "no": "Sorts familiar categories (like food vs. clothes) with a little help or an example first."
+                },
+                "expert": {
+                  "en": "Easily sorts items by what they are used for across several everyday categories.",
+                  "no": "Easily sorts items by what they are used for across several everyday categories."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried sorting by use yet.",
+                "no": "We haven't tried sorting by use yet."
+              },
+              "img": "images/checkin/vis-2.3.svg"
+            }
+          ]
+        },
+        {
+          "id": "visual-spatial.structural-reproduction-logic",
+          "title": {
+            "en": "Structural Reproduction & Logic",
+            "no": "Structural Reproduction & Logic"
+          },
+          "description": {
+            "en": "Replicating patterns, structures, and solving spatial puzzles",
+            "no": "Replicating patterns, structures, and solving spatial puzzles"
+          },
+          "questions": [
+            {
+              "id": "visual-spatial.structural-reproduction-logic.1",
+              "code": "VIS-3.1",
+              "title": {
+                "en": "2D Pattern Replication",
+                "no": "2D Pattern Replication"
+              },
+              "text": {
+                "en": "If you show your child a simple pattern card or row (like Red–Blue–Red blocks or beads), can they copy the exact same order?",
+                "no": "If you show your child a simple pattern card or row (like Red–Blue–Red blocks or beads), can they copy the exact same order?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Places blocks or beads in any order without copying the pattern.",
+                  "no": "Places blocks or beads in any order without copying the pattern."
+                },
+                "learner": {
+                  "en": "Starts the pattern right, though they may lose track after 2 items or need a reminder to check the example.",
+                  "no": "Starts the pattern right, though they may lose track after 2 items or need a reminder to check the example."
+                },
+                "expert": {
+                  "en": "Copies simple 3- or 4-step color or shape patterns accurately on their own.",
+                  "no": "Copies simple 3- or 4-step color or shape patterns accurately on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried pattern activities with them yet.",
+                "no": "I haven't tried pattern activities with them yet."
+              },
+              "img": "images/checkin/vis-3.1.svg"
+            },
+            {
+              "id": "visual-spatial.structural-reproduction-logic.2",
+              "code": "VIS-3.2",
+              "title": {
+                "en": "3D Spatial Construction",
+                "no": "3D Spatial Construction"
+              },
+              "text": {
+                "en": "If you build a simple structure with blocks (like a small tower or bridge) and ask your child to build one that looks the same, what do they do?",
+                "no": "If you build a simple structure with blocks (like a small tower or bridge) and ask your child to build one that looks the same, what do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Stacks blocks their own way or knocks them down rather than copying your build.",
+                  "no": "Stacks blocks their own way or knocks them down rather than copying your build."
+                },
+                "learner": {
+                  "en": "Copies simple 2- or 3-block towers with a bit of guidance, though trickier shapes are tough.",
+                  "no": "Copies simple 2- or 3-block towers with a bit of guidance, though trickier shapes are tough."
+                },
+                "expert": {
+                  "en": "Looks at your model and builds a matching block structure on their own.",
+                  "no": "Looks at your model and builds a matching block structure on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't seen them try to copy a block build yet.",
+                "no": "I haven't seen them try to copy a block build yet."
+              },
+              "img": "images/checkin/vis-3.2.svg"
+            },
+            {
+              "id": "visual-spatial.structural-reproduction-logic.3",
+              "code": "VIS-3.3",
+              "title": {
+                "en": "Part-to-Whole Integration",
+                "no": "Part-to-Whole Integration"
+              },
+              "text": {
+                "en": "How does your child do with shape sorters or interlocking jigsaw puzzles?",
+                "no": "How does your child do with shape sorters or interlocking jigsaw puzzles?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Holds or mouths pieces, dumps them out, or needs hand-over-hand help to fit shapes into holes.",
+                  "no": "Holds or mouths pieces, dumps them out, or needs hand-over-hand help to fit shapes into holes."
+                },
+                "learner": {
+                  "en": "Fits simple inset pieces or 2–4 piece puzzles, though they sometimes force pieces before turning them.",
+                  "no": "Fits simple inset pieces or 2–4 piece puzzles, though they sometimes force pieces before turning them."
+                },
+                "expert": {
+                  "en": "Turns and fits pieces smoothly into shape sorters or multi-piece jigsaw puzzles on their own.",
+                  "no": "Turns and fits pieces smoothly into shape sorters or multi-piece jigsaw puzzles on their own."
+                }
+              },
+              "unsure": {
+                "en": "We don't use puzzles or shape sorters much at home.",
+                "no": "We don't use puzzles or shape sorters much at home."
+              },
+              "img": "images/checkin/vis-3.3.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auditory-comprehension",
+      "title": {
+        "en": "Auditory Comprehension",
+        "no": "Auditory Comprehension"
+      },
+      "short": {
+        "en": "Listening",
+        "no": "Listening"
+      },
+      "description": {
+        "en": "Listening and understanding spoken language.",
+        "no": "Listening and understanding spoken language."
+      },
+      "skills": [
+        {
+          "id": "auditory-comprehension.listener-orientation-cues",
+          "title": {
+            "en": "Listener Orientation & Single-Step Cues",
+            "no": "Listener Orientation & Single-Step Cues"
+          },
+          "description": {
+            "en": "Acknowledging spoken language and responding to basic motor commands",
+            "no": "Acknowledging spoken language and responding to basic motor commands"
+          },
+          "questions": [
+            {
+              "id": "auditory-comprehension.listener-orientation-cues.1",
+              "code": "AUD-3.1.1",
+              "title": {
+                "en": "Name Response & Orientation",
+                "no": "Name Response & Orientation"
+              },
+              "text": {
+                "en": "When you call your child's name or say \"Look\" in a normal speaking voice, how do they respond?",
+                "no": "When you call your child's name or say \"Look\" in a normal speaking voice, how do they respond?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Rarely turns or looks up when their name is called, even when close by.",
+                  "no": "Rarely turns or looks up when their name is called, even when close by."
+                },
+                "learner": {
+                  "en": "Looks toward you sometimes, or needs you to repeat their name or tap their shoulder first.",
+                  "no": "Looks toward you sometimes, or needs you to repeat their name or tap their shoulder first."
+                },
+                "expert": {
+                  "en": "Turns their head or looks toward you right away most of the time.",
+                  "no": "Turns their head or looks toward you right away most of the time."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell, or it depends on how busy they are.",
+                "no": "Hard to tell, or it depends on how busy they are."
+              },
+              "img": "images/checkin/aud-3.1.1.svg"
+            },
+            {
+              "id": "auditory-comprehension.listener-orientation-cues.2",
+              "code": "AUD-3.1.2",
+              "title": {
+                "en": "Gross Motor Execution",
+                "no": "Gross Motor Execution"
+              },
+              "text": {
+                "en": "When you give a simple body direction without showing them first—like \"Stand up,\" \"Sit down,\" or \"Clap hands\"—what does your child do?",
+                "no": "When you give a simple body direction without showing them first—like \"Stand up,\" \"Sit down,\" or \"Clap hands\"—what does your child do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't respond to spoken body directions unless you physically guide them or show them.",
+                  "no": "Doesn't respond to spoken body directions unless you physically guide them or show them."
+                },
+                "learner": {
+                  "en": "Follows a few familiar directions, though they often need a hand gesture or reminder.",
+                  "no": "Follows a few familiar directions, though they often need a hand gesture or reminder."
+                },
+                "expert": {
+                  "en": "Does the movement right away just from hearing your words.",
+                  "no": "Does the movement right away just from hearing your words."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they understand the words or are copying others.",
+                "no": "Hard to tell if they understand the words or are copying others."
+              },
+              "img": "images/checkin/aud-3.1.2.svg"
+            },
+            {
+              "id": "auditory-comprehension.listener-orientation-cues.3",
+              "code": "AUD-3.1.3",
+              "title": {
+                "en": "Object-Specific Actions",
+                "no": "Object-Specific Actions"
+              },
+              "text": {
+                "en": "When your child is near an everyday object and you give a simple instruction—like \"Roll the ball,\" \"Push the car,\" or \"Close the door\"—what happens?",
+                "no": "When your child is near an everyday object and you give a simple instruction—like \"Roll the ball,\" \"Push the car,\" or \"Close the door\"—what happens?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Plays with the object their own way or ignores the spoken request.",
+                  "no": "Plays with the object their own way or ignores the spoken request."
+                },
+                "learner": {
+                  "en": "Does it for very familiar routines, or needs you to point to the object while asking.",
+                  "no": "Does it for very familiar routines, or needs you to point to the object while asking."
+                },
+                "expert": {
+                  "en": "Carries out the right action with the object on their own.",
+                  "no": "Carries out the right action with the object on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried giving instructions like this without pointing.",
+                "no": "I haven't tried giving instructions like this without pointing."
+              },
+              "img": "images/checkin/aud-3.1.3.svg"
+            }
+          ]
+        },
+        {
+          "id": "auditory-comprehension.lexical-selection",
+          "title": {
+            "en": "Lexical Selection (Noun & Verb Identification)",
+            "no": "Lexical Selection (Noun & Verb Identification)"
+          },
+          "description": {
+            "en": "Identifying objects, people, and actions from a field of choices",
+            "no": "Identifying objects, people, and actions from a field of choices"
+          },
+          "questions": [
+            {
+              "id": "auditory-comprehension.lexical-selection.1",
+              "code": "AUD-3.2.1",
+              "title": {
+                "en": "Primary Object Selection",
+                "no": "Primary Object Selection"
+              },
+              "text": {
+                "en": "If 3 or more everyday items are on the table (like a cup, shoe, and ball) and you say \"Give me the cup,\" what does your child do?",
+                "no": "If 3 or more everyday items are on the table (like a cup, shoe, and ball) and you say \"Give me the cup,\" what does your child do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Grabs any item at random or doesn't respond to the object's name yet.",
+                  "no": "Grabs any item at random or doesn't respond to the object's name yet."
+                },
+                "learner": {
+                  "en": "Picks the right item when there are only 2 choices or when it's a favorite toy.",
+                  "no": "Picks the right item when there are only 2 choices or when it's a favorite toy."
+                },
+                "expert": {
+                  "en": "Picks out and hands you the exact item you named on their own.",
+                  "no": "Picks out and hands you the exact item you named on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried choosing from several objects like this.",
+                "no": "We haven't tried choosing from several objects like this."
+              },
+              "img": "images/checkin/aud-3.2.1.svg"
+            },
+            {
+              "id": "auditory-comprehension.lexical-selection.2",
+              "code": "AUD-3.2.2",
+              "title": {
+                "en": "Pictorial Representation",
+                "no": "Pictorial Representation"
+              },
+              "text": {
+                "en": "When looking at a picture book or flashcards and you ask \"Where is the dog?\" or \"Touch the apple,\" how does your child respond?",
+                "no": "When looking at a picture book or flashcards and you ask \"Where is the dog?\" or \"Touch the apple,\" how does your child respond?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Flips pages or pats the book without pointing to the specific picture you named.",
+                  "no": "Flips pages or pats the book without pointing to the specific picture you named."
+                },
+                "learner": {
+                  "en": "Finds a few favorite pictures in a familiar book, though new pictures are harder.",
+                  "no": "Finds a few favorite pictures in a familiar book, though new pictures are harder."
+                },
+                "expert": {
+                  "en": "Points to or touches the right picture across many different books and cards.",
+                  "no": "Points to or touches the right picture across many different books and cards."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are pointing to the picture I asked for.",
+                "no": "Hard to tell if they are pointing to the picture I asked for."
+              },
+              "img": "images/checkin/aud-3.2.2.svg"
+            },
+            {
+              "id": "auditory-comprehension.lexical-selection.3",
+              "code": "AUD-3.2.3",
+              "title": {
+                "en": "Action-Based Identification",
+                "no": "Action-Based Identification"
+              },
+              "text": {
+                "en": "If you show pictures of people doing things and ask \"Who is running?\" or \"Show me who is sleeping,\" can your child find it?",
+                "no": "If you show pictures of people doing things and ask \"Who is running?\" or \"Show me who is sleeping,\" can your child find it?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Points to a person or object at random rather than matching the action word.",
+                  "no": "Points to a person or object at random rather than matching the action word."
+                },
+                "learner": {
+                  "en": "Recognizes 1 or 2 very common actions, or needs a small hint to find them.",
+                  "no": "Recognizes 1 or 2 very common actions, or needs a small hint to find them."
+                },
+                "expert": {
+                  "en": "Easily points to the right action picture for everyday verbs (eating, jumping, sleeping).",
+                  "no": "Easily points to the right action picture for everyday verbs (eating, jumping, sleeping)."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried asking about action pictures yet.",
+                "no": "I haven't tried asking about action pictures yet."
+              },
+              "img": "images/checkin/aud-3.2.3.svg"
+            },
+            {
+              "id": "auditory-comprehension.lexical-selection.4",
+              "code": "AUD-3.2.4",
+              "title": {
+                "en": "Significant Person Recognition",
+                "no": "Significant Person Recognition"
+              },
+              "text": {
+                "en": "When you ask \"Where is Daddy?\" or say a sibling's, grandparent's, or teacher's name, how does your child react?",
+                "no": "When you ask \"Where is Daddy?\" or say a sibling's, grandparent's, or teacher's name, how does your child react?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't seem to connect spoken names with specific people yet.",
+                  "no": "Doesn't seem to connect spoken names with specific people yet."
+                },
+                "learner": {
+                  "en": "Recognizes 1 or 2 closest family members when they are right in front of them.",
+                  "no": "Recognizes 1 or 2 closest family members when they are right in front of them."
+                },
+                "expert": {
+                  "en": "Looks toward, walks over to, or points to the right person (or their photo) right away.",
+                  "no": "Looks toward, walks over to, or points to the right person (or their photo) right away."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they know the name or just look toward voices.",
+                "no": "Hard to tell if they know the name or just look toward voices."
+              },
+              "img": "images/checkin/aud-3.2.4.svg"
+            }
+          ]
+        },
+        {
+          "id": "auditory-comprehension.logical-feature-function",
+          "title": {
+            "en": "Logical Feature & Function Processing",
+            "no": "Logical Feature & Function Processing"
+          },
+          "description": {
+            "en": "Understanding 'what things do' or 'what they look like' rather than just their names",
+            "no": "Understanding 'what things do' or 'what they look like' rather than just their names"
+          },
+          "questions": [
+            {
+              "id": "auditory-comprehension.logical-feature-function.1",
+              "code": "AUD-3.3.1",
+              "title": {
+                "en": "Functional Selection",
+                "no": "Functional Selection"
+              },
+              "text": {
+                "en": "If you ask for something by what it does instead of its name—like \"Find the one we eat with\" or \"Which one do we wear on our feet?\"—what happens?",
+                "no": "If you ask for something by what it does instead of its name—like \"Find the one we eat with\" or \"Which one do we wear on our feet?\"—what happens?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Only knows items by their direct names, or doesn't respond to \"what we do with it\" clues.",
+                  "no": "Only knows items by their direct names, or doesn't respond to \"what we do with it\" clues."
+                },
+                "learner": {
+                  "en": "Gets it right for one or two daily items, especially if you act out a small clue.",
+                  "no": "Gets it right for one or two daily items, especially if you act out a small clue."
+                },
+                "expert": {
+                  "en": "Picks the right item (like a spoon or shoe) just from hearing what it is used for.",
+                  "no": "Picks the right item (like a spoon or shoe) just from hearing what it is used for."
+                }
+              },
+              "unsure": {
+                "en": "I usually just say the item's name, so we haven't tried this.",
+                "no": "I usually just say the item's name, so we haven't tried this."
+              },
+              "img": "images/checkin/aud-3.3.1.svg"
+            },
+            {
+              "id": "auditory-comprehension.logical-feature-function.2",
+              "code": "AUD-3.3.2",
+              "title": {
+                "en": "Descriptive (Feature) Selection",
+                "no": "Descriptive (Feature) Selection"
+              },
+              "text": {
+                "en": "When looking at similar items, can your child pick one based on a describing word—like \"Give me the red one,\" \"Find the big ball,\" or \"Touch the one with stripes\"?",
+                "no": "When looking at similar items, can your child pick one based on a describing word—like \"Give me the red one,\" \"Find the big ball,\" or \"Touch the one with stripes\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Picks any item without matching the color, size, or look you described.",
+                  "no": "Picks any item without matching the color, size, or look you described."
+                },
+                "learner": {
+                  "en": "Understands basic color or size words sometimes, but gets mixed up when there are many choices.",
+                  "no": "Understands basic color or size words sometimes, but gets mixed up when there are many choices."
+                },
+                "expert": {
+                  "en": "Easily picks the right item using color, size, or pattern words on their own.",
+                  "no": "Easily picks the right item using color, size, or pattern words on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they understand describing words yet.",
+                "no": "Hard to tell if they understand describing words yet."
+              },
+              "img": "images/checkin/aud-3.3.2.svg"
+            },
+            {
+              "id": "auditory-comprehension.logical-feature-function.3",
+              "code": "AUD-3.3.3",
+              "title": {
+                "en": "Class & Category Selection",
+                "no": "Class & Category Selection"
+              },
+              "text": {
+                "en": "If several toys or pictures are spread out and you say \"Find all the animals\" or \"Give me the clothes,\" how does your child do?",
+                "no": "If several toys or pictures are spread out and you say \"Find all the animals\" or \"Give me the clothes,\" how does your child do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't group items by category words like \"animals,\" \"food,\" or \"toys\" yet.",
+                  "no": "Doesn't group items by category words like \"animals,\" \"food,\" or \"toys\" yet."
+                },
+                "learner": {
+                  "en": "Finds one or two items in the group, then stops or needs reminders to keep looking.",
+                  "no": "Finds one or two items in the group, then stops or needs reminders to keep looking."
+                },
+                "expert": {
+                  "en": "Gathers or points to all the items in that group on their own.",
+                  "no": "Gathers or points to all the items in that group on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't tried asking for whole groups of items yet.",
+                "no": "We haven't tried asking for whole groups of items yet."
+              },
+              "img": "images/checkin/aud-3.3.3.svg"
+            }
+          ]
+        },
+        {
+          "id": "auditory-comprehension.complex-syntactic-following",
+          "title": {
+            "en": "Complex Syntactic Following (Multi-Step & Spatial)",
+            "no": "Complex Syntactic Following (Multi-Step & Spatial)"
+          },
+          "description": {
+            "en": "Processing longer strings of information and relational concepts",
+            "no": "Processing longer strings of information and relational concepts"
+          },
+          "questions": [
+            {
+              "id": "auditory-comprehension.complex-syntactic-following.1",
+              "code": "AUD-3.4.1",
+              "title": {
+                "en": "Sequential Command Processing",
+                "no": "Sequential Command Processing"
+              },
+              "text": {
+                "en": "When you give 2 or 3 steps in a row—like \"Pick up your cup, put it in the sink, and come sit down\"—how does your child handle it?",
+                "no": "When you give 2 or 3 steps in a row—like \"Pick up your cup, put it in the sink, and come sit down\"—how does your child handle it?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Gets overwhelmed, walks away, or needs help completing even one step.",
+                  "no": "Gets overwhelmed, walks away, or needs help completing even one step."
+                },
+                "learner": {
+                  "en": "Does the first step well, then forgets the rest unless you repeat each step one at a time.",
+                  "no": "Does the first step well, then forgets the rest unless you repeat each step one at a time."
+                },
+                "expert": {
+                  "en": "Completes all 2 or 3 steps in order without needing reminders in between.",
+                  "no": "Completes all 2 or 3 steps in order without needing reminders in between."
+                }
+              },
+              "unsure": {
+                "en": "I usually break directions into single steps for them.",
+                "no": "I usually break directions into single steps for them."
+              },
+              "img": "images/checkin/aud-3.4.1.svg"
+            },
+            {
+              "id": "auditory-comprehension.complex-syntactic-following.2",
+              "code": "AUD-3.4.2",
+              "title": {
+                "en": "Spatial/Positional Navigation",
+                "no": "Spatial/Positional Navigation"
+              },
+              "text": {
+                "en": "Does your child understand location words like in, on, under, next to, or behind (for example, \"Put the block under the chair\" or \"Look behind the pillow\")?",
+                "no": "Does your child understand location words like in, on, under, next to, or behind (for example, \"Put the block under the chair\" or \"Look behind the pillow\")?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Places items anywhere or looks only where they can directly see without following the position word.",
+                  "no": "Places items anywhere or looks only where they can directly see without following the position word."
+                },
+                "learner": {
+                  "en": "Understands basic ones like \"in\" or \"on,\" though \"under\" or \"behind\" still needs pointing.",
+                  "no": "Understands basic ones like \"in\" or \"on,\" though \"under\" or \"behind\" still needs pointing."
+                },
+                "expert": {
+                  "en": "Follows directions using position words accurately on their own.",
+                  "no": "Follows directions using position words accurately on their own."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they follow the position word or my hand gestures.",
+                "no": "Hard to tell if they follow the position word or my hand gestures."
+              },
+              "img": "images/checkin/aud-3.4.2.svg"
+            },
+            {
+              "id": "auditory-comprehension.complex-syntactic-following.3",
+              "code": "AUD-3.4.3",
+              "title": {
+                "en": "Conditional Logic",
+                "no": "Conditional Logic"
+              },
+              "text": {
+                "en": "Can your child follow \"If/Then\" or rule-based directions—like \"If you have your shoes on, go to the door\" or \"Give me everything except the red block\"?",
+                "no": "Can your child follow \"If/Then\" or rule-based directions—like \"If you have your shoes on, go to the door\" or \"Give me everything except the red block\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Reacts only to the last few words they hear and misses the condition or rule.",
+                  "no": "Reacts only to the last few words they hear and misses the condition or rule."
+                },
+                "learner": {
+                  "en": "Gets simple \"If/Then\" rules when the situation is familiar, though \"except\" or tricky rules confuse them.",
+                  "no": "Gets simple \"If/Then\" rules when the situation is familiar, though \"except\" or tricky rules confuse them."
+                },
+                "expert": {
+                  "en": "Understands the rule and responds accurately without extra explanation.",
+                  "no": "Understands the rule and responds accurately without extra explanation."
+                }
+              },
+              "unsure": {
+                "en": "We haven't used \"If/Then\" or \"except\" directions with them yet.",
+                "no": "We haven't used \"If/Then\" or \"except\" directions with them yet."
+              },
+              "img": "images/checkin/aud-3.4.3.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observational-learning",
+      "title": {
+        "en": "Observational Learning",
+        "no": "Observational Learning"
+      },
+      "short": {
+        "en": "Copying others",
+        "no": "Copying others"
+      },
+      "description": {
+        "en": "Learning by watching and duplicating others.",
+        "no": "Learning by watching and duplicating others."
+      },
+      "skills": [
+        {
+          "id": "observational-learning.gross-fine-motor",
+          "title": {
+            "en": "Gross & Fine Motor Modeling",
+            "no": "Gross & Fine Motor Modeling"
+          },
+          "description": {
+            "en": "The ability to copy large and small body movements",
+            "no": "The ability to copy large and small body movements"
+          },
+          "questions": [
+            {
+              "id": "observational-learning.gross-fine-motor.1",
+              "code": "MIM-4.1.1",
+              "title": {
+                "en": "Functional Large Muscle Copying",
+                "no": "Functional Large Muscle Copying"
+              },
+              "text": {
+                "en": "When you show your child a big body movement—like clapping, waving, or jumping—and say \"Do this,\" what do they do?",
+                "no": "When you show your child a big body movement—like clapping, waving, or jumping—and say \"Do this,\" what do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Watches you without copying, or does a different movement instead.",
+                  "no": "Watches you without copying, or does a different movement instead."
+                },
+                "learner": {
+                  "en": "Copies a few favorite movements (like clapping), or needs a little hand-over-hand help to start.",
+                  "no": "Copies a few favorite movements (like clapping), or needs a little hand-over-hand help to start."
+                },
+                "expert": {
+                  "en": "Copies big body movements right away just by watching you.",
+                  "no": "Copies big body movements right away just by watching you."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried showing movements for them to copy yet.",
+                "no": "I haven't tried showing movements for them to copy yet."
               }
             },
             {
-              "id": "connect.shared-attention.2",
-              "text": {
-                "en": "When you point at something across the room and say \"Look!\", what happens?",
-                "no": "Når du peker på noe i rommet og sier «Se!», hva skjer?"
+              "id": "observational-learning.gross-fine-motor.2",
+              "code": "MIM-4.1.2",
+              "title": {
+                "en": "Fine Motor Precision",
+                "no": "Fine Motor Precision"
               },
-              "source": "cdc",
+              "text": {
+                "en": "Can your child copy smaller hand or finger movements—like pointing with one finger, giving a \"thumbs up,\" or wiggling fingers?",
+                "no": "Can your child copy smaller hand or finger movements—like pointing with one finger, giving a \"thumbs up,\" or wiggling fingers?"
+              },
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Doesn't look where you point.",
-                  "no": "Ser ikke dit du peker."
+                "beginner": {
+                  "en": "Doesn't copy hand or finger movements yet.",
+                  "no": "Doesn't copy hand or finger movements yet."
                 },
-                "starting": {
-                  "en": "Looks if you point close to the thing or touch it.",
-                  "no": "Ser hvis du peker helt nær tingen eller tar på den."
+                "learner": {
+                  "en": "Tries to copy with their whole hand, though exact finger positions are tricky.",
+                  "no": "Tries to copy with their whole hand, though exact finger positions are tricky."
                 },
-                "getting-there": {
-                  "en": "Follows your point across the room most of the time.",
-                  "no": "Følger pekingen din i rommet som oftest."
-                },
-                "got-it": {
-                  "en": "Follows your point or your eyes, indoors and outside.",
-                  "no": "Følger pekingen eller blikket ditt, både inne og ute."
+                "expert": {
+                  "en": "Copies specific hand and finger movements accurately on their own.",
+                  "no": "Copies specific hand and finger movements accurately on their own."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are trying to copy my fingers.",
+                "no": "Hard to tell if they are trying to copy my fingers."
+              }
+            },
+            {
+              "id": "observational-learning.gross-fine-motor.3",
+              "code": "MIM-4.1.3",
+              "title": {
+                "en": "Static Posture Maintenance",
+                "no": "Static Posture Maintenance"
+              },
+              "text": {
+                "en": "If you strike a simple pose—like putting your hands on your head or holding your arms out wide—and ask them to copy you, what happens?",
+                "no": "If you strike a simple pose—like putting your hands on your head or holding your arms out wide—and ask them to copy you, what happens?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't copy held poses yet.",
+                  "no": "Doesn't copy held poses yet."
+                },
+                "learner": {
+                  "en": "Briefly puts their hands or arms near the right spot, then drops them right away.",
+                  "no": "Briefly puts their hands or arms near the right spot, then drops them right away."
+                },
+                "expert": {
+                  "en": "Copies the pose and holds it for a few seconds just like you.",
+                  "no": "Copies the pose and holds it for a few seconds just like you."
+                }
+              },
+              "unsure": {
+                "en": "We haven't played copy-the-pose games yet.",
+                "no": "We haven't played copy-the-pose games yet."
               }
             }
           ]
         },
         {
-          "id": "connect.joining-in",
+          "id": "observational-learning.object-functional-modeling",
           "title": {
-            "en": "Joining in",
-            "no": "Bli med"
+            "en": "Object-Functional Modeling",
+            "no": "Object-Functional Modeling"
           },
           "description": {
-            "en": "Comes along when invited to an activity with you.",
-            "no": "Blir med når du inviterer til en aktivitet."
+            "en": "Watching how an object is used and repeating that specific action",
+            "no": "Watching how an object is used and repeating that specific action"
           },
           "questions": [
             {
-              "id": "connect.joining-in.1",
-              "text": {
-                "en": "When you sit down and start a game near {child}, like stacking blocks or blowing bubbles, what happens?",
-                "no": "Når du setter deg og starter en lek ved {child}, som å bygge med klosser eller blåse såpebobler, hva skjer?"
+              "id": "observational-learning.object-functional-modeling.1",
+              "code": "MIM-4.2.1",
+              "title": {
+                "en": "Singular Object Interaction",
+                "no": "Singular Object Interaction"
               },
-              "source": "everyday",
+              "text": {
+                "en": "When you show your child a simple action with one toy—like rolling a car or tapping a drum—and hand it to them, what do they do?",
+                "no": "When you show your child a simple action with one toy—like rolling a car or tapping a drum—and hand it to them, what do they do?"
+              },
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Moves away or carries on alone.",
-                  "no": "Går unna eller fortsetter alene."
+                "beginner": {
+                  "en": "Holds, mouths, drops, or spins the toy instead of copying what you did.",
+                  "no": "Holds, mouths, drops, or spins the toy instead of copying what you did."
                 },
-                "starting": {
-                  "en": "Watches and joins briefly if you use a favourite toy or snack.",
-                  "no": "Ser på og blir med en kort stund hvis du bruker en yndlingsleke eller noe godt."
+                "learner": {
+                  "en": "Copies the action with favorite toys, though they sometimes go back to playing their own way.",
+                  "no": "Copies the action with favorite toys, though they sometimes go back to playing their own way."
                 },
-                "getting-there": {
-                  "en": "Comes over and joins in with you, and sometimes with others.",
-                  "no": "Kommer bort og blir med deg, og noen ganger med andre."
-                },
-                "got-it": {
-                  "en": "Joins in happily with different grown-ups and sometimes starts games themselves.",
-                  "no": "Blir gladelig med ulike voksne og starter noen ganger lek selv."
+                "expert": {
+                  "en": "Repeats the exact action you just showed them on their own.",
+                  "no": "Repeats the exact action you just showed them on their own."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are copying me or just playing normally.",
+                "no": "Hard to tell if they are copying me or just playing normally."
+              }
+            },
+            {
+              "id": "observational-learning.object-functional-modeling.2",
+              "code": "MIM-4.2.2",
+              "title": {
+                "en": "Dual-Object Coordination",
+                "no": "Dual-Object Coordination"
+              },
+              "text": {
+                "en": "If you show your child how to use two items together—like putting a spoon in a bowl or placing a block on a tray—can they copy you?",
+                "no": "If you show your child how to use two items together—like putting a spoon in a bowl or placing a block on a tray—can they copy you?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Plays with only one item at a time and doesn't put them together like you showed.",
+                  "no": "Plays with only one item at a time and doesn't put them together like you showed."
+                },
+                "learner": {
+                  "en": "Copies simple combinations if the items are right in front of them, though they may need a reminder.",
+                  "no": "Copies simple combinations if the items are right in front of them, though they may need a reminder."
+                },
+                "expert": {
+                  "en": "Watches and copies two-item actions smoothly on their own.",
+                  "no": "Watches and copies two-item actions smoothly on their own."
+                }
+              },
+              "unsure": {
+                "en": "I haven't tried showing two-object actions like this yet.",
+                "no": "I haven't tried showing two-object actions like this yet."
+              }
+            },
+            {
+              "id": "observational-learning.object-functional-modeling.3",
+              "code": "MIM-4.2.3",
+              "title": {
+                "en": "Complex Material Handling",
+                "no": "Complex Material Handling"
+              },
+              "text": {
+                "en": "When you show your child how to use a simple tool—like pressing an ink stamp, using a glue stick, or using a rolling pin—how do they do?",
+                "no": "When you show your child how to use a simple tool—like pressing an ink stamp, using a glue stick, or using a rolling pin—how do they do?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Bangs, waves, or explores the tool without using it the way you showed.",
+                  "no": "Bangs, waves, or explores the tool without using it the way you showed."
+                },
+                "learner": {
+                  "en": "Tries to use the tool the right way, though they need a little help with grip or pressure.",
+                  "no": "Tries to use the tool the right way, though they need a little help with grip or pressure."
+                },
+                "expert": {
+                  "en": "Watches how you use the tool and copies the right motion on their own.",
+                  "no": "Watches how you use the tool and copies the right motion on their own."
+                }
+              },
+              "unsure": {
+                "en": "We haven't used tools like stamps or rolling pins together yet.",
+                "no": "We haven't used tools like stamps or rolling pins together yet."
               }
             }
           ]
         },
         {
-          "id": "connect.staying-with-it",
+          "id": "observational-learning.phonological-vocal-echoics",
           "title": {
-            "en": "Staying with it",
-            "no": "Holde fokus"
+            "en": "Phonological & Vocal Echoics",
+            "no": "Phonological & Vocal Echoics"
           },
           "description": {
-            "en": "Stays with a shared activity for a while.",
-            "no": "Holder på med en felles aktivitet en stund."
+            "en": "The 'Echoic' ability—repeating sounds, words, and rhythms",
+            "no": "The 'Echoic' ability—repeating sounds, words, and rhythms"
           },
           "questions": [
             {
-              "id": "connect.staying-with-it.1",
-              "text": {
-                "en": "During a shared activity that {child} likes, such as a puzzle or a book, how long do they stay with it?",
-                "no": "Under en felles aktivitet {child} liker, som et puslespill eller en bok, hvor lenge holder hen på?"
+              "id": "observational-learning.phonological-vocal-echoics.1",
+              "code": "MIM-4.3.1",
+              "title": {
+                "en": "Isolated Phoneme Reproduction",
+                "no": "Isolated Phoneme Reproduction"
               },
-              "source": "everyday",
+              "text": {
+                "en": "When you make a single simple sound—like \"Ah,\" \"Mmm,\" or \"Buh\"—and pause for your child to repeat it, what happens?",
+                "no": "When you make a single simple sound—like \"Ah,\" \"Mmm,\" or \"Buh\"—and pause for your child to repeat it, what happens?"
+              },
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Leaves within a few seconds.",
-                  "no": "Går fra etter noen sekunder."
+                "beginner": {
+                  "en": "Stays quiet or makes unrelated sounds instead of repeating yours.",
+                  "no": "Stays quiet or makes unrelated sounds instead of repeating yours."
                 },
-                "starting": {
-                  "en": "Stays a minute or two with a lot of encouragement.",
-                  "no": "Blir et minutt eller to med mye oppmuntring."
+                "learner": {
+                  "en": "Repeats a few favorite sounds sometimes, especially during songs or playful games.",
+                  "no": "Repeats a few favorite sounds sometimes, especially during songs or playful games."
                 },
-                "getting-there": {
-                  "en": "Stays a few minutes, with a reminder now and then.",
-                  "no": "Blir noen minutter, med en påminnelse nå og da."
-                },
-                "got-it": {
-                  "en": "Stays until the activity is finished, at home and in other places.",
-                  "no": "Blir til aktiviteten er ferdig, hjemme og andre steder."
+                "expert": {
+                  "en": "Repeats single vowel and consonant sounds right after hearing you.",
+                  "no": "Repeats single vowel and consonant sounds right after hearing you."
                 }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are repeating me or making sounds on their own.",
+                "no": "Hard to tell if they are repeating me or making sounds on their own."
+              }
+            },
+            {
+              "id": "observational-learning.phonological-vocal-echoics.2",
+              "code": "MIM-4.3.2",
+              "title": {
+                "en": "Syllabic Blending",
+                "no": "Syllabic Blending"
+              },
+              "text": {
+                "en": "Can your child repeat two sounds put together right after you say them—like \"Ma-ma,\" \"Ba-na,\" or \"Bye-bye\"?",
+                "no": "Can your child repeat two sounds put together right after you say them—like \"Ma-ma,\" \"Ba-na,\" or \"Bye-bye\"?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't repeat combined sounds yet.",
+                  "no": "Doesn't repeat combined sounds yet."
+                },
+                "learner": {
+                  "en": "Repeats just one part of the sound (like \"Ba\" for \"Ba-na\") or gets close.",
+                  "no": "Repeats just one part of the sound (like \"Ba\" for \"Ba-na\") or gets close."
+                },
+                "expert": {
+                  "en": "Repeats two-syllable sounds or short words clearly right after you.",
+                  "no": "Repeats two-syllable sounds or short words clearly right after you."
+                }
+              },
+              "unsure": {
+                "en": "I haven't noticed them repeating two-part sounds yet.",
+                "no": "I haven't noticed them repeating two-part sounds yet."
+              }
+            },
+            {
+              "id": "observational-learning.phonological-vocal-echoics.3",
+              "code": "MIM-4.3.3",
+              "title": {
+                "en": "Prosody & Inflection",
+                "no": "Prosody & Inflection"
+              },
+              "text": {
+                "en": "When you change how your voice sounds—like whispering, cheering loudly, or using a playful \"Uh-oh!\" voice—does your child copy your tone?",
+                "no": "When you change how your voice sounds—like whispering, cheering loudly, or using a playful \"Uh-oh!\" voice—does your child copy your tone?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Uses the same flat volume or tone without matching how your voice sounds.",
+                  "no": "Uses the same flat volume or tone without matching how your voice sounds."
+                },
+                "learner": {
+                  "en": "Copies fun voices or volume changes occasionally during songs or silly play.",
+                  "no": "Copies fun voices or volume changes occasionally during songs or silly play."
+                },
+                "expert": {
+                  "en": "Matches your volume, pitch, or playful expression when copying sounds or words.",
+                  "no": "Matches your volume, pitch, or playful expression when copying sounds or words."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if they are copying my tone of voice.",
+                "no": "Hard to tell if they are copying my tone of voice."
               }
             }
           ]
         },
         {
-          "id": "connect.new-people",
+          "id": "observational-learning.dynamic-sequence-observation",
           "title": {
-            "en": "New people",
-            "no": "Nye personer"
+            "en": "Dynamic Sequence Observation",
+            "no": "Dynamic Sequence Observation"
           },
           "description": {
-            "en": "Gets used to a new grown-up.",
-            "no": "Blir vant til en ny voksen."
+            "en": "Watching a series of actions and performing the routine",
+            "no": "Watching a series of actions and performing the routine"
           },
           "questions": [
             {
-              "id": "connect.new-people.1",
-              "text": {
-                "en": "When a new grown-up visits, like a babysitter or a new teacher, how does {child} respond after the first few minutes?",
-                "no": "Når en ny voksen kommer, som en barnevakt eller en ny pedagog, hvordan reagerer {child} etter de første minuttene?"
+              "id": "observational-learning.dynamic-sequence-observation.1",
+              "code": "MIM-4.4.1",
+              "title": {
+                "en": "Chained Action Imitation",
+                "no": "Chained Action Imitation"
               },
-              "source": "everyday",
+              "text": {
+                "en": "If you do 2 or 3 actions in a row—like clapping your hands and then touching your nose—can your child copy both in order?",
+                "no": "If you do 2 or 3 actions in a row—like clapping your hands and then touching your nose—can your child copy both in order?"
+              },
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Stays very upset or hides the whole time.",
-                  "no": "Er veldig lei seg eller gjemmer seg hele tiden."
+                "beginner": {
+                  "en": "Only copies one action at a time, or gets confused when two actions are combined.",
+                  "no": "Only copies one action at a time, or gets confused when two actions are combined."
                 },
-                "starting": {
-                  "en": "Calms if a familiar person stays close, but avoids the new person.",
-                  "no": "Roer seg hvis en kjent person er nær, men unngår den nye."
+                "learner": {
+                  "en": "Copies the first or last action, but forgets the middle step unless shown again.",
+                  "no": "Copies the first or last action, but forgets the middle step unless shown again."
                 },
-                "getting-there": {
-                  "en": "Accepts the new person and plays near them after a while.",
-                  "no": "Godtar den nye personen og leker i nærheten etter en stund."
-                },
-                "got-it": {
-                  "en": "Plays and does activities with the new person without a familiar adult close by.",
-                  "no": "Leker og gjør aktiviteter med den nye personen uten en kjent voksen like ved."
+                "expert": {
+                  "en": "Watches the whole sequence and copies all 2–3 steps in the right order.",
+                  "no": "Watches the whole sequence and copies all 2–3 steps in the right order."
                 }
+              },
+              "unsure": {
+                "en": "We haven't tried copying 2- or 3-step movements yet.",
+                "no": "We haven't tried copying 2- or 3-step movements yet."
+              }
+            },
+            {
+              "id": "observational-learning.dynamic-sequence-observation.2",
+              "code": "MIM-4.4.2",
+              "title": {
+                "en": "Environmental Social Mimicry",
+                "no": "Environmental Social Mimicry"
+              },
+              "text": {
+                "en": "In a group or around family, does your child naturally copy what others are doing without being asked (like sitting down when everyone sits for snack)?",
+                "no": "In a group or around family, does your child naturally copy what others are doing without being asked (like sitting down when everyone sits for snack)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Does their own thing without noticing or copying what kids or adults around them are doing.",
+                  "no": "Does their own thing without noticing or copying what kids or adults around them are doing."
+                },
+                "learner": {
+                  "en": "Occasionally follows what others do, though they still need an adult to call them over most of the time.",
+                  "no": "Occasionally follows what others do, though they still need an adult to call them over most of the time."
+                },
+                "expert": {
+                  "en": "Notices what others are doing and naturally joins in or copies them on their own.",
+                  "no": "Notices what others are doing and naturally joins in or copies them on their own."
+                }
+              },
+              "unsure": {
+                "en": "They haven't been in many group settings lately to tell.",
+                "no": "They haven't been in many group settings lately to tell."
+              }
+            },
+            {
+              "id": "observational-learning.dynamic-sequence-observation.3",
+              "code": "MIM-4.4.3",
+              "title": {
+                "en": "Delayed Modeling",
+                "no": "Delayed Modeling"
+              },
+              "text": {
+                "en": "Does your child ever copy something they saw someone else do earlier in the day or the next day (like trying a toy the way another child played with it earlier)?",
+                "no": "Does your child ever copy something they saw someone else do earlier in the day or the next day (like trying a toy the way another child played with it earlier)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Only copies things right in the moment, or doesn't copy actions seen earlier.",
+                  "no": "Only copies things right in the moment, or doesn't copy actions seen earlier."
+                },
+                "learner": {
+                  "en": "Occasionally copies something they saw earlier, usually from a favorite show or family member.",
+                  "no": "Occasionally copies something they saw earlier, usually from a favorite show or family member."
+                },
+                "expert": {
+                  "en": "Often remembers and tries out actions, play ideas, or phrases they saw hours or days earlier.",
+                  "no": "Often remembers and tries out actions, play ideas, or phrases they saw hours or days earlier."
+                }
+              },
+              "unsure": {
+                "en": "Hard to tell if their play ideas came from watching someone earlier.",
+                "no": "Hard to tell if their play ideas came from watching someone earlier."
               }
             }
           ]
@@ -283,647 +1682,155 @@
       ]
     },
     {
-      "id": "feelings",
+      "id": "expressive-outreach",
       "title": {
-        "en": "Feelings and self-regulation",
-        "no": "Følelser og selvregulering"
+        "en": "Expressive Outreach & Identification",
+        "no": "Expressive Outreach & Identification"
       },
       "short": {
-        "en": "Feelings",
-        "no": "Følelser"
-      },
-      "description": {
-        "en": "Calming down, coping with change and waiting, showing feelings, and comfort with sounds, textures and busy places.",
-        "no": "Å roe seg, takle endringer og venting, vise følelser, og trives med lyder, materialer og travle steder."
-      },
-      "skills": [
-        {
-          "id": "feelings.calming",
-          "title": {
-            "en": "Calming down",
-            "no": "Roe seg ned"
-          },
-          "description": {
-            "en": "Settles after being upset.",
-            "no": "Finner roen etter å ha blitt lei seg eller sint."
-          },
-          "questions": [
-            {
-              "id": "feelings.calming.1",
-              "text": {
-                "en": "After {child} gets very upset, what helps them calm down?",
-                "no": "Når {child} har blitt veldig lei seg eller sint, hva hjelper hen å roe seg?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Very little helps; it has to pass on its own.",
-                  "no": "Lite hjelper; det må gå over av seg selv."
-                },
-                "starting": {
-                  "en": "Calms with a lot of help: holding, a favourite item or a quiet place.",
-                  "no": "Roer seg med mye hjelp: å bli holdt, en yndlingsting eller et rolig sted."
-                },
-                "getting-there": {
-                  "en": "Calms with a little help, such as a reminder of a calming thing that works.",
-                  "no": "Roer seg med litt hjelp, som en påminnelse om noe som pleier å virke."
-                },
-                "got-it": {
-                  "en": "Often finds their own way to calm, like asking for a hug or going to a quiet corner.",
-                  "no": "Finner ofte selv en måte å roe seg på, som å be om en klem eller gå til et rolig sted."
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "feelings.change-waiting",
-          "title": {
-            "en": "Change and waiting",
-            "no": "Endringer og venting"
-          },
-          "description": {
-            "en": "Copes when plans change or when they must wait.",
-            "no": "Takler at planer endres eller at man må vente."
-          },
-          "questions": [
-            {
-              "id": "feelings.change-waiting.1",
-              "text": {
-                "en": "When a plan changes, like the park is closed or a different route home, how does {child} cope?",
-                "no": "Når en plan endres, som at parken er stengt eller dere går en annen vei hjem, hvordan takler {child} det?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Gets very upset and it takes a long time to recover.",
-                  "no": "Blir veldig lei seg, og det tar lang tid å komme seg."
-                },
-                "starting": {
-                  "en": "Copes if warned well ahead, ideally with pictures.",
-                  "no": "Takler det hvis hen får beskjed i god tid, helst med bilder."
-                },
-                "getting-there": {
-                  "en": "Copes with small changes after a short explanation.",
-                  "no": "Takler små endringer etter en kort forklaring."
-                },
-                "got-it": {
-                  "en": "Copes with most changes, even unexpected ones, in different places.",
-                  "no": "Takler de fleste endringer, også uventede, på ulike steder."
-                }
-              }
-            },
-            {
-              "id": "feelings.change-waiting.2",
-              "text": {
-                "en": "When {child} has to wait, like for food to cool or for a turn on the swing, what happens?",
-                "no": "Når {child} må vente, som på at maten skal bli kald eller på tur på husken, hva skjer?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Can't wait at all yet; gets upset straight away.",
-                  "no": "Klarer ikke å vente ennå; blir lei seg med en gang."
-                },
-                "starting": {
-                  "en": "Waits a few seconds with something to hold or a timer to watch.",
-                  "no": "Venter noen sekunder med noe å holde eller en tidtaker å se på."
-                },
-                "getting-there": {
-                  "en": "Waits a minute or two with a reminder.",
-                  "no": "Venter et minutt eller to med en påminnelse."
-                },
-                "got-it": {
-                  "en": "Waits calmly for a few minutes, at home and outside.",
-                  "no": "Venter rolig i noen minutter, hjemme og ute."
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "feelings.feelings",
-          "title": {
-            "en": "Showing feelings",
-            "no": "Vise følelser"
-          },
-          "description": {
-            "en": "Shows or names how they feel.",
-            "no": "Viser eller sier hvordan hen har det."
-          },
-          "questions": [
-            {
-              "id": "feelings.feelings.1",
-              "text": {
-                "en": "How does {child} let you know they are happy, sad, angry or scared?",
-                "no": "Hvordan viser {child} at hen er glad, lei seg, sint eller redd?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Hard to tell; feelings mostly show as crying or shutting down.",
-                  "no": "Vanskelig å se; følelser viser seg mest som gråt eller at hen stenger av."
-                },
-                "starting": {
-                  "en": "Shows clear signs you have learned to read, like a certain sound or movement.",
-                  "no": "Viser tydelige tegn du har lært å lese, som en bestemt lyd eller bevegelse."
-                },
-                "getting-there": {
-                  "en": "Points to a feelings picture or uses a feeling word when asked.",
-                  "no": "Peker på et følelsesbilde eller bruker et følelsesord når du spør."
-                },
-                "got-it": {
-                  "en": "Tells or shows you the feeling and sometimes why, without being asked.",
-                  "no": "Forteller eller viser følelsen og noen ganger hvorfor, uten å bli spurt."
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "feelings.sensory",
-          "title": {
-            "en": "Sensory comfort",
-            "no": "Sansetrygghet"
-          },
-          "description": {
-            "en": "Copes with sounds, textures, smells and busy places.",
-            "no": "Takler lyder, materialer, lukter og travle steder."
-          },
-          "questions": [
-            {
-              "id": "feelings.sensory.1",
-              "text": {
-                "en": "In loud or busy places, like a shop, a birthday party or the barnehage hall, how does {child} manage?",
-                "no": "På bråkete eller travle steder, som en butikk, et bursdagsselskap eller fellesrommet i barnehagen, hvordan har {child} det?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Can't stay; covers ears, runs or melts down.",
-                  "no": "Klarer ikke å være der; holder for ørene, løper eller får nedsmelting."
-                },
-                "starting": {
-                  "en": "Manages a short time with headphones, a favourite item or a grown-up close.",
-                  "no": "Klarer en kort stund med hørselvern, en yndlingsting eller en voksen nær."
-                },
-                "getting-there": {
-                  "en": "Manages most familiar busy places with a break now and then.",
-                  "no": "Klarer de fleste kjente travle steder med en pause nå og da."
-                },
-                "got-it": {
-                  "en": "Manages new busy places too, or asks for a break when needed.",
-                  "no": "Klarer også nye travle steder, eller ber om pause ved behov."
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "understand",
-      "title": {
-        "en": "Understanding",
-        "no": "Forståelse"
-      },
-      "short": {
-        "en": "Understanding",
-        "no": "Forståelse"
-      },
-      "description": {
-        "en": "Responding to their name, following directions, knowing words and pictures, and understanding questions and stories.",
-        "no": "Å reagere på navnet sitt, følge beskjeder, kjenne ord og bilder, og forstå spørsmål og fortellinger."
-      },
-      "skills": [
-        {
-          "id": "understand.name",
-          "title": {
-            "en": "Responding to name",
-            "no": "Reagere på navnet"
-          },
-          "description": {
-            "en": "Turns or looks up when called.",
-            "no": "Snur seg eller ser opp når noen roper navnet."
-          },
-          "questions": [
-            {
-              "id": "understand.name.1",
-              "text": {
-                "en": "When you call {child}'s name from across the room, what happens?",
-                "no": "Når du roper navnet til {child} fra den andre siden av rommet, hva skjer?"
-              },
-              "source": "cdc",
-              "examples": {
-                "not-yet": {
-                  "en": "Rarely reacts.",
-                  "no": "Reagerer sjelden."
-                },
-                "starting": {
-                  "en": "Reacts if you come close, touch their shoulder or call several times.",
-                  "no": "Reagerer hvis du kommer nær, tar på skulderen eller roper flere ganger."
-                },
-                "getting-there": {
-                  "en": "Looks up most of the time at home.",
-                  "no": "Ser opp som oftest hjemme."
-                },
-                "got-it": {
-                  "en": "Turns to you or answers, with different people and in different places.",
-                  "no": "Snur seg mot deg eller svarer, med ulike personer og på ulike steder."
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "understand.directions",
-          "title": {
-            "en": "Following directions",
-            "no": "Følge beskjeder"
-          },
-          "description": {
-            "en": "Does what is asked, from one step to several.",
-            "no": "Gjør det hen blir bedt om, fra ett til flere steg."
-          },
-          "questions": [
-            {
-              "id": "understand.directions.1",
-              "text": {
-                "en": "When you ask {child} to do something simple without pointing, like \"Give me the cup\", what happens?",
-                "no": "Når du ber {child} om noe enkelt uten å peke, som «Gi meg koppen», hva skjer?"
-              },
-              "source": "cdc",
-              "examples": {
-                "not-yet": {
-                  "en": "Doesn't seem to follow yet.",
-                  "no": "Ser ikke ut til å følge ennå."
-                },
-                "starting": {
-                  "en": "Follows if you also point, show or help their hand.",
-                  "no": "Følger hvis du også peker, viser eller hjelper hånden."
-                },
-                "getting-there": {
-                  "en": "Follows familiar one-step requests at home.",
-                  "no": "Følger kjente beskjeder med ett steg hjemme."
-                },
-                "got-it": {
-                  "en": "Follows simple requests from different people, even new ones.",
-                  "no": "Følger enkle beskjeder fra ulike personer, også nye beskjeder."
-                }
-              }
-            },
-            {
-              "id": "understand.directions.2",
-              "text": {
-                "en": "What about two steps in a row, like \"Get your shoes and sit on the bench\"?",
-                "no": "Hva med to steg etter hverandre, som «Hent skoene og sett deg på benken»?"
-              },
-              "source": "cdc",
-              "examples": {
-                "not-yet": {
-                  "en": "Does neither step, or just one.",
-                  "no": "Gjør ingen av stegene, eller bare ett."
-                },
-                "starting": {
-                  "en": "Does both with a reminder after the first step.",
-                  "no": "Gjør begge med en påminnelse etter første steg."
-                },
-                "getting-there": {
-                  "en": "Does both steps for familiar routines.",
-                  "no": "Gjør begge stegene i kjente rutiner."
-                },
-                "got-it": {
-                  "en": "Does two or more steps, even for new requests.",
-                  "no": "Gjør to eller flere steg, også ved nye beskjeder."
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "understand.words",
-          "title": {
-            "en": "Knowing words",
-            "no": "Kjenne ord"
-          },
-          "description": {
-            "en": "Finds things, pictures and actions you name.",
-            "no": "Finner ting, bilder og handlinger du nevner."
-          },
-          "questions": [
-            {
-              "id": "understand.words.1",
-              "text": {
-                "en": "When you name something {child} knows, like \"Where's the ball?\", can they find it among other things?",
-                "no": "Når du nevner noe {child} kjenner, som «Hvor er ballen?», finner hen det blant andre ting?"
-              },
-              "source": "cdc",
-              "examples": {
-                "not-yet": {
-                  "en": "Not yet.",
-                  "no": "Ikke ennå."
-                },
-                "starting": {
-                  "en": "Finds a few favourite things when only two are offered.",
-                  "no": "Finner noen yndlingsting når det bare er to å velge mellom."
-                },
-                "getting-there": {
-                  "en": "Finds many familiar things and pictures at home.",
-                  "no": "Finner mange kjente ting og bilder hjemme."
-                },
-                "got-it": {
-                  "en": "Finds things, pictures and body parts by name, in books, at home and outside.",
-                  "no": "Finner ting, bilder og kroppsdeler etter navn, i bøker, hjemme og ute."
-                }
-              }
-            },
-            {
-              "id": "understand.words.2",
-              "text": {
-                "en": "Does {child} understand action words, like \"jump\", \"eat\" or \"sleep\", in pictures or play?",
-                "no": "Forstår {child} handlingsord, som «hoppe», «spise» eller «sove», i bilder eller lek?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Not yet.",
-                  "no": "Ikke ennå."
-                },
-                "starting": {
-                  "en": "Understands one or two with gestures.",
-                  "no": "Forstår ett eller to med tegn eller gester."
-                },
-                "getting-there": {
-                  "en": "Understands several familiar action words.",
-                  "no": "Forstår flere kjente handlingsord."
-                },
-                "got-it": {
-                  "en": "Understands many action words in books, play and daily life.",
-                  "no": "Forstår mange handlingsord i bøker, lek og hverdag."
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "understand.questions",
-          "title": {
-            "en": "Questions and stories",
-            "no": "Spørsmål og fortellinger"
-          },
-          "description": {
-            "en": "Understands who, what and where questions and short stories.",
-            "no": "Forstår hvem-, hva- og hvor-spørsmål og korte fortellinger."
-          },
-          "questions": [
-            {
-              "id": "understand.questions.1",
-              "text": {
-                "en": "When you read a short picture book together and ask \"Who is that?\" or \"Where did the cat go?\", what happens?",
-                "no": "Når dere leser en kort bildebok og du spør «Hvem er det?» eller «Hvor ble katten av?», hva skjer?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Doesn't answer or point yet.",
-                  "no": "Svarer eller peker ikke ennå."
-                },
-                "starting": {
-                  "en": "Points to the answer if you give two choices.",
-                  "no": "Peker på svaret hvis du gir to valg."
-                },
-                "getting-there": {
-                  "en": "Answers who and what questions about familiar books.",
-                  "no": "Svarer på hvem- og hva-spørsmål om kjente bøker."
-                },
-                "got-it": {
-                  "en": "Answers who, what and where questions about new stories too.",
-                  "no": "Svarer på hvem-, hva- og hvor-spørsmål også om nye fortellinger."
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "express",
-      "title": {
         "en": "Expressing",
-        "no": "Uttrykke seg"
-      },
-      "short": {
-        "en": "Expressing",
-        "no": "Uttrykk"
+        "no": "Expressing"
       },
       "description": {
-        "en": "Asking, saying no, naming, describing and telling, in any form: speech, signs, pictures or a device all count.",
-        "no": "Å be om ting, si nei, benevne, beskrive og fortelle, på alle måter: tale, tegn, bilder og talemaskin teller likt."
+        "en": "Transitioning from basic needs to identifying the world and using voice independently.",
+        "no": "Transitioning from basic needs to identifying the world and using voice independently."
       },
       "skills": [
         {
-          "id": "express.asking",
+          "id": "expressive-outreach.functional-requesting",
           "title": {
-            "en": "Asking for things",
-            "no": "Be om ting"
+            "en": "Functional Requesting (Need Signaling)",
+            "no": "Functional Requesting (Need Signaling)"
           },
           "description": {
-            "en": "Lets you know what they want.",
-            "no": "Viser eller sier hva hen vil ha."
+            "en": "Using communication to obtain desired items or activities",
+            "no": "Using communication to obtain desired items or activities"
           },
           "questions": [
             {
-              "id": "express.asking.1",
+              "id": "expressive-outreach.functional-requesting.1",
               "text": {
-                "en": "When {child} wants something out of reach, like a snack on a shelf, what do they usually do?",
-                "no": "Når {child} vil ha noe som er utenfor rekkevidde, som noe å spise på en hylle, hva gjør hen vanligvis?"
+                "en": "How does your child let you know what they want (food, toy, help)?",
+                "no": "How does your child let you know what they want (food, toy, help)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Cries or waits for you to guess.",
-                  "no": "Gråter eller venter på at du skal gjette."
+                "beginner": {
+                  "en": "Cries, pulls, or has a meltdown without clear signals.",
+                  "no": "Cries, pulls, or has a meltdown without clear signals."
                 },
-                "starting": {
-                  "en": "Pulls your hand to it, or asks if you show how first.",
-                  "no": "Drar deg i hånden dit, eller ber om det hvis du viser hvordan først."
+                "learner": {
+                  "en": "Points, hands you a picture, or says a word when prompted.",
+                  "no": "Points, hands you a picture, or says a word when prompted."
                 },
-                "getting-there": {
-                  "en": "Points, signs, uses a picture or says a word, mostly at home.",
-                  "no": "Peker, bruker tegn, et bilde eller sier et ord, mest hjemme."
-                },
-                "got-it": {
-                  "en": "Asks clearly in their own way, with anyone, at home and outside.",
-                  "no": "Ber tydelig på sin måte, til hvem som helst, hjemme og ute."
-                }
-              }
-            },
-            {
-              "id": "express.asking.2",
-              "text": {
-                "en": "When {child} needs help, like opening a box or fixing a toy, how do they ask?",
-                "no": "Når {child} trenger hjelp, som å åpne en boks eller fikse en leke, hvordan ber hen om det?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Gets upset or gives up.",
-                  "no": "Blir frustrert eller gir opp."
-                },
-                "starting": {
-                  "en": "Brings it to you if you're close.",
-                  "no": "Kommer med den til deg hvis du er nær."
-                },
-                "getting-there": {
-                  "en": "Asks for help with a word, sign or picture at home.",
-                  "no": "Ber om hjelp med ord, tegn eller bilde hjemme."
-                },
-                "got-it": {
-                  "en": "Asks for help with different people, including at barnehage or school.",
-                  "no": "Ber om hjelp hos ulike personer, også i barnehagen eller på skolen."
+                "expert": {
+                  "en": "Spontaneously asks using full words or short sentences ('I want juice').",
+                  "no": "Spontaneously asks using full words or short sentences ('I want juice')."
                 }
               }
             }
           ]
         },
         {
-          "id": "express.saying-no",
+          "id": "expressive-outreach.environmental-identification",
           "title": {
-            "en": "Saying no and stop",
-            "no": "Si nei og stopp"
+            "en": "Environmental Identification (Labeling/Tacts)",
+            "no": "Environmental Identification (Labeling/Tacts)"
           },
           "description": {
-            "en": "Refuses or protests in a clear, safe way.",
-            "no": "Sier nei eller protesterer på en tydelig og trygg måte."
+            "en": "Naming things in the world without wanting them",
+            "no": "Naming things in the world without wanting them"
           },
           "questions": [
             {
-              "id": "express.saying-no.1",
+              "id": "expressive-outreach.environmental-identification.1",
               "text": {
-                "en": "When {child} doesn't want something, like a food or an activity, how do they show it?",
-                "no": "Når {child} ikke vil ha noe, som en matrett eller en aktivitet, hvordan viser hen det?"
+                "en": "Does your child name things they see (a dog, a car, mum)?",
+                "no": "Does your child name things they see (a dog, a car, mum)?"
               },
-              "source": "everyday",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Mostly by crying, hitting or throwing.",
-                  "no": "Mest ved å gråte, slå eller kaste."
+                "beginner": {
+                  "en": "Doesn't yet name things spontaneously.",
+                  "no": "Doesn't yet name things spontaneously."
                 },
-                "starting": {
-                  "en": "Pushes it away or turns away.",
-                  "no": "Dytter det bort eller snur seg vekk."
+                "learner": {
+                  "en": "Names objects when you ask 'What's that?'",
+                  "no": "Names objects when you ask 'What's that?'"
                 },
-                "getting-there": {
-                  "en": "Shakes their head, signs or says \"no\" most of the time.",
-                  "no": "Rister på hodet, bruker tegn eller sier «nei» som oftest."
-                },
-                "got-it": {
-                  "en": "Says or signs \"no\", \"stop\" or \"finished\" calmly, with different people.",
-                  "no": "Sier eller viser «nei», «stopp» eller «ferdig» rolig, med ulike personer."
+                "expert": {
+                  "en": "Spontaneously labels things and tells you about them ('Look, big bus!').",
+                  "no": "Spontaneously labels things and tells you about them ('Look, big bus!')."
                 }
               }
             }
           ]
         },
         {
-          "id": "express.naming",
+          "id": "expressive-outreach.feature-property-description",
           "title": {
-            "en": "Naming",
-            "no": "Benevne"
+            "en": "Feature & Property Description",
+            "no": "Feature & Property Description"
           },
           "description": {
-            "en": "Names people, things and actions.",
-            "no": "Sier navn på personer, ting og handlinger."
+            "en": "Using adjectives and descriptors to provide more detail",
+            "no": "Using adjectives and descriptors to provide more detail"
           },
           "questions": [
             {
-              "id": "express.naming.1",
+              "id": "expressive-outreach.feature-property-description.1",
               "text": {
-                "en": "When you look at pictures or things together and ask \"What's this?\", what does {child} do?",
-                "no": "Når dere ser på bilder eller ting sammen og du spør «Hva er det?», hva gjør {child}?"
+                "en": "Can your child describe an object (its colour, size, or what it does)?",
+                "no": "Can your child describe an object (its colour, size, or what it does)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Doesn't name things yet.",
-                  "no": "Benevner ikke ting ennå."
+                "beginner": {
+                  "en": "Doesn't yet describe — only names the object.",
+                  "no": "Doesn't yet describe — only names the object."
                 },
-                "starting": {
-                  "en": "Names a few things if you say the first sound.",
-                  "no": "Benevner noen ting hvis du sier første lyd."
+                "learner": {
+                  "en": "Adds one feature ('red ball', 'big dog') when prompted.",
+                  "no": "Adds one feature ('red ball', 'big dog') when prompted."
                 },
-                "getting-there": {
-                  "en": "Names many familiar things in their own way.",
-                  "no": "Benevner mange kjente ting på sin måte."
-                },
-                "got-it": {
-                  "en": "Names things, people and actions, including new ones, in books and outside.",
-                  "no": "Benevner ting, personer og handlinger, også nye, i bøker og ute."
+                "expert": {
+                  "en": "Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks').",
+                  "no": "Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks')."
                 }
               }
             }
           ]
         },
         {
-          "id": "express.telling",
+          "id": "expressive-outreach.spontaneous-narrative-initiation",
           "title": {
-            "en": "Telling and describing",
-            "no": "Fortelle og beskrive"
+            "en": "Spontaneous Narrative Initiation",
+            "no": "Spontaneous Narrative Initiation"
           },
           "description": {
-            "en": "Shares news, comments and describes.",
-            "no": "Forteller, kommenterer og beskriver."
+            "en": "Sharing observations without a direct prompt",
+            "no": "Sharing observations without a direct prompt"
           },
           "questions": [
             {
-              "id": "express.telling.1",
+              "id": "expressive-outreach.spontaneous-narrative-initiation.1",
               "text": {
-                "en": "Does {child} tell you about things without being asked, like \"Big truck!\" or something from their day?",
-                "no": "Forteller {child} om ting uten å bli spurt, som «Stor lastebil!» eller noe fra dagen?"
+                "en": "Does your child start conversations or tell you about their day on their own?",
+                "no": "Does your child start conversations or tell you about their day on their own?"
               },
-              "source": "everyday",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Not yet; mostly talks or signs to get things.",
-                  "no": "Ikke ennå; snakker eller bruker tegn mest for å få ting."
+                "beginner": {
+                  "en": "Doesn't yet initiate — only responds when asked.",
+                  "no": "Doesn't yet initiate — only responds when asked."
                 },
-                "starting": {
-                  "en": "Comments now and then on very exciting things.",
-                  "no": "Kommenterer nå og da på veldig spennende ting."
+                "learner": {
+                  "en": "Shares short comments ('I went park').",
+                  "no": "Shares short comments ('I went park')."
                 },
-                "getting-there": {
-                  "en": "Often comments with a few words, signs or pictures.",
-                  "no": "Kommenterer ofte med noen ord, tegn eller bilder."
-                },
-                "got-it": {
-                  "en": "Tells you about things that happened, using sentences or several signs or pictures.",
-                  "no": "Forteller om ting som har skjedd, med setninger eller flere tegn eller bilder."
-                }
-              }
-            },
-            {
-              "id": "express.telling.2",
-              "text": {
-                "en": "When {child} talks or signs, how long are the messages?",
-                "no": "Når {child} snakker eller bruker tegn, hvor lange er beskjedene?"
-              },
-              "source": "cdc",
-              "examples": {
-                "not-yet": {
-                  "en": "Single sounds or no words yet.",
-                  "no": "Enkeltlyder eller ingen ord ennå."
-                },
-                "starting": {
-                  "en": "Single words, signs or pictures.",
-                  "no": "Enkeltord, tegn eller bilder."
-                },
-                "getting-there": {
-                  "en": "Two or three words together, like \"more juice\".",
-                  "no": "To eller tre ord sammen, som «mer saft»."
-                },
-                "got-it": {
-                  "en": "Short sentences, like \"I want the red car\".",
-                  "no": "Korte setninger, som «jeg vil ha den røde bilen»."
+                "expert": {
+                  "en": "Tells full stories or news without being asked.",
+                  "no": "Tells full stories or news without being asked."
                 }
               }
             }
@@ -932,197 +1839,155 @@
       ]
     },
     {
-      "id": "social",
+      "id": "structural-language",
       "title": {
-        "en": "Social and play",
-        "no": "Samspill og lek"
+        "en": "Structural Language Mastery",
+        "no": "Structural Language Mastery"
       },
       "short": {
-        "en": "Social and play",
-        "no": "Samspill og lek"
+        "en": "Sentences",
+        "no": "Sentences"
       },
       "description": {
-        "en": "Copying others, taking turns, playing alongside and with others, and pretend play.",
-        "no": "Å herme etter andre, vente på tur, leke ved siden av og sammen med andre, og late som-lek."
+        "en": "The transition from single-word labels to complex, grammatically correct sentences.",
+        "no": "The transition from single-word labels to complex, grammatically correct sentences."
       },
       "skills": [
         {
-          "id": "social.copying",
+          "id": "structural-language.morphological-inflections",
           "title": {
-            "en": "Copying others",
-            "no": "Herme"
+            "en": "Morphological Inflections (Word Endings)",
+            "no": "Morphological Inflections (Word Endings)"
           },
           "description": {
-            "en": "Copies actions, sounds and words.",
-            "no": "Hermer etter bevegelser, lyder og ord."
+            "en": "Modifying base words to indicate number or time",
+            "no": "Modifying base words to indicate number or time"
           },
           "questions": [
             {
-              "id": "social.copying.1",
+              "id": "structural-language.morphological-inflections.1",
               "text": {
-                "en": "When you clap, wave or make a funny face, does {child} copy you?",
-                "no": "Når du klapper, vinker eller lager en morsom grimase, hermer {child} etter deg?"
+                "en": "Does your child use word endings correctly (plurals, -ing, -ed)?",
+                "no": "Does your child use word endings correctly (plurals, -ing, -ed)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Not yet.",
-                  "no": "Ikke ennå."
+                "beginner": {
+                  "en": "Uses only single root words ('dog', 'run').",
+                  "no": "Uses only single root words ('dog', 'run')."
                 },
-                "starting": {
-                  "en": "Copies sometimes if you help their hands.",
-                  "no": "Hermer noen ganger hvis du hjelper hendene."
+                "learner": {
+                  "en": "Uses some endings inconsistently ('runned', 'foots').",
+                  "no": "Uses some endings inconsistently ('runned', 'foots')."
                 },
-                "getting-there": {
-                  "en": "Copies simple actions with family.",
-                  "no": "Hermer enkle bevegelser med familien."
-                },
-                "got-it": {
-                  "en": "Copies actions, sounds and words from different people, also new ones.",
-                  "no": "Hermer bevegelser, lyder og ord fra ulike personer, også nye."
-                }
-              }
-            },
-            {
-              "id": "social.copying.2",
-              "text": {
-                "en": "Does {child} copy everyday things grown-ups do, like sweeping, stirring or talking on the phone?",
-                "no": "Hermer {child} etter hverdagsting voksne gjør, som å feie, røre i gryta eller snakke i telefonen?"
-              },
-              "source": "cdc",
-              "examples": {
-                "not-yet": {
-                  "en": "Not yet.",
-                  "no": "Ikke ennå."
-                },
-                "starting": {
-                  "en": "Sometimes, if you show them right in front of them.",
-                  "no": "Noen ganger, hvis du viser det rett foran hen."
-                },
-                "getting-there": {
-                  "en": "Often copies at home.",
-                  "no": "Hermer ofte hjemme."
-                },
-                "got-it": {
-                  "en": "Copies on their own during play, at home and at barnehage.",
-                  "no": "Hermer på eget initiativ i lek, hjemme og i barnehagen."
+                "expert": {
+                  "en": "Uses plurals, past tense and -ing endings correctly most of the time.",
+                  "no": "Uses plurals, past tense and -ing endings correctly most of the time."
                 }
               }
             }
           ]
         },
         {
-          "id": "social.turns",
+          "id": "structural-language.syntactic-complexity",
           "title": {
-            "en": "Taking turns",
-            "no": "Vente på tur"
+            "en": "Syntactic Complexity (Sentence Building)",
+            "no": "Syntactic Complexity (Sentence Building)"
           },
           "description": {
-            "en": "Takes turns in a game or with a toy.",
-            "no": "Venter på tur i en lek eller med en leke."
+            "en": "Increasing the length and variety of word combinations",
+            "no": "Increasing the length and variety of word combinations"
           },
           "questions": [
             {
-              "id": "social.turns.1",
+              "id": "structural-language.syntactic-complexity.1",
               "text": {
-                "en": "In a simple game with you, like rolling a ball back and forth, does {child} take turns?",
-                "no": "I en enkel lek med deg, som å trille en ball fram og tilbake, venter {child} på tur?"
+                "en": "How long are the sentences your child speaks?",
+                "no": "How long are the sentences your child speaks?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Doesn't give the ball back yet.",
-                  "no": "Gir ikke ballen tilbake ennå."
+                "beginner": {
+                  "en": "Mostly single words.",
+                  "no": "Mostly single words."
                 },
-                "starting": {
-                  "en": "Takes a turn or two with a lot of help.",
-                  "no": "Tar en tur eller to med mye hjelp."
+                "learner": {
+                  "en": "Two- to three-word phrases ('want juice', 'daddy go car').",
+                  "no": "Two- to three-word phrases ('want juice', 'daddy go car')."
                 },
-                "getting-there": {
-                  "en": "Takes several turns with you.",
-                  "no": "Tar flere turer med deg."
-                },
-                "got-it": {
-                  "en": "Takes turns with other children and grown-ups too.",
-                  "no": "Venter på tur også med andre barn og voksne."
+                "expert": {
+                  "en": "Full sentences of 5+ words with proper grammar.",
+                  "no": "Full sentences of 5+ words with proper grammar."
                 }
               }
             }
           ]
         },
         {
-          "id": "social.playing-together",
+          "id": "structural-language.functional-grammar-referencing",
           "title": {
-            "en": "Playing with others",
-            "no": "Leke med andre"
+            "en": "Functional Grammar & Referencing",
+            "no": "Functional Grammar & Referencing"
           },
           "description": {
-            "en": "Plays near and then with other children.",
-            "no": "Leker ved siden av og etter hvert sammen med andre barn."
+            "en": "Using words that clarify relationships between people and things",
+            "no": "Using words that clarify relationships between people and things"
           },
           "questions": [
             {
-              "id": "social.playing-together.1",
+              "id": "structural-language.functional-grammar-referencing.1",
               "text": {
-                "en": "When other children are playing nearby, like at the playground, what does {child} do?",
-                "no": "Når andre barn leker i nærheten, som på lekeplassen, hva gjør {child}?"
+                "en": "Does your child use pronouns and prepositions correctly (I/you, on/under/in)?",
+                "no": "Does your child use pronouns and prepositions correctly (I/you, on/under/in)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Stays away or doesn't notice them.",
-                  "no": "Holder seg unna eller legger ikke merke til dem."
+                "beginner": {
+                  "en": "Doesn't yet use pronouns or position words.",
+                  "no": "Doesn't yet use pronouns or position words."
                 },
-                "starting": {
-                  "en": "Watches them or plays near them.",
-                  "no": "Ser på dem eller leker i nærheten."
+                "learner": {
+                  "en": "Uses them sometimes, often mixed up ('me go', 'in' for 'on').",
+                  "no": "Uses them sometimes, often mixed up ('me go', 'in' for 'on')."
                 },
-                "getting-there": {
-                  "en": "Joins in short games, like chasing, now and then.",
-                  "no": "Blir med i korte leker, som sisten, nå og da."
-                },
-                "got-it": {
-                  "en": "Plays with other children, joins in and sometimes invites them.",
-                  "no": "Leker med andre barn, blir med og inviterer noen ganger selv."
+                "expert": {
+                  "en": "Uses pronouns and position words correctly in conversation.",
+                  "no": "Uses pronouns and position words correctly in conversation."
                 }
               }
             }
           ]
         },
         {
-          "id": "social.pretend",
+          "id": "structural-language.connective-explanatory-logic",
           "title": {
-            "en": "Pretend play",
-            "no": "Late som-lek"
+            "en": "Connective & Explanatory Logic",
+            "no": "Connective & Explanatory Logic"
           },
           "description": {
-            "en": "Uses toys and objects to pretend.",
-            "no": "Bruker leker og ting til å late som."
+            "en": "Using 'glue words' to link multiple ideas",
+            "no": "Using 'glue words' to link multiple ideas"
           },
           "questions": [
             {
-              "id": "social.pretend.1",
+              "id": "structural-language.connective-explanatory-logic.1",
               "text": {
-                "en": "Does {child} pretend in play, like feeding a teddy or using a block as a phone?",
-                "no": "Leker {child} late som, som å mate en bamse eller bruke en kloss som telefon?"
+                "en": "Can your child use connecting words to explain (because, and, but, so)?",
+                "no": "Can your child use connecting words to explain (because, and, but, so)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Not yet; plays with toys in the same way each time.",
-                  "no": "Ikke ennå; leker med leker på samme måte hver gang."
+                "beginner": {
+                  "en": "Doesn't yet connect ideas — speaks in single thoughts.",
+                  "no": "Doesn't yet connect ideas — speaks in single thoughts."
                 },
-                "starting": {
-                  "en": "Copies a pretend action if you show it.",
-                  "no": "Hermer en late som-handling hvis du viser den."
+                "learner": {
+                  "en": "Uses 'and' to join two ideas.",
+                  "no": "Uses 'and' to join two ideas."
                 },
-                "getting-there": {
-                  "en": "Pretends in a few familiar ways.",
-                  "no": "Later som på noen kjente måter."
-                },
-                "got-it": {
-                  "en": "Makes up pretend games, sometimes with others.",
-                  "no": "Finner på late som-lek, noen ganger med andre."
+                "expert": {
+                  "en": "Uses 'because', 'but', 'so' to explain reasons and choices.",
+                  "no": "Uses 'because', 'but', 'so' to explain reasons and choices."
                 }
               }
             }
@@ -1131,197 +1996,155 @@
       ]
     },
     {
-      "id": "thinking",
+      "id": "social-intelligence",
       "title": {
-        "en": "Thinking and early learning",
-        "no": "Tenkning og tidlig læring"
+        "en": "Interactive Social Intelligence",
+        "no": "Interactive Social Intelligence"
       },
       "short": {
-        "en": "Thinking",
-        "no": "Tenkning"
+        "en": "Social",
+        "no": "Social"
       },
       "description": {
-        "en": "Matching and sorting, puzzles and patterns, early letters and early numbers.",
-        "no": "Å matche og sortere, puslespill og mønstre, tidlige bokstaver og tidlige tall."
+        "en": "The ability to engage in back-and-forth exchanges, shared play, and the navigation of social expectations.",
+        "no": "The ability to engage in back-and-forth exchanges, shared play, and the navigation of social expectations."
       },
       "skills": [
         {
-          "id": "thinking.matching-sorting",
+          "id": "social-intelligence.verbal-reciprocity",
           "title": {
-            "en": "Matching and sorting",
-            "no": "Matche og sortere"
+            "en": "Verbal Reciprocity (Intraverbal Exchange)",
+            "no": "Verbal Reciprocity (Intraverbal Exchange)"
           },
           "description": {
-            "en": "Puts things that go together, together.",
-            "no": "Legger ting som hører sammen, sammen."
+            "en": "Answering questions and completing verbal sequences without a visual model",
+            "no": "Answering questions and completing verbal sequences without a visual model"
           },
           "questions": [
             {
-              "id": "thinking.matching-sorting.1",
+              "id": "social-intelligence.verbal-reciprocity.1",
               "text": {
-                "en": "When you tidy up together, can {child} put things where they belong, like cars in one box and blocks in another?",
-                "no": "Når dere rydder sammen, klarer {child} å legge ting der de hører hjemme, som biler i én kasse og klosser i en annen?"
+                "en": "Can your child take turns in a back-and-forth chat with you?",
+                "no": "Can your child take turns in a back-and-forth chat with you?"
               },
-              "source": "everyday",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Not yet.",
-                  "no": "Ikke ennå."
+                "beginner": {
+                  "en": "Doesn't yet take turns — talks at others or stays silent.",
+                  "no": "Doesn't yet take turns — talks at others or stays silent."
                 },
-                "starting": {
-                  "en": "Sorts with you showing each one.",
-                  "no": "Sorterer når du viser hver ting."
+                "learner": {
+                  "en": "Answers a question, but conversation stops there.",
+                  "no": "Answers a question, but conversation stops there."
                 },
-                "getting-there": {
-                  "en": "Sorts familiar things into two groups.",
-                  "no": "Sorterer kjente ting i to grupper."
-                },
-                "got-it": {
-                  "en": "Sorts by kind, colour or size, also with new things.",
-                  "no": "Sorterer etter type, farge eller størrelse, også med nye ting."
-                }
-              }
-            },
-            {
-              "id": "thinking.matching-sorting.2",
-              "text": {
-                "en": "Can {child} find two things that are the same, like a matching sock or two of the same picture?",
-                "no": "Klarer {child} å finne to ting som er like, som en sokk som passer eller to like bilder?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Not yet.",
-                  "no": "Ikke ennå."
-                },
-                "starting": {
-                  "en": "Matches when there are only two to choose from.",
-                  "no": "Matcher når det bare er to å velge mellom."
-                },
-                "getting-there": {
-                  "en": "Matches pictures and objects among a few choices.",
-                  "no": "Matcher bilder og ting blant noen få valg."
-                },
-                "got-it": {
-                  "en": "Matches quickly among many choices, including pictures to real things.",
-                  "no": "Matcher raskt blant mange valg, også bilder til ekte ting."
+                "expert": {
+                  "en": "Has 3+ turn conversations and asks questions back.",
+                  "no": "Has 3+ turn conversations and asks questions back."
                 }
               }
             }
           ]
         },
         {
-          "id": "thinking.puzzles",
+          "id": "social-intelligence.collaborative-play-leisure",
           "title": {
-            "en": "Puzzles and patterns",
-            "no": "Puslespill og mønstre"
+            "en": "Collaborative Play & Leisure",
+            "no": "Collaborative Play & Leisure"
           },
           "description": {
-            "en": "Solves simple puzzles and copies patterns.",
-            "no": "Løser enkle puslespill og kopierer mønstre."
+            "en": "Engaging with materials and peers in a socially appropriate way",
+            "no": "Engaging with materials and peers in a socially appropriate way"
           },
           "questions": [
             {
-              "id": "thinking.puzzles.1",
+              "id": "social-intelligence.collaborative-play-leisure.1",
               "text": {
-                "en": "How does {child} do with simple puzzles or shape sorters?",
-                "no": "Hvordan går det med enkle puslespill eller putteklosser for {child}?"
+                "en": "How does your child play with other children?",
+                "no": "How does your child play with other children?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Not interested or can't fit pieces yet.",
-                  "no": "Ikke interessert eller får ikke bitene på plass ennå."
+                "beginner": {
+                  "en": "Plays alone, even when others are nearby.",
+                  "no": "Plays alone, even when others are nearby."
                 },
-                "starting": {
-                  "en": "Fits a piece or two with your hand guiding.",
-                  "no": "Får en bit eller to på plass med hånden din som hjelp."
+                "learner": {
+                  "en": "Plays next to others (parallel) and shares occasionally.",
+                  "no": "Plays next to others (parallel) and shares occasionally."
                 },
-                "getting-there": {
-                  "en": "Does familiar inset puzzles or shape sorters alone.",
-                  "no": "Legger kjente knottpuslespill eller putteklosser selv."
-                },
-                "got-it": {
-                  "en": "Does new puzzles with several pieces and copies simple block patterns.",
-                  "no": "Legger nye puslespill med flere biter og kopierer enkle klossmønstre."
+                "expert": {
+                  "en": "Joins cooperative pretend or rule-based games happily.",
+                  "no": "Joins cooperative pretend or rule-based games happily."
                 }
               }
             }
           ]
         },
         {
-          "id": "thinking.letters",
+          "id": "social-intelligence.social-pragmatics-awareness",
           "title": {
-            "en": "Early letters",
-            "no": "Tidlige bokstaver"
+            "en": "Social Pragmatics & Awareness",
+            "no": "Social Pragmatics & Awareness"
           },
           "description": {
-            "en": "Interest in books, letters and their own name.",
-            "no": "Interesse for bøker, bokstaver og sitt eget navn."
+            "en": "Navigating the unwritten 'rules' of being with others",
+            "no": "Navigating the unwritten 'rules' of being with others"
           },
           "questions": [
             {
-              "id": "thinking.letters.1",
+              "id": "social-intelligence.social-pragmatics-awareness.1",
               "text": {
-                "en": "How does {child} take part when you look at books?",
-                "no": "Hvordan deltar {child} når dere ser i bøker?"
+                "en": "Does your child use greetings, manners and personal space?",
+                "no": "Does your child use greetings, manners and personal space?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Not interested in books yet.",
-                  "no": "Ikke interessert i bøker ennå."
+                "beginner": {
+                  "en": "Rarely greets or shows awareness of personal space.",
+                  "no": "Rarely greets or shows awareness of personal space."
                 },
-                "starting": {
-                  "en": "Looks at the pictures for a short while with you.",
-                  "no": "Ser på bildene en kort stund med deg."
+                "learner": {
+                  "en": "Greets when reminded; learning 'please' and 'thank you'.",
+                  "no": "Greets when reminded; learning 'please' and 'thank you'."
                 },
-                "getting-there": {
-                  "en": "Turns pages, points at pictures and has favourite books.",
-                  "no": "Blar, peker på bilder og har yndlingsbøker."
-                },
-                "got-it": {
-                  "en": "Knows some letters, such as in their own name, or recognises some words.",
-                  "no": "Kjenner noen bokstaver, som i sitt eget navn, eller kjenner igjen noen ord."
+                "expert": {
+                  "en": "Uses greetings, manners and space appropriately on their own.",
+                  "no": "Uses greetings, manners and space appropriately on their own."
                 }
               }
             }
           ]
         },
         {
-          "id": "thinking.numbers",
+          "id": "social-intelligence.emotional-perspective-logic",
           "title": {
-            "en": "Early numbers",
-            "no": "Tidlige tall"
+            "en": "Emotional & Perspective Logic",
+            "no": "Emotional & Perspective Logic"
           },
           "description": {
-            "en": "Counting, more and less, how many.",
-            "no": "Telling, mer og mindre, hvor mange."
+            "en": "Recognizing the internal states of self and others",
+            "no": "Recognizing the internal states of self and others"
           },
           "questions": [
             {
-              "id": "thinking.numbers.1",
+              "id": "social-intelligence.emotional-perspective-logic.1",
               "text": {
-                "en": "When you count things together, like stairs or apples, what does {child} do?",
-                "no": "Når dere teller ting sammen, som trappetrinn eller epler, hva gjør {child}?"
+                "en": "Can your child recognise how others feel (happy, sad, angry)?",
+                "no": "Can your child recognise how others feel (happy, sad, angry)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Doesn't join in yet.",
-                  "no": "Blir ikke med ennå."
+                "beginner": {
+                  "en": "Doesn't yet notice others' feelings.",
+                  "no": "Doesn't yet notice others' feelings."
                 },
-                "starting": {
-                  "en": "Joins in saying some numbers with you.",
-                  "no": "Sier noen tall sammen med deg."
+                "learner": {
+                  "en": "Names basic emotions in pictures (happy/sad).",
+                  "no": "Names basic emotions in pictures (happy/sad)."
                 },
-                "getting-there": {
-                  "en": "Counts a few things, touching each one.",
-                  "no": "Teller noen få ting og tar på hver."
-                },
-                "got-it": {
-                  "en": "Counts out a number of things when asked, like \"Give me three\".",
-                  "no": "Teller opp et antall ting når du ber om det, som «Gi meg tre»."
+                "expert": {
+                  "en": "Notices feelings in real life and tries to comfort or share.",
+                  "no": "Notices feelings in real life and tries to comfort or share."
                 }
               }
             }
@@ -1330,171 +2153,155 @@
       ]
     },
     {
-      "id": "body",
+      "id": "environmental-flow",
       "title": {
-        "en": "Body and movement",
-        "no": "Kropp og bevegelse"
+        "en": "Group & Environmental Flow",
+        "no": "Group & Environmental Flow"
       },
       "short": {
-        "en": "Body",
-        "no": "Kropp"
+        "en": "Group and routines",
+        "no": "Group and routines"
       },
       "description": {
-        "en": "Big movements like running, climbing and ball play, and hand skills like grasping, building, drawing and cutting.",
-        "no": "Store bevegelser som å løpe, klatre og leke med ball, og håndferdigheter som å gripe, bygge, tegne og klippe."
+        "en": "Navigating collective routines, responding to group-wide instructions, and transferring skills to new settings.",
+        "no": "Navigating collective routines, responding to group-wide instructions, and transferring skills to new settings."
       },
       "skills": [
         {
-          "id": "body.big-movements",
+          "id": "environmental-flow.routine-mechanics-transitions",
           "title": {
-            "en": "Big movements",
-            "no": "Store bevegelser"
+            "en": "Routine Mechanics & Transitions",
+            "no": "Routine Mechanics & Transitions"
           },
           "description": {
-            "en": "Running, jumping, climbing and balance.",
-            "no": "Løpe, hoppe, klatre og balansere."
+            "en": "Moving through the 'flow' of a school or home day with autonomy",
+            "no": "Moving through the 'flow' of a school or home day with autonomy"
           },
           "questions": [
             {
-              "id": "body.big-movements.1",
+              "id": "environmental-flow.routine-mechanics-transitions.1",
               "text": {
-                "en": "How does {child} manage running, climbing and jumping, like at the playground?",
-                "no": "Hvordan klarer {child} å løpe, klatre og hoppe, som på lekeplassen?"
+                "en": "How does your child handle changes in routine (leaving home, ending playtime)?",
+                "no": "How does your child handle changes in routine (leaving home, ending playtime)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Finds these very hard or avoids them.",
-                  "no": "Synes dette er veldig vanskelig eller unngår det."
+                "beginner": {
+                  "en": "Has strong meltdowns at any transition.",
+                  "no": "Has strong meltdowns at any transition."
                 },
-                "starting": {
-                  "en": "Climbs or jumps with your hand to hold.",
-                  "no": "Klatrer eller hopper når hen holder deg i hånden."
+                "learner": {
+                  "en": "Transitions with a warning ('5 more minutes') or visual schedule.",
+                  "no": "Transitions with a warning ('5 more minutes') or visual schedule."
                 },
-                "getting-there": {
-                  "en": "Runs, climbs and jumps on familiar equipment.",
-                  "no": "Løper, klatrer og hopper på kjente lekeapparater."
-                },
-                "got-it": {
-                  "en": "Moves confidently on new equipment, jumps with both feet and keeps balance.",
-                  "no": "Beveger seg trygt på nye apparater, hopper jevnfota og holder balansen."
+                "expert": {
+                  "en": "Transitions smoothly, even with unexpected changes.",
+                  "no": "Transitions smoothly, even with unexpected changes."
                 }
               }
             }
           ]
         },
         {
-          "id": "body.ball",
+          "id": "environmental-flow.collective-instructional-response",
           "title": {
-            "en": "Ball play",
-            "no": "Ballek"
+            "en": "Collective Instructional Response",
+            "no": "Collective Instructional Response"
           },
           "description": {
-            "en": "Throwing, catching and kicking.",
-            "no": "Kaste, ta imot og sparke."
+            "en": "Learning to listen when the teacher is talking to 'everyone,' not just 'me'",
+            "no": "Learning to listen when the teacher is talking to 'everyone,' not just 'me'"
           },
           "questions": [
             {
-              "id": "body.ball.1",
+              "id": "environmental-flow.collective-instructional-response.1",
               "text": {
-                "en": "When you play ball, what does {child} do?",
-                "no": "Når dere leker med ball, hva gjør {child}?"
+                "en": "Does your child follow group instructions (e.g., 'Everyone stand up')?",
+                "no": "Does your child follow group instructions (e.g., 'Everyone stand up')?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Doesn't play with a ball yet.",
-                  "no": "Leker ikke med ball ennå."
+                "beginner": {
+                  "en": "Only responds when called by name 1-on-1.",
+                  "no": "Only responds when called by name 1-on-1."
                 },
-                "starting": {
-                  "en": "Rolls or pushes a ball with help.",
-                  "no": "Triller eller dytter ballen med hjelp."
+                "learner": {
+                  "en": "Follows group instructions if a peer models it first.",
+                  "no": "Follows group instructions if a peer models it first."
                 },
-                "getting-there": {
-                  "en": "Throws and kicks a ball towards you.",
-                  "no": "Kaster og sparker ballen mot deg."
-                },
-                "got-it": {
-                  "en": "Throws, kicks and catches a big ball, also in games with others.",
-                  "no": "Kaster, sparker og tar imot en stor ball, også i lek med andre."
+                "expert": {
+                  "en": "Follows group instructions independently in class or family settings.",
+                  "no": "Follows group instructions independently in class or family settings."
                 }
               }
             }
           ]
         },
         {
-          "id": "body.hands",
+          "id": "environmental-flow.observational-group-learning",
           "title": {
-            "en": "Hand skills",
-            "no": "Håndferdigheter"
+            "en": "Observational Group Learning",
+            "no": "Observational Group Learning"
           },
           "description": {
-            "en": "Picking up, building and using both hands together.",
-            "no": "Plukke opp, bygge og bruke begge hender sammen."
+            "en": "Picking up skills by watching peers rather than direct 1-on-1 teaching",
+            "no": "Picking up skills by watching peers rather than direct 1-on-1 teaching"
           },
           "questions": [
             {
-              "id": "body.hands.1",
+              "id": "environmental-flow.observational-group-learning.1",
               "text": {
-                "en": "How does {child} use their hands for small things, like picking up raisins, building blocks or opening a lid?",
-                "no": "Hvordan bruker {child} hendene til små ting, som å plukke opp rosiner, bygge med klosser eller skru av et lokk?"
+                "en": "Does your child learn by watching other kids (e.g., a new game at the park)?",
+                "no": "Does your child learn by watching other kids (e.g., a new game at the park)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Finds small things very hard to grasp.",
-                  "no": "Synes små ting er veldig vanskelige å gripe."
+                "beginner": {
+                  "en": "Doesn't yet learn from watching others.",
+                  "no": "Doesn't yet learn from watching others."
                 },
-                "starting": {
-                  "en": "Picks up small things with the whole hand.",
-                  "no": "Plukker opp små ting med hele hånden."
+                "learner": {
+                  "en": "Copies after seeing a peer do it several times.",
+                  "no": "Copies after seeing a peer do it several times."
                 },
-                "getting-there": {
-                  "en": "Picks up small things with finger and thumb and builds a small tower.",
-                  "no": "Plukker opp små ting med tommel og pekefinger og bygger et lite tårn."
-                },
-                "got-it": {
-                  "en": "Uses both hands together for things like opening lids, threading beads or building tall towers.",
-                  "no": "Bruker begge hender sammen, som å skru av lokk, træ perler eller bygge høye tårn."
+                "expert": {
+                  "en": "Picks up new skills quickly just by watching peers.",
+                  "no": "Picks up new skills quickly just by watching peers."
                 }
               }
             }
           ]
         },
         {
-          "id": "body.pencil-scissors",
+          "id": "environmental-flow.dynamic-skill-generalization",
           "title": {
-            "en": "Crayons and scissors",
-            "no": "Fargestift og saks"
+            "en": "Dynamic Skill Generalization",
+            "no": "Dynamic Skill Generalization"
           },
           "description": {
-            "en": "Drawing, tracing and cutting.",
-            "no": "Tegne, spore og klippe."
+            "en": "Ensuring a skill isn't 'stuck' in the therapy room",
+            "no": "Ensuring a skill isn't 'stuck' in the therapy room"
           },
           "questions": [
             {
-              "id": "body.pencil-scissors.1",
+              "id": "environmental-flow.dynamic-skill-generalization.1",
               "text": {
-                "en": "What does {child} do with crayons, and with scissors if they have tried them?",
-                "no": "Hva gjør {child} med fargestifter, og med saks hvis hen har prøvd?"
+                "en": "Does your child use skills learned at home in other places (school, park, family visits)?",
+                "no": "Does your child use skills learned at home in other places (school, park, family visits)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Doesn't use crayons yet, or only mouths or throws them.",
-                  "no": "Bruker ikke fargestifter ennå, eller putter dem i munnen eller kaster dem."
+                "beginner": {
+                  "en": "Skills appear only in the place where they were taught.",
+                  "no": "Skills appear only in the place where they were taught."
                 },
-                "starting": {
-                  "en": "Scribbles with a crayon in their fist.",
-                  "no": "Rabler med fargestiften i knyttneven."
+                "learner": {
+                  "en": "Uses skills in 1–2 familiar new settings with help.",
+                  "no": "Uses skills in 1–2 familiar new settings with help."
                 },
-                "getting-there": {
-                  "en": "Draws lines and circles and copies simple shapes.",
-                  "no": "Tegner streker og sirkler og kopierer enkle former."
-                },
-                "got-it": {
-                  "en": "Draws people or things and snips or cuts along a line.",
-                  "no": "Tegner personer eller ting og klipper langs en strek."
+                "expert": {
+                  "en": "Uses skills flexibly across many people and places.",
+                  "no": "Uses skills flexibly across many people and places."
                 }
               }
             }
@@ -1503,262 +2310,312 @@
       ]
     },
     {
-      "id": "daily",
+      "id": "foundational-academics",
       "title": {
-        "en": "Daily living and safety",
-        "no": "Hverdag og sikkerhet"
+        "en": "Foundational Academics",
+        "no": "Foundational Academics"
       },
       "short": {
-        "en": "Daily living",
-        "no": "Hverdag"
+        "en": "Early learning",
+        "no": "Early learning"
       },
       "description": {
-        "en": "Eating, dressing, toilet and washing, sleep routines, and staying safe at home and outside.",
-        "no": "Å spise, kle på seg, do og vask, søvnrutiner, og å være trygg hjemme og ute."
+        "en": "Building blocks for reading, writing, and math",
+        "no": "Building blocks for reading, writing, and math"
       },
       "skills": [
         {
-          "id": "daily.eating",
+          "id": "foundational-academics.literacy",
           "title": {
-            "en": "Eating and drinking",
-            "no": "Spise og drikke"
+            "en": "Literacy",
+            "no": "Literacy"
           },
           "description": {
-            "en": "Feeds themselves and tries foods.",
-            "no": "Spiser selv og smaker på mat."
+            "en": "Communication and reading fundamentals",
+            "no": "Communication and reading fundamentals"
           },
           "questions": [
             {
-              "id": "daily.eating.1",
+              "id": "foundational-academics.literacy.1",
               "text": {
-                "en": "At mealtimes, how does {child} eat and drink?",
-                "no": "Ved måltidene, hvordan spiser og drikker {child}?"
+                "en": "Where is your child with letters and reading?",
+                "no": "Where is your child with letters and reading?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Needs to be fed most of the time.",
-                  "no": "Må mates det meste av tiden."
+                "beginner": {
+                  "en": "Doesn't yet recognise letters.",
+                  "no": "Doesn't yet recognise letters."
                 },
-                "starting": {
-                  "en": "Eats finger food alone and needs help with a spoon or cup.",
-                  "no": "Spiser fingermat selv og trenger hjelp med skje eller kopp."
+                "learner": {
+                  "en": "Knows some letter names and their sounds; reads a few sight words.",
+                  "no": "Knows some letter names and their sounds; reads a few sight words."
                 },
-                "getting-there": {
-                  "en": "Uses a spoon and an open cup, with some spills.",
-                  "no": "Bruker skje og åpen kopp, med litt søl."
-                },
-                "got-it": {
-                  "en": "Eats with a spoon or fork and drinks from a cup, at home and away.",
-                  "no": "Spiser med skje eller gaffel og drikker av kopp, hjemme og borte."
-                }
-              }
-            },
-            {
-              "id": "daily.eating.2",
-              "text": {
-                "en": "How does {child} manage new or different foods?",
-                "no": "Hvordan takler {child} ny eller annerledes mat?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "Accepts very few foods and gets upset by new ones on the plate.",
-                  "no": "Godtar svært få matvarer og blir lei seg av ny mat på tallerkenen."
-                },
-                "starting": {
-                  "en": "Tolerates a new food on the plate or touches it.",
-                  "no": "Tåler ny mat på tallerkenen eller tar på den."
-                },
-                "getting-there": {
-                  "en": "Tastes new foods now and then with encouragement.",
-                  "no": "Smaker på ny mat nå og da med oppmuntring."
-                },
-                "got-it": {
-                  "en": "Tries new foods, also at other people's homes or barnehage.",
-                  "no": "Smaker på ny mat, også hjemme hos andre eller i barnehagen."
+                "expert": {
+                  "en": "Reads simple sentences or short stories and understands them.",
+                  "no": "Reads simple sentences or short stories and understands them."
                 }
               }
             }
           ]
         },
         {
-          "id": "daily.dressing",
+          "id": "foundational-academics.quantitative-reasoning",
           "title": {
-            "en": "Dressing",
-            "no": "Kle på seg"
+            "en": "Quantitative Reasoning",
+            "no": "Quantitative Reasoning"
           },
           "description": {
-            "en": "Takes clothes off and puts them on.",
-            "no": "Tar av og på seg klær."
+            "en": "Understanding numbers, quantity, and basic mathematical operations",
+            "no": "Understanding numbers, quantity, and basic mathematical operations"
           },
           "questions": [
             {
-              "id": "daily.dressing.1",
+              "id": "foundational-academics.quantitative-reasoning.1",
               "text": {
-                "en": "When it's time to get dressed, what does {child} do?",
-                "no": "Når det er tid for å kle på seg, hva gjør {child}?"
+                "en": "Where is your child with numbers and counting?",
+                "no": "Where is your child with numbers and counting?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "You do it all.",
-                  "no": "Du gjør alt."
+                "beginner": {
+                  "en": "Doesn't yet count or recognise numerals.",
+                  "no": "Doesn't yet count or recognise numerals."
                 },
-                "starting": {
-                  "en": "Helps a little, like pushing arms through sleeves.",
-                  "no": "Hjelper litt, som å stikke armene gjennom ermene."
+                "learner": {
+                  "en": "Counts to 10 and matches numerals 1–10 to quantities.",
+                  "no": "Counts to 10 and matches numerals 1–10 to quantities."
                 },
-                "getting-there": {
-                  "en": "Takes off clothes and puts some on, like trousers or a hat.",
-                  "no": "Tar av seg klær og tar på noen, som bukse eller lue."
-                },
-                "got-it": {
-                  "en": "Dresses with little help, including shoes and a jacket.",
-                  "no": "Kler på seg med lite hjelp, også sko og jakke."
+                "expert": {
+                  "en": "Adds, subtracts small numbers and solves simple word problems.",
+                  "no": "Adds, subtracts small numbers and solves simple word problems."
                 }
               }
             }
           ]
         },
         {
-          "id": "daily.toilet-washing",
+          "id": "foundational-academics.graphomotor-expression",
           "title": {
-            "en": "Toilet and washing",
-            "no": "Do og vask"
+            "en": "Graphomotor Expression",
+            "no": "Graphomotor Expression"
           },
           "description": {
-            "en": "Toileting, washing hands and brushing teeth.",
-            "no": "Dobesøk, håndvask og tannpuss."
+            "en": "The physical mechanics of producing symbols and the intent of written text",
+            "no": "The physical mechanics of producing symbols and the intent of written text"
           },
           "questions": [
             {
-              "id": "daily.toilet-washing.1",
+              "id": "foundational-academics.graphomotor-expression.1",
               "text": {
-                "en": "How does {child} manage washing hands and brushing teeth?",
-                "no": "Hvordan klarer {child} håndvask og tannpuss?"
+                "en": "How does your child hold a pencil and write?",
+                "no": "How does your child hold a pencil and write?"
               },
-              "source": "everyday",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Resists or needs you to do it all.",
-                  "no": "Protesterer eller trenger at du gjør alt."
+                "beginner": {
+                  "en": "Scribbles only; uses a fist grip.",
+                  "no": "Scribbles only; uses a fist grip."
                 },
-                "starting": {
-                  "en": "Accepts it and helps a little.",
-                  "no": "Godtar det og hjelper litt."
+                "learner": {
+                  "en": "Traces lines, shapes and some letters with a proper grip.",
+                  "no": "Traces lines, shapes and some letters with a proper grip."
                 },
-                "getting-there": {
-                  "en": "Does most steps with picture or spoken reminders.",
-                  "no": "Gjør de fleste stegene med påminnelser, med bilder eller ord."
-                },
-                "got-it": {
-                  "en": "Does it alone, at home and in other places.",
-                  "no": "Gjør det selv, hjemme og andre steder."
-                }
-              }
-            },
-            {
-              "id": "daily.toilet-washing.2",
-              "text": {
-                "en": "Where is {child} with using the toilet?",
-                "no": "Hvor er {child} når det gjelder å bruke do?"
-              },
-              "source": "everyday",
-              "examples": {
-                "not-yet": {
-                  "en": "In nappies and not interested yet.",
-                  "no": "Bruker bleie og er ikke interessert ennå."
-                },
-                "starting": {
-                  "en": "Sits on the potty or toilet when taken.",
-                  "no": "Sitter på potte eller do når hen blir tatt med."
-                },
-                "getting-there": {
-                  "en": "Uses the toilet at set times or with reminders, with some accidents.",
-                  "no": "Bruker do til faste tider eller med påminnelser, med noen uhell."
-                },
-                "got-it": {
-                  "en": "Goes to the toilet when needed, also away from home.",
-                  "no": "Går på do når hen trenger det, også borte."
+                "expert": {
+                  "en": "Writes their name and short words/sentences on their own.",
+                  "no": "Writes their name and short words/sentences on their own."
                 }
               }
             }
           ]
         },
         {
-          "id": "daily.sleep",
+          "id": "foundational-academics.orthographic-construction",
           "title": {
-            "en": "Sleep routine",
-            "no": "Søvnrutine"
+            "en": "Orthographic Construction",
+            "no": "Orthographic Construction"
           },
           "description": {
-            "en": "Settles to sleep with a routine.",
-            "no": "Faller til ro med en fast rutine."
+            "en": "The internal memory and rules for correct letter sequencing/spelling",
+            "no": "The internal memory and rules for correct letter sequencing/spelling"
           },
           "questions": [
             {
-              "id": "daily.sleep.1",
+              "id": "foundational-academics.orthographic-construction.1",
               "text": {
-                "en": "At bedtime, how does {child} settle?",
-                "no": "Ved leggetid, hvordan faller {child} til ro?"
+                "en": "Can your child spell simple words on their own?",
+                "no": "Can your child spell simple words on their own?"
               },
-              "source": "everyday",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "It takes a very long time, with lots of upset most nights.",
-                  "no": "Det tar veldig lang tid, med mye uro de fleste kvelder."
+                "beginner": {
+                  "en": "Doesn't yet spell — copies letters without meaning.",
+                  "no": "Doesn't yet spell — copies letters without meaning."
                 },
-                "starting": {
-                  "en": "Settles with a grown-up staying close for a long time.",
-                  "no": "Faller til ro når en voksen er nær lenge."
+                "learner": {
+                  "en": "Spells 3-letter (CVC) words like 'cat', 'sun' with prompts.",
+                  "no": "Spells 3-letter (CVC) words like 'cat', 'sun' with prompts."
                 },
-                "getting-there": {
-                  "en": "Settles with a set routine most nights.",
-                  "no": "Faller til ro med en fast rutine de fleste kvelder."
+                "expert": {
+                  "en": "Spells many common words and short sentences independently.",
+                  "no": "Spells many common words and short sentences independently."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physical-autonomy",
+      "title": {
+        "en": "Physical & Life Autonomy",
+        "no": "Physical & Life Autonomy"
+      },
+      "short": {
+        "en": "Independence",
+        "no": "Independence"
+      },
+      "description": {
+        "en": "Self-care and motor skills for independence across environments.",
+        "no": "Self-care and motor skills for independence across environments."
+      },
+      "skills": [
+        {
+          "id": "physical-autonomy.gross-motor-development",
+          "title": {
+            "en": "Gross Motor Development",
+            "no": "Gross Motor Development"
+          },
+          "description": {
+            "en": "Large body movements, balance, and coordination",
+            "no": "Large body movements, balance, and coordination"
+          },
+          "questions": [
+            {
+              "id": "physical-autonomy.gross-motor-development.1",
+              "text": {
+                "en": "How does your child handle big body movements (running, jumping, climbing, balance)?",
+                "no": "How does your child handle big body movements (running, jumping, climbing, balance)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Avoids or struggles with big movements; often falls.",
+                  "no": "Avoids or struggles with big movements; often falls."
                 },
-                "got-it": {
-                  "en": "Settles with the routine, also away from home, such as at grandparents'.",
-                  "no": "Faller til ro med rutinen, også borte, som hos besteforeldre."
+                "learner": {
+                  "en": "Runs, jumps, climbs with support or caution.",
+                  "no": "Runs, jumps, climbs with support or caution."
+                },
+                "expert": {
+                  "en": "Runs, hops on one foot, climbs and balances confidently.",
+                  "no": "Runs, hops on one foot, climbs and balances confidently."
                 }
               }
             }
           ]
         },
         {
-          "id": "daily.safety",
+          "id": "physical-autonomy.fine-motor-development",
           "title": {
-            "en": "Staying safe",
-            "no": "Være trygg"
+            "en": "Fine Motor Development",
+            "no": "Fine Motor Development"
           },
           "description": {
-            "en": "Stays close, stops when told, and knows simple dangers.",
-            "no": "Holder seg nær, stopper på beskjed og kjenner enkle farer."
+            "en": "Small muscle control for manipulation and precision tasks",
+            "no": "Small muscle control for manipulation and precision tasks"
           },
           "questions": [
             {
-              "id": "daily.safety.1",
+              "id": "physical-autonomy.fine-motor-development.1",
               "text": {
-                "en": "When you are outside near a road or car park, how does {child} stay safe?",
-                "no": "Når dere er ute nær en vei eller parkeringsplass, hvordan holder {child} seg trygg?"
+                "en": "How does your child use their hands for small tasks (buttons, scissors, threading)?",
+                "no": "How does your child use their hands for small tasks (buttons, scissors, threading)?"
               },
-              "source": "cdc",
+              "source": "skill-mapper",
               "examples": {
-                "not-yet": {
-                  "en": "Runs off or doesn't notice danger yet.",
-                  "no": "Løper av gårde eller merker ikke fare ennå."
+                "beginner": {
+                  "en": "Has difficulty with small hand tasks; needs full help.",
+                  "no": "Has difficulty with small hand tasks; needs full help."
                 },
-                "starting": {
-                  "en": "Stays safe only when holding your hand firmly.",
-                  "no": "Er trygg bare når hen holder godt i hånden din."
+                "learner": {
+                  "en": "Manages large buttons, scribbles, simple cutting with help.",
+                  "no": "Manages large buttons, scribbles, simple cutting with help."
                 },
-                "getting-there": {
-                  "en": "Stops when you say \"Stop!\" most of the time.",
-                  "no": "Stopper når du sier «Stopp!» som oftest."
+                "expert": {
+                  "en": "Uses scissors, buttons clothes, threads beads independently.",
+                  "no": "Uses scissors, buttons clothes, threads beads independently."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "physical-autonomy.daily-living-self",
+          "title": {
+            "en": "Daily Living & Self-Care",
+            "no": "Daily Living & Self-Care"
+          },
+          "description": {
+            "en": "Independence in personal hygiene, dressing, and feeding",
+            "no": "Independence in personal hygiene, dressing, and feeding"
+          },
+          "questions": [
+            {
+              "id": "physical-autonomy.daily-living-self.1",
+              "text": {
+                "en": "How independent is your child with self-care (eating, dressing, toileting, brushing)?",
+                "no": "How independent is your child with self-care (eating, dressing, toileting, brushing)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Needs full help with most self-care tasks.",
+                  "no": "Needs full help with most self-care tasks."
                 },
-                "got-it": {
-                  "en": "Stops at the kerb, stays close and stops when told, in new places too.",
-                  "no": "Stopper ved fortauskanten, holder seg nær og stopper på beskjed, også på nye steder."
+                "learner": {
+                  "en": "Does parts of self-care with reminders or step-by-step help.",
+                  "no": "Does parts of self-care with reminders or step-by-step help."
+                },
+                "expert": {
+                  "en": "Eats, dresses, toilets and brushes teeth on their own.",
+                  "no": "Eats, dresses, toilets and brushes teeth on their own."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "physical-autonomy.safety-community-awareness",
+          "title": {
+            "en": "Safety & Community Awareness",
+            "no": "Safety & Community Awareness"
+          },
+          "description": {
+            "en": "Recognizing dangers and navigating public environments safely",
+            "no": "Recognizing dangers and navigating public environments safely"
+          },
+          "questions": [
+            {
+              "id": "physical-autonomy.safety-community-awareness.1",
+              "text": {
+                "en": "How aware is your child of safety (roads, strangers, hot things)?",
+                "no": "How aware is your child of safety (roads, strangers, hot things)?"
+              },
+              "source": "skill-mapper",
+              "examples": {
+                "beginner": {
+                  "en": "Doesn't yet show awareness of danger; needs constant supervision.",
+                  "no": "Doesn't yet show awareness of danger; needs constant supervision."
+                },
+                "learner": {
+                  "en": "Stops at the road or avoids hot things when reminded.",
+                  "no": "Stops at the road or avoids hot things when reminded."
+                },
+                "expert": {
+                  "en": "Follows safety rules independently and can tell you why they matter.",
+                  "no": "Follows safety rules independently and can tell you why they matter."
                 }
               }
             }

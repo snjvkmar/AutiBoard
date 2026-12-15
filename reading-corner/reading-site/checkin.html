@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Check-in · AutiBoard</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F6F1E9">
+<meta name="theme-color" content="#FFFFFF">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -33,7 +33,7 @@
   var view = $("view"), D = null, CI = null, QS = [], at = 0;
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function btn(text, cls, fn) { var b = el("button", "g-btn" + (cls ? " " + cls : ""), text); b.type = "button"; b.addEventListener("click", fn); return b; }
-  function clear(title) { view.textContent = ""; $("title").textContent = title; window.scrollTo(0, 0); }
+  function clear(title) { view.textContent = ""; $("title").textContent = title; document.body.classList.remove("q-mode"); window.scrollTo(0, 0); }
   function oops(e) { var p = el("p", "g-err", (e && e.message && !/^\d+$/.test(e.message)) ? e.message : L("Something went wrong. Check the connection and try again.", "Noe gikk galt. Sjekk nettet og prøv igjen.")); view.appendChild(p); }
   $("back").textContent = "← " + L("Home", "Hjem");
 
@@ -44,6 +44,8 @@
       if (!can.checkIn) return blocked(can);
       if (new URLSearchParams(location.search).get("view") === "plan") return planView(Care.lastCheckin(D));
       var open = (d.care.checkins || []).filter(function (c) { return !c.completedAt; })[0];
+      // an unfinished check-in whose areas are no longer in the framework (questions were replaced) is dropped
+      if (open && !open.dims.some(function (id) { return D.dims[id]; })) return Care.api("checkins/" + open.id, { method: "DELETE" }).then(chooseView).catch(oops);
       if (open) return resumeView(open);
       chooseView();
     }).catch(function (e) { clear(L("Check-in", "Kartlegging")); oops(e); });
@@ -98,8 +100,17 @@
     var c = el("div", "g-card");
     c.appendChild(el("p", "", L("You have an unfinished check-in: " + done + " of " + QS.length + " questions answered.", "Du har en uferdig kartlegging: " + done + " av " + QS.length + " spørsmål besvart.")));
     var row = el("div", "g-row");
-    row.appendChild(btn(L("Continue", "Fortsett"), "", function () { at = Math.min(done, QS.length - 1); var k = QS.findIndex(function (q) { return !(q.id in CI.answers); }); at = k < 0 ? QS.length - 1 : k; question(); }));
-    row.appendChild(btn(L("Start again", "Start på nytt"), "plain", function () { Care.api("checkins/" + CI.id, { method: "DELETE" }).then(chooseView).catch(oops); }));
+    row.appendChild(btn(L("Continue", "Fortsett"), "", function () {
+      // pick up where the parent left off: the last screen they were on, else just after their last answer
+      var last = -1; QS.forEach(function (q, i) { if (q.id in CI.answers) last = i; });
+      var seen = parseInt(localStorage.getItem("ab.ci." + CI.id), 10);
+      at = Math.min(QS.length - 1, isNaN(seen) ? last + 1 : Math.max(seen, 0));
+      question();
+    }));
+    row.appendChild(btn(L("Start again", "Start på nytt"), "plain", function () {
+      if (!confirm(L("Start again? This clears the answers you have saved so far.", "Starte på nytt? Dette sletter svarene du har lagret så langt."))) return;
+      Care.api("checkins/" + CI.id, { method: "DELETE" }).then(chooseView).catch(oops);
+    }));
     c.appendChild(row);
     view.appendChild(c);
   }
@@ -111,45 +122,127 @@
     });
   }
 
-  /* ---------- 2. one question per screen ---------- */
-  var SCALE = ["not-yet", "starting", "getting-there", "got-it"];
+  /* ---------- 2. one question per screen ----------
+     Top: back, area, progress "N of M", Save & exit. Left: picture panel (for skill items it holds
+     what to look for and what to try), the question, a listen button and a short line under it.
+     Right: answer cards (icon, title, description, radio), then Previous / Next question.
+     Answers are saved the moment one is chosen. */
+  var SVG = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  var ICONS = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    suncloud: '<path d="M8 2v2M3.3 4.3l1.4 1.4M2 10h2M12.7 4.3l-1.4 1.4"/><path d="M5.2 11.5A4 4 0 0 1 12 7.2"/><path d="M17.5 19H9a4 4 0 1 1 .9-7.9A5 5 0 0 1 19.5 13a3 3 0 0 1-2 6z"/>',
+    cloud: '<path d="M17.5 19H8a5 5 0 1 1 1.3-9.8A6 6 0 0 1 20.5 12a3.5 3.5 0 0 1-3 7z"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    sprout: '<path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path d="M12 14c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/>',
+  };
+  function icon(name, size) { var i = el("span", "q-ic"); i.innerHTML = '<svg viewBox="0 0 24 24" width="' + (size || 24) + '" height="' + (size || 24) + '" ' + SVG + ' aria-hidden="true">' + ICONS[name] + "</svg>"; return i; }
+  function iconFor(v, top) {
+    if (v === null) return "help";
+    var f = v / top;
+    return f >= 1 ? "sun" : f >= 0.6 ? "suncloud" : f >= 0.45 ? "cloud" : f > 0 ? "moon" : "sprout";
+  }
+  function speak(text) {
+    var s = window.speechSynthesis; if (!s) return;
+    try { s.cancel(); var u = new SpeechSynthesisUtterance(text); if (window.setVoice) window.setVoice(u); u.rate = Number(localStorage.getItem("rc.rate")) || 0.9; s.speak(u); } catch (e) {}
+  }
   function question() {
-    var it = QS[at];
-    clear(tx(it.dim.short) + " · " + (at + 1) + " / " + QS.length);
-    var bar = el("div", "g-bar"), fill = el("i"); fill.style.width = Math.round(at / QS.length * 100) + "%"; bar.appendChild(fill); view.appendChild(bar);
-    view.appendChild(el("h2", "g-q", tx(it.q.text)));
-    var cur = it.id in CI.answers ? CI.answers[it.id] : undefined;
-    var opts = el("div", "g-opts");
-    function pick(v) {
-      CI.answers[it.id] = v;
-      var a = {}; a[it.id] = v;
-      opts.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
-      Care.api("checkins/" + CI.id, { method: "PUT", json: { answers: a } }).then(function () {
-        if (at < QS.length - 1) { at++; question(); } else finish();
-      }).catch(function (e) { opts.querySelectorAll("button").forEach(function (b) { b.disabled = false; }); oops(e); });
-    }
-    D.fw.scale.forEach(function (s) {
-      var lv = s.value;
-      var b = el("button", "g-opt" + (cur === lv ? " on" : "")); b.type = "button";
-      b.setAttribute("aria-pressed", String(cur === lv));
-      b.appendChild(el("b", "", tx(s.label)));
-      b.appendChild(el("span", "", lv === null ? tx(s.help) : tx(it.q.examples[s.id])));
-      b.addEventListener("click", function () { pick(lv); });
-      opts.appendChild(b);
-    });
-    view.appendChild(opts);
+    var it = QS[at], item = !!it.q.scale;
+    try { localStorage.setItem("ab.ci." + CI.id, String(at)); } catch (e) {}
+    clear(""); document.body.classList.add("q-mode");
+    // top bar
+    var top = el("div", "q-top");
+    var back = el("button", "q-round"); back.type = "button"; back.setAttribute("aria-label", at > 0 ? L("Previous question", "Forrige spørsmål") : L("Home", "Hjem"));
+    back.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" ' + SVG + ' aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
+    back.addEventListener("click", function () { if (at > 0) { at--; question(); } else location.href = "./"; });
+    top.appendChild(back);
+    top.appendChild(el("span", "q-area", tx(it.dim.title)));
+    var prog = el("div", "q-prog"), bar = el("div", "q-bar"), fill = el("i");
+    fill.style.width = Math.round((at + 1) / QS.length * 100) + "%"; bar.appendChild(fill);
+    prog.appendChild(bar); prog.appendChild(el("span", "q-count", L((at + 1) + " of " + QS.length, (at + 1) + " av " + QS.length)));
+    top.appendChild(prog);
+    var exit = el("button", "q-exit"); exit.type = "button";
+    exit.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+    exit.appendChild(el("span", "", L("Save & exit", "Lagre og avslutt")));
+    exit.addEventListener("click", function () { location.href = "./"; });
+    top.appendChild(exit);
+    view.appendChild(top);
+
+    var head = el("div", "q-head");
+    var grid = el("div", "q-grid"), left = el("div", "q-left"), right = el("div", "q-right");
+    // left: picture panel, question, listen, subtext
+    var panel = el("div", "q-panel"); panel.setAttribute("aria-hidden", "true");
+    if (it.q.img) { var pic = el("img"); pic.src = it.q.img; pic.alt = ""; panel.appendChild(pic); panel.classList.add("q-has-img"); }
+    left.appendChild(panel);
+    var qrow = el("div", "q-qrow"), qtext = item ? tx(it.q.title) : tx(it.q.text);
+    qrow.appendChild(el("h2", "q-text", qtext));
+    var say = el("button", "q-round q-say"); say.type = "button"; say.setAttribute("aria-label", L("Read the question aloud", "Les spørsmålet høyt"));
+    say.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" ' + SVG + ' aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+    say.addEventListener("click", function () { speak(qtext); });
+    qrow.appendChild(say);
+    if (!item && it.q.title) head.appendChild(el("p", "q-eyebrow", tx(it.q.title)));
+    head.appendChild(qrow);
+    head.appendChild(el("p", "q-sub", item && it.q.about ? tx(it.q.about) : L("Think of typical moments at home over the past few weeks.", "Tenk på vanlige øyeblikk hjemme de siste ukene.")));
     // gentle evidence: last time's answer and practice since then
     var prev = Care.completed(D.care.checkins).filter(function (c) { return it.id in c.answers; }).pop();
     var hints = [];
-    if (prev) hints.push(L("Last time: ", "Forrige gang: ") + (prev.answers[it.id] === null ? L("Not sure", "Vet ikke") : Care.word(prev.answers[it.id])));
+    if (prev) hints.push(L("Last time: ", "Forrige gang: ") + (prev.answers[it.id] === null ? L("Not sure", "Vet ikke") : item ? (function (v) { var o = it.q.scale.filter(function (x) { return x.value === v; })[0]; return o ? tx(o.label) : String(v); })(prev.answers[it.id]) : Care.word(prev.answers[it.id])));
     var pc = Care.practiceCounts(D, it.skill.id, prev ? prev.completedAt : 0), tot = pc.alone + pc.help;
     if (tot) hints.push(L("Practice: did it alone " + pc.alone + " of " + tot + " times", "Øving: gjorde det selv " + pc.alone + " av " + tot + " ganger"));
-    if (hints.length) view.appendChild(el("p", "g-muted", hints.join(" · ")));
-    var nav = el("div", "g-row");
-    if (at > 0) nav.appendChild(btn("← " + L("Back", "Tilbake"), "plain", function () { at--; question(); }));
-    nav.appendChild(btn(L("Pause", "Pause"), "plain", function () { location.href = "./"; }));
-    view.appendChild(nav);
-    view.appendChild(el("p", "g-muted small", L("Answers are saved as you go.", "Svarene lagres underveis.")));
+    if (hints.length) head.appendChild(el("p", "g-muted", hints.join(" · ")));
+
+    // right: answers, best first; Not sure last
+    var cur = it.id in CI.answers ? CI.answers[it.id] : undefined;
+    var maxv = Care.qMax(it.q);
+    var levels = (item ? it.q.scale : D.fw.scale.filter(function (s) { return s.value !== null; })).slice().sort(function (a, b) { return b.value - a.value; });
+    levels = levels.concat(D.fw.scale.filter(function (s) { return s.value === null; }));
+    var opts = el("div", "q-opts"); opts.setAttribute("role", "radiogroup"); opts.setAttribute("aria-label", qtext);
+    var next;
+    levels.forEach(function (s) {
+      var lv = s.value;
+      var b = el("button", "q-opt" + (lv === null ? " q-unsure" : "") + (cur === lv ? " on" : "")); b.type = "button";
+      b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(cur === lv));
+      b.appendChild(icon(iconFor(lv, maxv)));
+      var t = el("span", "q-opt-t"); t.appendChild(el("b", "", tx(s.label)));
+      t.appendChild(el("span", "", lv === null ? (it.q.unsure ? tx(it.q.unsure) : L("Revisit later", "Se på det senere")) : item ? tx(s.help) : tx(it.q.examples[s.id])));
+      b.appendChild(t);
+      b.appendChild(el("span", "q-radio"));
+      b.addEventListener("click", function () {
+        var old = CI.answers[it.id], had = it.id in CI.answers;
+        CI.answers[it.id] = lv; cur = lv;
+        opts.querySelectorAll(".q-opt").forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", String(on)); });
+        next.disabled = false;
+        var a = {}; a[it.id] = lv;
+        // save now; retry a few times so a brief hiccup doesn't lose the answer
+        (function put(tries) {
+          Care.api("checkins/" + CI.id, { method: "PUT", json: { answers: a } }).catch(function (e) {
+            if (tries > 0 && (!e.status || e.status >= 500)) { setTimeout(function () { put(tries - 1); }, 800); return; }
+            if (CI.answers[it.id] !== lv) return; // a newer choice replaced this one
+            if (had) CI.answers[it.id] = old; else delete CI.answers[it.id];
+            cur = had ? old : undefined;
+            opts.querySelectorAll(".q-opt").forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); });
+            oops(e);
+          });
+        })(3);
+      });
+      opts.appendChild(b);
+    });
+    right.appendChild(opts);
+    var nav = el("div", "q-nav");
+    var prevB = btn(L("Previous", "Forrige"), "q-prev", function () { at--; question(); });
+    if (at === 0) prevB.disabled = true;
+    nav.appendChild(prevB);
+    var last = at === QS.length - 1;
+    next = btn("", "q-next", function () { if (last) finish(); else { at++; question(); } });
+    next.appendChild(el("span", "", last ? L("Finish", "Fullfør") : L("Next question", "Neste spørsmål")));
+    var arrow = el("span"); arrow.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" ' + SVG + ' aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'; next.appendChild(arrow);
+    next.disabled = false; // parents may skip ahead; skipped questions stay unanswered
+    nav.appendChild(next);
+    right.appendChild(nav);
+    right.appendChild(el("p", "g-muted small", L("Answers are saved as you go.", "Svarene lagres underveis.")));
+    grid.appendChild(left); grid.appendChild(right);
+    view.appendChild(head);
+    view.appendChild(grid);
   }
 
   /* ---------- 3. result ---------- */
@@ -193,7 +286,7 @@
     });
     function render() {
       view.querySelectorAll(".g-focus, .g-planbar, .g-empty").forEach(function (n) { n.remove(); });
-      if (!pick.length) view.appendChild(el("p", "g-card g-empty", L("Nothing to suggest yet: every answered skill is either Got it or not checked. Check more areas, or add a skill yourself.", "Ingenting å foreslå ennå: alle besvarte ferdigheter er enten «Kan det» eller ikke kartlagt. Kartlegg flere områder.")));
+      if (!pick.length) view.appendChild(el("p", "g-card g-empty", L("Nothing to suggest yet: every answered skill is either Expert or not checked. Check more areas, or add a skill yourself.", "Ingenting å foreslå ennå: alle besvarte ferdigheter er enten «Ekspert» eller ikke kartlagt. Kartlegg flere områder.")));
       pick.forEach(function (f, i) {
         var sk = D.skills[f.skill]; if (!sk) return;
         var c = el("div", "g-card g-focus");

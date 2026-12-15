@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M56 220 L344 220 L368 276 L32 276 Z" fill="#C88972"/>
+
+  <!-- Child 1 (Left): Wearing a BLUE shirt -> stands up! -->
+  <g>
+    <rect x="122" y="194" width="11" height="44" rx="5" fill="#F0CBB5"/>
+    <rect x="142" y="194" width="11" height="44" rx="5" fill="#E3B9A0"/>
+    <!-- Blue shirt -->
+    <path d="M118 144 C114 162, 116 186, 122 196 L152 196 C156 182, 154 156, 148 144 Z" fill="#6A8EA6" stroke="#4D6F85" stroke-width="1.5"/>
+    <circle cx="135" cy="122" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M121 118 C123 104, 141 102, 149 112 C151 118, 149 124, 145 124 C139 114, 129 114, 121 118 Z" fill="#7A5A4A"/>
+    <circle cx="130" cy="121" r="1.5" fill="#4E382E"/>
+    <circle cx="140" cy="121" r="1.5" fill="#4E382E"/>
+    <path d="M131 128 Q135 131 139 128" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Upward "stand up" cue arrow -->
+    <path d="M170 156 L170 124" stroke="#4D6F85" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="170,118 165,126 175,126" fill="#4D6F85"/>
+  </g>
+
+  <!-- Child 2 (Right): Wearing a SAGE shirt -> remains seated -->
+  <g>
+    <rect x="278" y="164" width="8" height="74" rx="3" fill="#B88E68"/>
+    <rect x="246" y="200" width="40" height="7" rx="3" fill="#B88E68"/>
+    <path d="M250 164 C244 178, 246 196, 256 202 L278 200 C280 184, 276 168, 268 162 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <circle cx="262" cy="142" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M248 138 C250 124, 268 122, 276 132 C278 138, 276 144, 272 144 C266 134, 256 134, 248 138 Z" fill="#B88E68"/>
+    <circle cx="256" cy="141" r="1.5" fill="#4E382E"/>
+    <path d="M254 148 Q258 150 261 148" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

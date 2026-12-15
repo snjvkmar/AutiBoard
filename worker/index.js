@@ -397,7 +397,7 @@ async function startCheckin(env, ctx, b) {
     .bind(cid, ctx.family.id, String(b.version || "").slice(0, 20), JSON.stringify(dims), ctx.email, now()).run();
   return { id: cid };
 }
-// body: { answers: { "<question id>": 0..3 or null (not sure) } }
+// body: { answers: { "<question id>": 0..4 or null (not sure) } }  (parent questions 1..3, skill items 0..4)
 async function saveAnswers(env, ctx, row, b) {
   const cid = row.id, dims = JSON.parse(row.dims || "[]");
   const a = b && b.answers;
@@ -407,7 +407,7 @@ async function saveAnswers(env, ctx, row, b) {
   const t = now(), stmts = [];
   for (const q of keys) {
     const v = a[q];
-    if (!QID.test(q) || !dims.includes(q.split(".")[0]) || !(v === null || (Number.isInteger(v) && v >= 0 && v <= 3))) fail(400, "bad answer " + q);
+    if (!QID.test(q) || !dims.includes(q.split(".")[0]) || !(v === null || (Number.isInteger(v) && v >= 0 && v <= 4))) fail(400, "bad answer " + q);
     stmts.push(env.DB.prepare(
       "INSERT INTO checkin_answers (checkin_id, question_id, level, answered_by, answered_at) VALUES (?, ?, ?, ?, ?) " +
       "ON CONFLICT (checkin_id, question_id) DO UPDATE SET level = excluded.level, answered_by = excluded.answered_by, answered_at = excluded.answered_at"

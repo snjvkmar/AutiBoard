@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M68 220 L332 220 L358 276 L42 276 Z" fill="#C88972"/>
+
+  <!-- Instructor speaking a movement command ("Clap!") -->
+  <g>
+    <path d="M98 184 L88 234 L100 236 L112 186 Z" fill="#8F9E8F" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M112 184 L126 232 L138 228 L122 182 Z" fill="#7D8E7D" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M94 126 C92 152, 94 180, 98 188 L128 186 C130 162, 128 138, 118 124 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <circle cx="110" cy="104" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M94 106 C92 88, 108 82, 122 88 C128 92, 128 100, 124 102 C118 96, 106 96, 98 110 Z" fill="#7A5A4A"/>
+    <circle cx="118" cy="103" r="1.6" fill="#4E382E"/>
+    <path d="M116 110 Q120 113 123 110" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Sound waves -->
+    <path d="M138 100 Q144 106 138 112" stroke="#6D8A76" stroke-width="2" stroke-linecap="round"/>
+    <path d="M146 95 Q155 106 146 117" stroke="#6D8A76" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Child standing and clapping happily -->
+  <g>
+    <!-- Standing legs -->
+    <rect x="246" y="196" width="11" height="44" rx="5" fill="#F0CBB5"/>
+    <rect x="266" y="196" width="11" height="44" rx="5" fill="#E3B9A0"/>
+    <!-- Sage overalls -->
+    <path d="M242 150 C238 168, 240 190, 246 198 L276 198 C280 184, 278 162, 272 150 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <!-- Both arms raised clapping -->
+    <path d="M244 158 L224 146" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <path d="M272 158 L230 146" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <!-- Clap motion lines -->
+    <path d="M214 134 L208 128 M224 128 L224 120 M210 148 L202 148" stroke="#D47A5E" stroke-width="2" stroke-linecap="round"/>
+    <!-- Head -->
+    <circle cx="258" cy="128" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M244 124 C246 110, 264 108, 272 118 C274 124, 272 130, 268 130 C262 120, 252 120, 244 124 Z" fill="#B88E68"/>
+    <circle cx="251" cy="127" r="1.5" fill="#4E382E"/>
+    <path d="M248 134 Q252 137 255 134" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

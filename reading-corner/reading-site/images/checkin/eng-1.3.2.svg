@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Room background -->
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Table -->
+  <rect x="96" y="172" width="208" height="10" rx="4" fill="#DFC3A8" stroke="#B89678" stroke-width="1.5"/>
+  <rect x="108" y="182" width="8" height="46" rx="2" fill="#C9A88C"/>
+  <rect x="284" y="182" width="8" height="46" rx="2" fill="#C9A88C"/>
+
+  <!-- Preferred toy (cute bear/car) visible on right side of table -->
+  <g>
+    <circle cx="264" cy="150" r="10" fill="#B87B64"/>
+    <circle cx="256" cy="142" r="4" fill="#B87B64"/>
+    <circle cx="272" cy="142" r="4" fill="#B87B64"/>
+    <ellipse cx="264" cy="164" rx="12" ry="8" fill="#A84A32"/>
+    <circle cx="261" cy="149" r="1.3" fill="#FFFFFF"/>
+    <circle cx="267" cy="149" r="1.3" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Subtle waiting / pause indicator above table -->
+  <circle cx="212" cy="126" r="14" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <rect x="207" y="120" width="3.5" height="12" rx="1.5" fill="#6D8A76"/>
+  <rect x="213.5" y="120" width="3.5" height="12" rx="1.5" fill="#6D8A76"/>
+
+  <!-- Child sitting with calm body and hands resting quietly -->
+  <g>
+    <rect x="114" y="146" width="8" height="82" rx="3" fill="#8FA695"/>
+    <rect x="114" y="186" width="38" height="7" rx="3" fill="#6D8A76"/>
+    <path d="M128 148 C124 164, 126 184, 136 190 L158 188 C160 172, 156 154, 148 146 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <!-- Hands resting calmly folded on edge of table -->
+    <path d="M148 160 L172 169" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="174" cy="169" r="4" fill="#F0CBB5"/>
+    <!-- Head looking patiently toward preferred item -->
+    <circle cx="142" cy="126" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M128 122 C130 108, 148 106, 156 116 C158 122, 156 128, 152 128 C146 118, 136 118, 128 122 Z" fill="#B88E68"/>
+    <circle cx="149" cy="125" r="1.5" fill="#4E382E"/>
+    <path d="M146 132 Q149 134 152 132" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

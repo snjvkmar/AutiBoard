@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="200" width="400" height="100" fill="#EFE6DC"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Tabletop mat -->
+  <rect x="44" y="84" width="312" height="168" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Left spoon (target) -->
+  <g transform="rotate(-12 132 168)">
+    <ellipse cx="132" cy="126" rx="20" ry="28" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="132" cy="126" rx="12" ry="18" fill="#A6BCAC"/>
+    <rect x="126" y="152" width="12" height="68" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  </g>
+
+  <!-- Matching dashed arc -->
+  <path d="M168 134 Q200 112 232 134" stroke="#B87B64" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <polygon points="234,136 226,136 231,129" fill="#B87B64"/>
+
+  <!-- Right spoon (identical match) -->
+  <g transform="rotate(-12 268 168)">
+    <ellipse cx="268" cy="126" rx="20" ry="28" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="268" cy="126" rx="12" ry="18" fill="#A6BCAC"/>
+    <rect x="262" y="152" width="12" height="68" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  </g>
+
+  <!-- Child's hand gently placing the matching spoon -->
+  <path d="M312 252 C300 226, 286 206, 274 194" stroke="#F0CBB5" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="272" cy="192" r="10" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+</svg>

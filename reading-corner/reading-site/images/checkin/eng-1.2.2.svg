@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Room background -->
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Potted plant in corner -->
+  <rect x="336" y="180" width="26" height="25" rx="4" fill="#C9A892"/>
+  <path d="M349 180 L349 144" stroke="#5A725E" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="340" cy="156" rx="9" ry="5" transform="rotate(-25 340 156)" fill="#78947D"/>
+  <ellipse cx="358" cy="153" rx="9" ry="5" transform="rotate(25 358 153)" fill="#8FA695"/>
+
+  <!-- Learning table -->
+  <rect x="92" y="170" width="216" height="10" rx="4" fill="#DFC3A8" stroke="#B89678" stroke-width="1.5"/>
+  <rect x="104" y="180" width="8" height="48" rx="2" fill="#C9A88C"/>
+  <rect x="288" y="180" width="8" height="48" rx="2" fill="#C9A88C"/>
+
+  <!-- Task board + reward star on table -->
+  <rect x="148" y="158" width="52" height="12" rx="3" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+  <circle cx="162" cy="154" r="5" fill="#D47A5E"/>
+  <circle cx="176" cy="154" r="5" fill="#E6C59E"/>
+  <!-- Preferred reward (gold/terracotta star toy) on instructor's side -->
+  <polygon points="238,144 242,152 251,153 244,159 246,168 238,163 230,168 232,159 225,153 234,152" fill="#E6B25E" stroke="#B87B64" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Child seated on left working on the short task -->
+  <g>
+    <rect x="70" y="146" width="8" height="82" rx="3" fill="#8FA695"/>
+    <rect x="70" y="186" width="38" height="7" rx="3" fill="#6D8A76"/>
+    <path d="M84 148 C80 164, 82 184, 92 190 L114 188 C116 172, 112 154, 104 146 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M108 158 L148 158" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="96" cy="126" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M82 122 C84 108, 102 106, 110 116 C112 122, 110 128, 106 128 C100 118, 90 118, 82 122 Z" fill="#B88E68"/>
+    <circle cx="103" cy="125" r="1.5" fill="#4E382E"/>
+    <path d="M100 132 Q104 135 107 132" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Instructor seated on right holding/presenting the earned reward -->
+  <g>
+    <rect x="308" y="140" width="8" height="88" rx="3" fill="#8FA695"/>
+    <rect x="276" y="184" width="40" height="8" rx="3" fill="#6D8A76"/>
+    <path d="M276 184 L298 184 L294 224 L280 224 L276 198 Z" fill="#8F9E8F" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M280 128 C276 148, 276 176, 286 184 L306 182 C310 162, 306 140, 298 126 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M282 144 L250 156" stroke="#B87B64" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="247" cy="157" r="4.5" fill="#F0CBB5"/>
+    <circle cx="290" cy="106" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M274 104 C276 86, 294 84, 306 94 C312 100, 310 108, 306 110 C300 100, 286 98, 274 104 Z" fill="#7A5A4A"/>
+    <circle cx="283" cy="105" r="1.6" fill="#4E382E"/>
+    <path d="M279 112 Q283 115 286 112" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -259,24 +259,54 @@
   if (window.MutationObserver) new MutationObserver(function () { if (!$("library").hidden) maybeNote(); })
     .observe($("library"), { attributes: true, attributeFilter: ["hidden"] });
 
-  /* ---------- tabs ---------- */
+  /* ---------- pages: home (today + two cards), progress, activities, settings (family) ----------
+     The white top bar has AutiBoard (back to home) and a settings button; there is no bottom nav. */
   var TABS = [
-    ["today", "☀️", L("Today", "I dag")],
-    ["progress", "📈", L("Progress", "Fremgang")],
-    ["activities", "🧩", L("Activities", "Aktiviteter")],
-    ["family", "👪", L("Family", "Familie")],
+    ["today", L("Home", "Hjem")],
+    ["progress", L("Progress", "Fremgang"), L("Check-ins and how things are going", "Kartlegging og hvordan det går")],
+    ["activities", L("Activities", "Aktiviteter"), L("Everything your child can do here", "Alt barnet kan gjøre her")],
+    ["family", L("Settings", "Innstillinger")],
   ];
-  TABS.forEach(function (t) {
-    var b = $("tb-" + t[0]); b.textContent = "";
-    var i = el("span", "g-ic", t[1]); i.setAttribute("aria-hidden", "true");
-    b.appendChild(i); b.appendChild(el("span", "", t[2]));
-    b.addEventListener("click", function () { showTab(t[0]); });
+  $("gHome").addEventListener("click", function (e) { e.preventDefault(); showTab("today"); });
+  $("gHome").setAttribute("aria-label", L("AutiBoard, home", "AutiBoard, hjem"));
+  $("gSettings").setAttribute("aria-label", L("Settings", "Innstillinger"));
+  // the gear opens settings; on the settings page it turns into a close (X) that goes back to the page before
+  var GEAR = $("gSettings").innerHTML, PREV = "today";
+  var CLOSE = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  $("gSettings").addEventListener("click", function () {
+    if (CUR === "family") { showTab(PREV); return; }
+    PREV = CUR; SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {}
+    renderFamily(); showTab("family");
   });
-  function showTab(name) {
-    TABS.forEach(function (t) {
-      $("tab-" + t[0]).hidden = t[0] !== name;
-      $("tb-" + t[0]).setAttribute("aria-current", t[0] === name ? "page" : "false");
+  [].forEach.call(document.querySelectorAll("#homeCards .g-tile"), function (b) {
+    var t = b.dataset.tab === "kid" ? ["kid", L("Kid zone", "Barnesonen"), L("Picture activities for your child", "Bildeaktiviteter for barnet")]
+      : TABS.filter(function (x) { return x[0] === b.dataset.tab; })[0];
+    b.querySelector("b").textContent = t[1]; b.querySelector(".g-muted").textContent = t[2];
+    b.addEventListener("click", function () {
+      if (t[0] === "kid") goChild(); else if (b.dataset.go) location.href = b.dataset.go; else showTab(t[0]);
     });
+  });
+  // Progress card: "Start your first check-in" until one is started, "Continue check-in" while one is open,
+  // then the usual Progress page once a check-in is done
+  function renderTiles() {
+    document.querySelector('#homeCards [data-tab="kid"] .g-muted').textContent = child
+      ? L("Picture activities for " + child, "Bildeaktiviteter for " + child) : L("Picture activities for your child", "Bildeaktiviteter for barnet");
+    var b = document.querySelector('#homeCards [data-tab="progress"]'), sub = b.querySelector(".g-muted");
+    delete b.dataset.go; sub.textContent = TABS[1][2]; sub.classList.remove("g-cta");
+    if (!D || !D.care || !D.care.consent || !can("checkIn") || Care.lastCheckin(D)) return;
+    var open = (D.care.checkins || []).some(function (x) { return !x.completedAt; });
+    sub.textContent = open ? L("Continue check-in", "Fortsett kartleggingen") : L("Start your first check-in", "Start den første kartleggingen");
+    b.dataset.go = "checkin"; sub.classList.add("g-cta");
+  }
+  var CUR = "today";
+  function showTab(name) {
+    if (!TABS.some(function (t) { return t[0] === name; })) name = "today";
+    CUR = name;
+    TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
+    $("homeCards").hidden = name !== "today";
+    $("gSettings").innerHTML = name === "family" ? CLOSE : GEAR;
+    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : L("Settings", "Innstillinger"));
+    renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
     if (name === "progress") renderProgress();          // the chart measures its width when visible
@@ -318,12 +348,7 @@
       c.appendChild(row);
       var r = run();
       if (r && r.i > 0 && r.i < r.items.length) c.appendChild(el("p", "g-muted", L("Started today: " + r.i + " of " + r.items.length + " done. Start continues where you left off.", "Startet i dag: " + r.i + " av " + r.items.length + " ferdig. Start fortsetter der dere slapp.")));
-    } else {
-      var c2 = card(p, L("Ready when you are", "Klar når dere er"),
-        L("Child mode shows only the picture activities. To come back here, tap the lock in the corner and enter your PIN.",
-          "Barnemodus viser bare bildeaktivitetene. For å komme tilbake hit, trykk på låsen i hjørnet og skriv inn PIN-koden."));
-      button(c2, L("Start activities with " + name, "Start aktiviteter med " + name), "big", function () { goChild(); });
-    }
+    }   // no plan: the Kid zone card below starts the activities
     // check-in status
     if (!D || !D.care) return;
     if (!D.care.consent) {
@@ -341,10 +366,7 @@
       return;
     }
     if (!last) {
-      var c3 = card(p, L("Your first check-in", "Den første kartleggingen"),
-        L("A few everyday questions, about 5 minutes per area. AutiBoard then suggests up to three skills to practise, with activities for each day.",
-          "Noen hverdagsspørsmål, omtrent 5 minutter per område. AutiBoard foreslår så opptil tre ferdigheter å øve på, med aktiviteter for hver dag."));
-      linkBtn(c3, "checkin", open ? L("Continue the check-in", "Fortsett kartleggingen") : L("Start the check-in", "Start kartleggingen"));
+      // no "Your first check-in" card: the Progress card on home says Start / Continue (renderTiles)
     } else {
       var isDue = Date.now() >= due;
       var c4 = card(p, isDue ? L("Time for a check-in", "Tid for kartlegging") : L("Next check-in", "Neste kartlegging"),
@@ -364,20 +386,22 @@
 
   function renderProgress() {
     var p = $("tab-progress"); p.textContent = "";
+    var head = el("div", "g-prog-head"); head.appendChild(el("h1", "", L("Progress", "Fremgang"))); p.appendChild(head);
     if (!D || !D.care) { card(p, L("Progress", "Fremgang"), L("Progress shows here when you are online.", "Fremgang vises her når du er på nett.")); return; }
     if (!D.care.consent) { card(p, L("Progress", "Fremgang"), L("Progress needs check-ins, which a parent turns on from the account page.", "Fremgang krever kartlegging, som en forelder slår på fra kontosiden.")); return; }
     if (!can("seeProgress")) { card(p, L("Progress", "Fremgang"), L("A parent can let you see progress from their account page.", "En forelder kan gi deg tilgang til fremgang fra kontosiden sin.")); return; }
     var rows = Care.dimScores(D.fw, D.care.checkins), last = Care.lastCheckin(D);
     if (!last) {
-      var c0 = card(p, L("Progress over time", "Fremgang over tid"), L("After the first check-in, a chart of your child across eight areas shows here, and how it changes from one check-in to the next.",
-        "Etter den første kartleggingen vises et diagram over barnet innen åtte områder her, og hvordan det endrer seg fra gang til gang."));
+      var c0 = card(p, L("Progress over time", "Fremgang over tid"), L("After the first check-in, a chart of your child across ten areas shows here, and how it changes from one check-in to the next.",
+        "Etter den første kartleggingen vises et diagram over barnet innen ti områder her, og hvordan det endrer seg fra gang til gang."));
       if (can("checkIn")) linkBtn(c0, "checkin", L("Start the check-in", "Start kartleggingen"));
       return;
     }
-    var c = card(p, L("How things look now", "Slik ser det ut nå"), L("Last check-in " + Care.fmtDate(last.completedAt) + ". The dashed line is the check-in before. The shape is your child's own profile, not a test score.",
-      "Siste kartlegging " + Care.fmtDate(last.completedAt) + ". Den stiplede linjen er kartleggingen før. Formen er barnets egen profil, ikke en testskår."));
+    head.appendChild(el("p", "", L("Last check-in " + Care.fmtDate(last.completedAt), "Siste kartlegging " + Care.fmtDate(last.completedAt))));
+    var c = el("div", "g-prog"); p.appendChild(c);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
-    c.appendChild(svg);
+    var grid = el("div", "g-prog-grid"), chart = el("div", "g-prog-chart");
+    chart.appendChild(svg); grid.appendChild(chart); c.appendChild(grid);
     Care.spider(svg, rows);
     // each area: tap for its skills and their history
     var list = el("div", "g-dims");
@@ -397,7 +421,7 @@
       det.appendChild(ul);
       list.appendChild(det);
     });
-    c.appendChild(list);
+    grid.appendChild(list);
     // the plan and practice since the last check-in
     if (D.care.plan) {
       var cp = card(p, L("Practice since the last check-in", "Øving siden forrige kartlegging"), null);
@@ -482,29 +506,96 @@
     var st = el("p", "g-muted"); st.id = "pinStatus"; st.setAttribute("role", "status"); c.appendChild(st);
   }
 
+  /* ---------- settings: a side menu of sections (a row of chips on phones) and one section at a time ---------- */
+  var SKEY = "ab.set";
+  var SET = "home"; try { SET = sessionStorage.getItem(SKEY) || "home"; } catch (e) {}
+  function setSections() {
+    var out = [["home", "overview", "#E4EEE8", L("Overview", "Oversikt")],
+      ["pin", "pin", "#E3ECF7", L("Grown-up PIN", "PIN-kode")],
+      ["people", "people", "#F3E6F1", L("Account and people", "Konto og personer")]];
+    if (ME && ME.family && can("editChild")) out.push(["checkins", "checkins", "#FBEFD9", L("Check-in rhythm", "Kartleggingsrytme")]);
+    out.push(["voice", "voice", "#E6F1EE", L("Voice", "Stemme")],
+      ["language", "language", "#E8E6F5", L("Language", "Språk")],
+      ["ipad", "ipad", "#F5E7E1", L("Locking the iPad", "Låse iPaden")]);
+    return out;
+  }
+  function openSet(id) { SET = id; try { sessionStorage.setItem(SKEY, id); } catch (e) {} renderFamily(); window.scrollTo(0, 0); }
   function renderFamily() {
     var p = $("tab-family"); p.textContent = "";
-    renderPinCard(p);
-    var c = card(p, L("Account and people", "Konto og personer"),
+    var secs = setSections();
+    var cur = secs.some(function (x) { return x[0] === SET; }) ? SET : "home";   // e.g. check-ins before the account has loaded
+    var wrap = el("div", "s-wrap"), nav = el("nav", "s-nav"), main = el("div", "s-main");
+    nav.setAttribute("aria-label", L("Settings sections", "Innstillinger"));
+    secs.forEach(function (x) {
+      var b = el("button", "s-item"); b.type = "button";
+      if (x[0] === cur) b.setAttribute("aria-current", "page");
+      var ic = el("span", "s-ic"); ic.style.background = x[2]; ic.setAttribute("aria-hidden", "true");
+      var im = el("img"); im.src = "icons/settings/" + x[1] + ".svg"; im.alt = ""; ic.appendChild(im);
+      b.appendChild(ic); b.appendChild(el("span", "", x[3]));
+      b.addEventListener("click", function () { openSet(x[0]); });
+      nav.appendChild(b);
+    });
+    wrap.appendChild(nav); wrap.appendChild(main); p.appendChild(wrap);
+    requestAnimationFrame(function () {                 // phones: keep the chosen chip in view in the scrolling row
+      var on = nav.querySelector("[aria-current=page]");
+      if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+    });
+    ({ home: setHome, pin: renderPinCard, people: setPeople, checkins: setCheckins, voice: setVoice, language: setLanguage, ipad: setIpad })[cur](main, secs);
+  }
+  function setHome(m, secs) {
+    var who = el("div", "s-who");
+    var name = child || L("Your family", "Familien din");
+    who.appendChild(el("div", "s-avatar", (child || "A").charAt(0).toUpperCase()));
+    who.appendChild(el("h2", "", name));
+    if (ME && ME.email) who.appendChild(el("p", "g-muted", ME.email));
+    m.appendChild(who);
+    var chips = el("div", "s-chips");
+    secs.slice(1).forEach(function (x) {
+      var b = el("button", "s-chip", x[3]); b.type = "button";
+      b.addEventListener("click", function () { openSet(x[0]); });
+      chips.appendChild(b);
+    });
+    m.appendChild(chips);
+    if (Lock && Lock.canHash && !Lock.hasPin()) {      // the one thing worth nudging about
+      var c = card(m, L("No grown-up PIN yet", "Ingen PIN-kode ennå"),
+        L("With a PIN, only grown-ups can leave the activities and open these pages.", "Med en PIN-kode kan bare voksne gå ut av aktivitetene og åpne disse sidene."));
+      c.classList.add("s-nudge");
+      var r = el("div", "g-row end");
+      button(r, L("Set a PIN", "Lag en PIN-kode"), "", function () { openSet("pin"); });
+      c.appendChild(r);
+    } else {
+      card(m, L("All set", "Alt klart"), L("A grown-up PIN is set on this device.", "En PIN-kode er lagret på denne enheten."));
+    }
+    var f = el("p", "s-foot");
+    f.appendChild(document.createTextNode(L("Only your family can see these settings. Some are kept on this device only (PIN, voice, language). ", "Bare familien din ser disse innstillingene. Noen lagres bare på denne enheten (PIN, stemme, språk). ")));
+    var a = el("a", "", L("Privacy notice", "Personvernerklæring")); a.href = "privacy"; f.appendChild(a);
+    m.appendChild(f);
+  }
+  function setPeople(m) {
+    var c = card(m, L("Account and people", "Konto og personer"),
       can("managePeople") ? L("Invite the other parent or a caregiver, and choose what they can see.", "Inviter den andre forelderen eller en omsorgsperson, og velg hva de kan se.")
         : L("Your account, consent and data.", "Kontoen din, samtykke og data."));
     linkBtn(c, "account", L("Open account", "Åpne konto"), true);
-    if (ME && ME.family && can("editChild")) {
-      c = card(p, L("Check-in rhythm", "Hvor ofte kartlegging"), L("How often AutiBoard suggests a check-in.", "Hvor ofte AutiBoard foreslår en kartlegging."));
-      var sel = el("select", "g-select"); sel.id = "weeks"; sel.setAttribute("aria-label", L("Weeks between check-ins", "Uker mellom kartlegginger"));
-      [4, 6, 8, 12].forEach(function (w) { var o = el("option", "", L("Every " + w + " weeks", "Hver " + w + ". uke")); o.value = w; sel.appendChild(o); });
-      sel.value = String(ME.family.checkinWeeks || 8);
-      var msg = el("p", "g-muted");
-      sel.addEventListener("change", function () {
-        Care.api("family", { method: "PATCH", json: { checkinWeeks: Number(sel.value) } }).then(function (d) {
-          ME = d; msg.textContent = L("Saved", "Lagret"); if (D && D.care) { D.care.weeks = d.family.checkinWeeks; renderToday(); }
-        }).catch(function () { msg.textContent = L("Could not save. Check the connection.", "Kunne ikke lagre. Sjekk nettet."); });
-      });
-      c.appendChild(sel); c.appendChild(msg);
-    }
-    c = card(p, L("Voice", "Stemme"), L("Choose the reading voice and speed on this device.", "Velg opplesningsstemme og hastighet på denne enheten."));
+  }
+  function setCheckins(m) {
+    var c = card(m, L("Check-in rhythm", "Hvor ofte kartlegging"), L("How often AutiBoard suggests a check-in.", "Hvor ofte AutiBoard foreslår en kartlegging."));
+    var sel = el("select", "g-select"); sel.id = "weeks"; sel.setAttribute("aria-label", L("Weeks between check-ins", "Uker mellom kartlegginger"));
+    [4, 6, 8, 12].forEach(function (w) { var o = el("option", "", L("Every " + w + " weeks", "Hver " + w + ". uke")); o.value = w; sel.appendChild(o); });
+    sel.value = String(ME.family.checkinWeeks || 8);
+    var msg = el("p", "g-muted");
+    sel.addEventListener("change", function () {
+      Care.api("family", { method: "PATCH", json: { checkinWeeks: Number(sel.value) } }).then(function (d) {
+        ME = d; msg.textContent = L("Saved", "Lagret"); if (D && D.care) { D.care.weeks = d.family.checkinWeeks; renderToday(); }
+      }).catch(function () { msg.textContent = L("Could not save. Check the connection.", "Kunne ikke lagre. Sjekk nettet."); });
+    });
+    c.appendChild(sel); c.appendChild(msg);
+  }
+  function setVoice(m) {
+    var c = card(m, L("Voice", "Stemme"), L("Choose the reading voice and speed on this device.", "Velg opplesningsstemme og hastighet på denne enheten."));
     linkBtn(c, "voice.html", L("Voice settings", "Stemmeinnstillinger"), true);
-    c = card(p, L("Language", "Språk"), null);
+  }
+  function setLanguage(m) {
+    var c = card(m, L("Language", "Språk"), null);
     var row = el("div", "g-row");
     [["en", "English"], ["no", "Norsk"]].forEach(function (l) {
       var b = el("button", "g-btn plain", l[1]); b.type = "button";
@@ -513,17 +604,25 @@
       row.appendChild(b);
     });
     c.appendChild(row);
-    card(p, L("Locking the iPad to AutiBoard", "Låse iPaden til AutiBoard"),
+  }
+  function setIpad(m) {
+    card(m, L("Locking the iPad to AutiBoard", "Låse iPaden til AutiBoard"),
       L("For extra safety, turn on Guided Access (Settings, Accessibility, Guided Access) and triple-click the side button while AutiBoard is open.",
         "For ekstra trygghet kan du slå på Veiledet tilgang (Innstillinger, Tilgjengelighet, Veiledet tilgang) og trykke tre ganger på sideknappen mens AutiBoard er åpen."));
   }
 
   function renderHello() {
+    var t = TABS.filter(function (x) { return x[0] === CUR; })[0];
+    $("gPage").hidden = CUR === "today";
+    $("gPage").textContent = CUR === "today" ? "" : t[1];
+    $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
+    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress";
+    $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
   }
-  function renderAll() { renderToday(); renderProgress(); renderActivities(); renderFamily(); renderHello(); }
+  function renderAll() { renderTiles(); renderToday(); renderProgress(); renderActivities(); renderFamily(); renderHello(); }
 
   /* ---------- start ---------- */
   // left on the grown-up home for 30 minutes (or reopened later): back to the activities

@@ -71,7 +71,7 @@ def check_framework(path, fw):
     where = path.relative_to(SITE)
     if not isinstance(fw, dict) or not isinstance(fw.get("dimensions"), list):
         return
-    want = [("not-yet", 0), ("starting", 1), ("getting-there", 2), ("got-it", 3), ("not-sure", None)]
+    want = [("beginner", 1), ("learner", 2), ("expert", 3), ("not-sure", None)]
     if [(x.get("id"), x.get("value")) for x in fw.get("scale", [])] != want:
         errors.append(f"{where}: scale must be {want} in that order")
     sources = {x.get("id") for x in fw.get("sources", [])}
@@ -99,7 +99,12 @@ def check_framework(path, fw):
                 seen.add(qid)
                 if q.get("source") not in sources:
                     errors.append(f"{where}: question {qid}: unknown source {q.get('source')!r}")
-                text(q.get("text"), f"{qid}/text")
+                for k in ("text", "title", "about", "check"):
+                    if k in q: text(q.get(k), f"{qid}/{k}")
+                for i, lv in enumerate(q.get("scale") or []):
+                    if lv.get("value") != i:
+                        errors.append(f"{where}: question {qid}: scale values must count up from 0")
+                    text(lv.get("label"), f"{qid}/scale/{i}/label"); text(lv.get("help"), f"{qid}/scale/{i}/help")
                 for lv, ex in (q.get("examples") or {}).items():
                     text(ex, f"{qid}/examples/{lv}")
 

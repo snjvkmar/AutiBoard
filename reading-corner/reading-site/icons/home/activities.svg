@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <rect width="240" height="240" rx="24" fill="#F5F3F0"/>
+  <!-- Picture book -->
+  <rect x="34" y="72" width="96" height="106" rx="10" fill="#87B59F" stroke="#54806C" stroke-width="2"/>
+  <rect x="34" y="72" width="14" height="106" rx="5" fill="#6D9A85"/>
+  <!-- Emblem on book cover -->
+  <rect x="64" y="98" width="46" height="50" rx="6" fill="#F5F3F0"/>
+  <polygon points="87,108 73,122 101,122" fill="#A84A32"/>
+  <rect x="77" y="122" width="20" height="18" rx="2" fill="#D47A5E"/>
+  <rect x="84" y="129" width="6" height="11" rx="1" fill="#5F1503"/>
+  <!-- Puzzle piece -->
+  <path d="M150 74 H172 C172 68, 182 68, 182 74 H196 V92 C202 92, 202 102, 196 102 V116 H150 V102 C156 102, 156 92, 150 92 Z" fill="#D47A5E" stroke="#A84A32" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Sensory ball -->
+  <circle cx="174" cy="156" r="24" fill="#9BB0A5" stroke="#6D9A85" stroke-width="2"/>
+  <circle cx="164" cy="148" r="2.5" fill="#6D9A85"/>
+  <circle cx="180" cy="146" r="2.5" fill="#6D9A85"/>
+  <circle cx="172" cy="158" r="2.5" fill="#6D9A85"/>
+  <circle cx="186" cy="160" r="2.5" fill="#6D9A85"/>
+  <circle cx="163" cy="164" r="2.5" fill="#6D9A85"/>
+  <circle cx="175" cy="170" r="2.5" fill="#6D9A85"/>
+</svg>

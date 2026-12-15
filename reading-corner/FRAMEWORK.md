@@ -1,990 +1,1320 @@
-# AutiBoard skills framework (v1.0.0-draft)
+# AutiBoard skills framework (v2.7.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
 AutiBoard's own framework for parents and caregivers to note how a child is doing in everyday life. It is not a diagnostic test or a clinical assessment.
 
-> Norwegian text is a first draft and has not been proofread yet.
+> Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-8 dimensions, 33 skills, 43 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 67 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
 | Answer | Norsk | Means | Score |
 | --- | --- | --- | --- |
-| Not yet | Ikke ennå | Hasn't shown this so far. | 0 |
-| Starting | På vei | Does it with a lot of help or prompting. | 1 |
-| Getting there | Nesten | Does it with a little help, or only in one familiar place. | 2 |
-| Got it | Kan det | Does it alone, with different people and in different places. | 3 |
+| Beginner | Nybegynner | Just starting with this. | 1 |
+| Learner | Lærer | Does it with some help. | 2 |
+| Expert | Ekspert | Does it on their own. | 3 |
 | Not sure | Vet ikke | Haven't had a chance to see it. Never counted as a low score. | not scored |
 
-A dimension's point on the spider chart is the average score of its answered questions. "Not sure" answers are left out.
+A dimension's point on the spider chart is the average score of its answered questions, each put on the 0 to 3 line (skill items scored 0 to 4 count as score / 4 x 3). "Not sure" answers are left out.
 
 ## Dimensions
 
-- [Connecting and attention](#connect) (Kontakt og oppmerksomhet)
-- [Feelings and self-regulation](#feelings) (Følelser og selvregulering)
-- [Understanding](#understand) (Forståelse)
-- [Expressing](#express) (Uttrykke seg)
-- [Social and play](#social) (Samspill og lek)
-- [Thinking and early learning](#thinking) (Tenkning og tidlig læring)
-- [Body and movement](#body) (Kropp og bevegelse)
-- [Daily living and safety](#daily) (Hverdag og sikkerhet)
+- [Collaborative Engagement](#collaborative-engagement) (Collaborative Engagement)
+- [Visual–Spatial Processing](#visual-spatial) (Visual–Spatial Processing)
+- [Auditory Comprehension](#auditory-comprehension) (Auditory Comprehension)
+- [Observational Learning](#observational-learning) (Observational Learning)
+- [Expressive Outreach & Identification](#expressive-outreach) (Expressive Outreach & Identification)
+- [Structural Language Mastery](#structural-language) (Structural Language Mastery)
+- [Interactive Social Intelligence](#social-intelligence) (Interactive Social Intelligence)
+- [Group & Environmental Flow](#environmental-flow) (Group & Environmental Flow)
+- [Foundational Academics](#foundational-academics) (Foundational Academics)
+- [Physical & Life Autonomy](#physical-autonomy) (Physical & Life Autonomy)
 
-<a id="connect"></a>
-## Connecting and attention
+<a id="collaborative-engagement"></a>
+## Collaborative Engagement
 
-Sharing attention with a grown-up, joining in, staying with an activity and getting used to new people.
+The learner's ability to remain regulated, respond to a teacher, and value social interaction.
 
-### Shared attention · `connect.shared-attention`
+### Instructor Rapport & Pairing · `collaborative-engagement.instructor-rapport-pairing`
 
-Looks between you and something interesting, to share it.
+Building trust and comfort with the instructor
 
-**When your child sees something exciting, like a dog or a plane, what do they do?**
+**When your child is playing with a favorite toy, how do they react if you sit right next to them?**
 
-- *Not yet:* Looks at it but doesn't check whether you've seen it too.
-- *Starting:* Looks at you and back again if you point and say "Look!" first.
-- *Getting there:* Looks or points to show you, mostly with family at home.
-- *Got it:* Shows you, points or calls you over to share it, with different grown-ups.
+- *Beginner:* Moves away right away or gets upset when you sit close.
+- *Learner:* Stays nearby for a bit if you are quiet, but sometimes moves away.
+- *Expert:* Stays relaxed and keeps playing happily with you nearby.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>connect.shared-attention.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructor-rapport-pairing.2</code></summary>
 
-Når barnet ser noe spennende, som en hund eller et fly, hva gjør hen?
+When your child is playing with a favorite toy, how do they react if you sit right next to them?
 
-- *Ikke ennå:* Ser på det, men sjekker ikke om du også har sett det.
-- *På vei:* Ser på deg og tilbake igjen hvis du peker og sier «Se!» først.
-- *Nesten:* Ser eller peker for å vise deg, mest med familien hjemme.
-- *Kan det:* Viser deg, peker eller roper på deg for å dele det, med ulike voksne.
-
-</details>
-
-**When you point at something across the room and say "Look!", what happens?**
-
-- *Not yet:* Doesn't look where you point.
-- *Starting:* Looks if you point close to the thing or touch it.
-- *Getting there:* Follows your point across the room most of the time.
-- *Got it:* Follows your point or your eyes, indoors and outside.
-
-<details><summary>Norsk (draft) · source: cdc · id <code>connect.shared-attention.2</code></summary>
-
-Når du peker på noe i rommet og sier «Se!», hva skjer?
-
-- *Ikke ennå:* Ser ikke dit du peker.
-- *På vei:* Ser hvis du peker helt nær tingen eller tar på den.
-- *Nesten:* Følger pekingen din i rommet som oftest.
-- *Kan det:* Følger pekingen eller blikket ditt, både inne og ute.
+- *Nybegynner:* Moves away right away or gets upset when you sit close.
+- *Lærer:* Stays nearby for a bit if you are quiet, but sometimes moves away.
+- *Ekspert:* Stays relaxed and keeps playing happily with you nearby.
 
 </details>
 
-### Joining in · `connect.joining-in`
+**When you walk into the room or hold out a favorite toy, what does your child do?**
 
-Comes along when invited to an activity with you.
+- *Beginner:* Keeps doing what they are doing and rarely notices you entered.
+- *Learner:* Looks up or comes closer if you say their name or wave the toy.
+- *Expert:* Looks at you right away, moves closer, or reaches for the toy.
 
-**When you sit down and start a game near your child, like stacking blocks or blowing bubbles, what happens?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructor-rapport-pairing.3</code></summary>
 
-- *Not yet:* Moves away or carries on alone.
-- *Starting:* Watches and joins briefly if you use a favourite toy or snack.
-- *Getting there:* Comes over and joins in with you, and sometimes with others.
-- *Got it:* Joins in happily with different grown-ups and sometimes starts games themselves.
+When you walk into the room or hold out a favorite toy, what does your child do?
 
-<details><summary>Norsk (draft) · source: everyday · id <code>connect.joining-in.1</code></summary>
-
-Når du setter deg og starter en lek ved barnet, som å bygge med klosser eller blåse såpebobler, hva skjer?
-
-- *Ikke ennå:* Går unna eller fortsetter alene.
-- *På vei:* Ser på og blir med en kort stund hvis du bruker en yndlingsleke eller noe godt.
-- *Nesten:* Kommer bort og blir med deg, og noen ganger med andre.
-- *Kan det:* Blir gladelig med ulike voksne og starter noen ganger lek selv.
+- *Nybegynner:* Keeps doing what they are doing and rarely notices you entered.
+- *Lærer:* Looks up or comes closer if you say their name or wave the toy.
+- *Ekspert:* Looks at you right away, moves closer, or reaches for the toy.
 
 </details>
 
-### Staying with it · `connect.staying-with-it`
+**If you gently join their play (like adding a block to their tower), how do they react?**
 
-Stays with a shared activity for a while.
+- *Beginner:* Stops playing, pulls the toys away, or gets upset.
+- *Learner:* Lets you join for a moment, as long as you don't change their game too much.
+- *Expert:* Lets you join in and keeps playing happily with you.
 
-**During a shared activity that your child likes, such as a puzzle or a book, how long do they stay with it?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructor-rapport-pairing.4</code></summary>
 
-- *Not yet:* Leaves within a few seconds.
-- *Starting:* Stays a minute or two with a lot of encouragement.
-- *Getting there:* Stays a few minutes, with a reminder now and then.
-- *Got it:* Stays until the activity is finished, at home and in other places.
+If you gently join their play (like adding a block to their tower), how do they react?
 
-<details><summary>Norsk (draft) · source: everyday · id <code>connect.staying-with-it.1</code></summary>
-
-Under en felles aktivitet barnet liker, som et puslespill eller en bok, hvor lenge holder hen på?
-
-- *Ikke ennå:* Går fra etter noen sekunder.
-- *På vei:* Blir et minutt eller to med mye oppmuntring.
-- *Nesten:* Blir noen minutter, med en påminnelse nå og da.
-- *Kan det:* Blir til aktiviteten er ferdig, hjemme og andre steder.
+- *Nybegynner:* Stops playing, pulls the toys away, or gets upset.
+- *Lærer:* Lets you join for a moment, as long as you don't change their game too much.
+- *Ekspert:* Lets you join in and keeps playing happily with you.
 
 </details>
 
-### New people · `connect.new-people`
+### Instructional Response & Motivation · `collaborative-engagement.instructional-response-motivation`
 
-Gets used to a new grown-up.
+Responding to instructional cues and maintaining motivation
 
-**When a new grown-up visits, like a babysitter or a new teacher, how does your child respond after the first few minutes?**
+**When it is time to start an activity and you say "Come here" or "Sit down," what does your child do?**
 
-- *Not yet:* Stays very upset or hides the whole time.
-- *Starting:* Calms if a familiar person stays close, but avoids the new person.
-- *Getting there:* Accepts the new person and plays near them after a while.
-- *Got it:* Plays and does activities with the new person without a familiar adult close by.
+- *Beginner:* Ignores the request, runs away, or gets upset when asked to sit or start.
+- *Learner:* Needs a gentle reminder, hand gesture, or extra time before coming over.
+- *Expert:* Comes over or sits down right away on their own.
 
-<details><summary>Norsk (draft) · source: everyday · id <code>connect.new-people.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructional-response-motivation.2</code></summary>
 
-Når en ny voksen kommer, som en barnevakt eller en ny pedagog, hvordan reagerer barnet etter de første minuttene?
+When it is time to start an activity and you say "Come here" or "Sit down," what does your child do?
 
-- *Ikke ennå:* Er veldig lei seg eller gjemmer seg hele tiden.
-- *På vei:* Roer seg hvis en kjent person er nær, men unngår den nye.
-- *Nesten:* Godtar den nye personen og leker i nærheten etter en stund.
-- *Kan det:* Leker og gjør aktiviteter med den nye personen uten en kjent voksen like ved.
+- *Nybegynner:* Ignores the request, runs away, or gets upset when asked to sit or start.
+- *Lærer:* Needs a gentle reminder, hand gesture, or extra time before coming over.
+- *Ekspert:* Comes over or sits down right away on their own.
 
 </details>
 
+**If you show your child a favorite toy or treat they can earn after a quick activity, how do they respond?**
 
-<a id="feelings"></a>
-## Feelings and self-regulation
+- *Beginner:* Doesn't connect doing the activity with getting the reward, or refuses to try.
+- *Learner:* Tries the activity, though they may need reminders about the reward along the way.
+- *Expert:* Happily finishes the short activity to get their reward.
 
-Calming down, coping with change and waiting, showing feelings, and comfort with sounds, textures and busy places.
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructional-response-motivation.3</code></summary>
 
-### Calming down · `feelings.calming`
+If you show your child a favorite toy or treat they can earn after a quick activity, how do they respond?
 
-Settles after being upset.
-
-**After your child gets very upset, what helps them calm down?**
-
-- *Not yet:* Very little helps; it has to pass on its own.
-- *Starting:* Calms with a lot of help: holding, a favourite item or a quiet place.
-- *Getting there:* Calms with a little help, such as a reminder of a calming thing that works.
-- *Got it:* Often finds their own way to calm, like asking for a hug or going to a quiet corner.
-
-<details><summary>Norsk (draft) · source: everyday · id <code>feelings.calming.1</code></summary>
-
-Når barnet har blitt veldig lei seg eller sint, hva hjelper hen å roe seg?
-
-- *Ikke ennå:* Lite hjelper; det må gå over av seg selv.
-- *På vei:* Roer seg med mye hjelp: å bli holdt, en yndlingsting eller et rolig sted.
-- *Nesten:* Roer seg med litt hjelp, som en påminnelse om noe som pleier å virke.
-- *Kan det:* Finner ofte selv en måte å roe seg på, som å be om en klem eller gå til et rolig sted.
+- *Nybegynner:* Doesn't connect doing the activity with getting the reward, or refuses to try.
+- *Lærer:* Tries the activity, though they may need reminders about the reward along the way.
+- *Ekspert:* Happily finishes the short activity to get their reward.
 
 </details>
 
-### Change and waiting · `feelings.change-waiting`
+**How does your child react to simple praise—like "Good job!", clapping, or a high-five—instead of toys or snacks?**
 
-Copes when plans change or when they must wait.
+- *Beginner:* Rarely reacts to praise or high-fives; only responds to favorite toys or treats.
+- *Learner:* Notices and likes praise sometimes, though toys or snacks still work much better.
+- *Expert:* Smiles, feels proud, and stays motivated just from your praise or high-fives.
 
-**When a plan changes, like the park is closed or a different route home, how does your child cope?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.instructional-response-motivation.4</code></summary>
 
-- *Not yet:* Gets very upset and it takes a long time to recover.
-- *Starting:* Copes if warned well ahead, ideally with pictures.
-- *Getting there:* Copes with small changes after a short explanation.
-- *Got it:* Copes with most changes, even unexpected ones, in different places.
+How does your child react to simple praise—like "Good job!", clapping, or a high-five—instead of toys or snacks?
 
-<details><summary>Norsk (draft) · source: everyday · id <code>feelings.change-waiting.1</code></summary>
-
-Når en plan endres, som at parken er stengt eller dere går en annen vei hjem, hvordan takler barnet det?
-
-- *Ikke ennå:* Blir veldig lei seg, og det tar lang tid å komme seg.
-- *På vei:* Takler det hvis hen får beskjed i god tid, helst med bilder.
-- *Nesten:* Takler små endringer etter en kort forklaring.
-- *Kan det:* Takler de fleste endringer, også uventede, på ulike steder.
+- *Nybegynner:* Rarely reacts to praise or high-fives; only responds to favorite toys or treats.
+- *Lærer:* Notices and likes praise sometimes, though toys or snacks still work much better.
+- *Ekspert:* Smiles, feels proud, and stays motivated just from your praise or high-fives.
 
 </details>
 
-**When your child has to wait, like for food to cool or for a turn on the swing, what happens?**
+### Self-Regulation & Persistence · `collaborative-engagement.self-regulation-persistence`
 
-- *Not yet:* Can't wait at all yet; gets upset straight away.
-- *Starting:* Waits a few seconds with something to hold or a timer to watch.
-- *Getting there:* Waits a minute or two with a reminder.
-- *Got it:* Waits calmly for a few minutes, at home and outside.
+Maintaining engagement and managing frustration during tasks
 
-<details><summary>Norsk (draft) · source: everyday · id <code>feelings.change-waiting.2</code></summary>
+**When your child is doing an activity they don't especially like (such as a puzzle or clean-up), how long can they stick with it?**
 
-Når barnet må vente, som på at maten skal bli kald eller på tur på husken, hva skjer?
+- *Beginner:* Walks away, loses focus, or gets upset within seconds of starting.
+- *Learner:* Sticks with it for a minute or two, though they need encouragement to keep going.
+- *Expert:* Stays focused for 2–5 minutes or more on their own until it is done.
 
-- *Ikke ennå:* Klarer ikke å vente ennå; blir lei seg med en gang.
-- *På vei:* Venter noen sekunder med noe å holde eller en tidtaker å se på.
-- *Nesten:* Venter et minutt eller to med en påminnelse.
-- *Kan det:* Venter rolig i noen minutter, hjemme og ute.
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.self-regulation-persistence.2</code></summary>
 
-</details>
+When your child is doing an activity they don't especially like (such as a puzzle or clean-up), how long can they stick with it?
 
-### Showing feelings · `feelings.feelings`
-
-Shows or names how they feel.
-
-**How does your child let you know they are happy, sad, angry or scared?**
-
-- *Not yet:* Hard to tell; feelings mostly show as crying or shutting down.
-- *Starting:* Shows clear signs you have learned to read, like a certain sound or movement.
-- *Getting there:* Points to a feelings picture or uses a feeling word when asked.
-- *Got it:* Tells or shows you the feeling and sometimes why, without being asked.
-
-<details><summary>Norsk (draft) · source: everyday · id <code>feelings.feelings.1</code></summary>
-
-Hvordan viser barnet at hen er glad, lei seg, sint eller redd?
-
-- *Ikke ennå:* Vanskelig å se; følelser viser seg mest som gråt eller at hen stenger av.
-- *På vei:* Viser tydelige tegn du har lært å lese, som en bestemt lyd eller bevegelse.
-- *Nesten:* Peker på et følelsesbilde eller bruker et følelsesord når du spør.
-- *Kan det:* Forteller eller viser følelsen og noen ganger hvorfor, uten å bli spurt.
+- *Nybegynner:* Walks away, loses focus, or gets upset within seconds of starting.
+- *Lærer:* Sticks with it for a minute or two, though they need encouragement to keep going.
+- *Ekspert:* Stays focused for 2–5 minutes or more on their own until it is done.
 
 </details>
 
-### Sensory comfort · `feelings.sensory`
+**When your child sees a favorite snack or toy they can't have right away, how well can they wait for 10–30 seconds?**
 
-Copes with sounds, textures, smells and busy places.
+- *Beginner:* Grabs for the item right away, cries, or gets upset when asked to wait even a few seconds.
+- *Learner:* Can wait briefly with a reminder ("Wait a moment"), though they get fidgety or impatient.
+- *Expert:* Keeps a calm body and waits patiently until you say it is ready.
 
-**In loud or busy places, like a shop, a birthday party or the barnehage hall, how does your child manage?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.self-regulation-persistence.3</code></summary>
 
-- *Not yet:* Can't stay; covers ears, runs or melts down.
-- *Starting:* Manages a short time with headphones, a favourite item or a grown-up close.
-- *Getting there:* Manages most familiar busy places with a break now and then.
-- *Got it:* Manages new busy places too, or asks for a break when needed.
+When your child sees a favorite snack or toy they can't have right away, how well can they wait for 10–30 seconds?
 
-<details><summary>Norsk (draft) · source: everyday · id <code>feelings.sensory.1</code></summary>
+- *Nybegynner:* Grabs for the item right away, cries, or gets upset when asked to wait even a few seconds.
+- *Lærer:* Can wait briefly with a reminder ("Wait a moment"), though they get fidgety or impatient.
+- *Ekspert:* Keeps a calm body and waits patiently until you say it is ready.
 
-På bråkete eller travle steder, som en butikk, et bursdagsselskap eller fellesrommet i barnehagen, hvordan har barnet det?
+</details>
 
-- *Ikke ennå:* Klarer ikke å være der; holder for ørene, løper eller får nedsmelting.
-- *På vei:* Klarer en kort stund med hørselvern, en yndlingsting eller en voksen nær.
-- *Nesten:* Klarer de fleste kjente travle steder med en pause nå og da.
-- *Kan det:* Klarer også nye travle steder, eller ber om pause ved behov.
+**When your child makes a mistake and you gently say "Try again" or show them the right way, how do they react?**
+
+- *Beginner:* Gets frustrated, cries, gives up right away, or refuses to try again.
+- *Learner:* Sometimes tries again, though they may hesitate, sigh, or need extra encouragement.
+- *Expert:* Stays calm and happily tries the activity again.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>collaborative-engagement.self-regulation-persistence.4</code></summary>
+
+When your child makes a mistake and you gently say "Try again" or show them the right way, how do they react?
+
+- *Nybegynner:* Gets frustrated, cries, gives up right away, or refuses to try again.
+- *Lærer:* Sometimes tries again, though they may hesitate, sigh, or need extra encouragement.
+- *Ekspert:* Stays calm and happily tries the activity again.
 
 </details>
 
 
-<a id="understand"></a>
-## Understanding
+<a id="visual-spatial"></a>
+## Visual–Spatial Processing
 
-Responding to their name, following directions, knowing words and pictures, and understanding questions and stories.
+Interpreting the world through sight, including matching, sorting, and patterns.
 
-### Responding to name · `understand.name`
+### Identity & Feature Matching · `visual-spatial.identity-feature-matching`
 
-Turns or looks up when called.
+Matching objects and images based on identity and features
 
-**When you call your child's name from across the room, what happens?**
+**If you hand your child an everyday item (like a spoon or a red block) and ask them to find the exact same one on the table, what do they do?**
 
-- *Not yet:* Rarely reacts.
-- *Starting:* Reacts if you come close, touch their shoulder or call several times.
-- *Getting there:* Looks up most of the time at home.
-- *Got it:* Turns to you or answers, with different people and in different places.
+- *Beginner:* Picks up a random item, plays with the object instead, or doesn't seem to notice they match.
+- *Learner:* Finds the matching item when you point near it or give a small hint.
+- *Expert:* Finds and matches the exact same item right away on their own.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>understand.name.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.identity-feature-matching.1</code></summary>
 
-Når du roper navnet til barnet fra den andre siden av rommet, hva skjer?
+If you hand your child an everyday item (like a spoon or a red block) and ask them to find the exact same one on the table, what do they do?
 
-- *Ikke ennå:* Reagerer sjelden.
-- *På vei:* Reagerer hvis du kommer nær, tar på skulderen eller roper flere ganger.
-- *Nesten:* Ser opp som oftest hjemme.
-- *Kan det:* Snur seg mot deg eller svarer, med ulike personer og på ulike steder.
+- *Nybegynner:* Picks up a random item, plays with the object instead, or doesn't seem to notice they match.
+- *Lærer:* Finds the matching item when you point near it or give a small hint.
+- *Ekspert:* Finds and matches the exact same item right away on their own.
 
 </details>
 
-### Following directions · `understand.directions`
+**When your child holds a real object (like an apple or a toy car) and sees a photo of it in a book or on a card, can they match the two?**
 
-Does what is asked, from one step to several.
+- *Beginner:* Doesn't yet connect real objects with flat pictures of them.
+- *Learner:* Matches obvious items with a little help or verbal prompt ("Where is the apple picture?").
+- *Expert:* Easily matches real objects to their photos on their own.
 
-**When you ask your child to do something simple without pointing, like "Give me the cup", what happens?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.identity-feature-matching.2</code></summary>
 
-- *Not yet:* Doesn't seem to follow yet.
-- *Starting:* Follows if you also point, show or help their hand.
-- *Getting there:* Follows familiar one-step requests at home.
-- *Got it:* Follows simple requests from different people, even new ones.
+When your child holds a real object (like an apple or a toy car) and sees a photo of it in a book or on a card, can they match the two?
 
-<details><summary>Norsk (draft) · source: cdc · id <code>understand.directions.1</code></summary>
-
-Når du ber barnet om noe enkelt uten å peke, som «Gi meg koppen», hva skjer?
-
-- *Ikke ennå:* Ser ikke ut til å følge ennå.
-- *På vei:* Følger hvis du også peker, viser eller hjelper hånden.
-- *Nesten:* Følger kjente beskjeder med ett steg hjemme.
-- *Kan det:* Følger enkle beskjeder fra ulike personer, også nye beskjeder.
+- *Nybegynner:* Doesn't yet connect real objects with flat pictures of them.
+- *Lærer:* Matches obvious items with a little help or verbal prompt ("Where is the apple picture?").
+- *Ekspert:* Easily matches real objects to their photos on their own.
 
 </details>
 
-**What about two steps in a row, like "Get your shoes and sit on the bench"?**
+**Can your child match two things that are the same type of object even if they look different (for example, matching a big red chair to a small wooden chair, or two different dogs)?**
 
-- *Not yet:* Does neither step, or just one.
-- *Starting:* Does both with a reminder after the first step.
-- *Getting there:* Does both steps for familiar routines.
-- *Got it:* Does two or more steps, even for new requests.
+- *Beginner:* Only matches items that look 100% identical, or doesn't match yet.
+- *Learner:* Matches them if they look fairly similar, but gets confused if they look very different.
+- *Expert:* Easily groups or matches items of the same kind, even when their color, size, or style is different.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>understand.directions.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.identity-feature-matching.3</code></summary>
 
-Hva med to steg etter hverandre, som «Hent skoene og sett deg på benken»?
+Can your child match two things that are the same type of object even if they look different (for example, matching a big red chair to a small wooden chair, or two different dogs)?
 
-- *Ikke ennå:* Gjør ingen av stegene, eller bare ett.
-- *På vei:* Gjør begge med en påminnelse etter første steg.
-- *Nesten:* Gjør begge stegene i kjente rutiner.
-- *Kan det:* Gjør to eller flere steg, også ved nye beskjeder.
+- *Nybegynner:* Only matches items that look 100% identical, or doesn't match yet.
+- *Lærer:* Matches them if they look fairly similar, but gets confused if they look very different.
+- *Ekspert:* Easily groups or matches items of the same kind, even when their color, size, or style is different.
 
 </details>
 
-### Knowing words · `understand.words`
+### Categorical Organization · `visual-spatial.categorical-organization`
 
-Finds things, pictures and actions you name.
+Sorting and grouping items by attributes and categories
 
-**When you name something your child knows, like "Where's the ball?", can they find it among other things?**
+**If you give your child a mixed pile of items and ask them to sort them into two clear groups (such as "Big vs. Small" or "Animals vs. Food"), how do they do?**
 
-- *Not yet:* Not yet.
-- *Starting:* Finds a few favourite things when only two are offered.
-- *Getting there:* Finds many familiar things and pictures at home.
-- *Got it:* Finds things, pictures and body parts by name, in books, at home and outside.
+- *Beginner:* Mixes everything together, lines items up randomly, or doesn't group them by type.
+- *Learner:* Sorts a few items accurately, though they need reminders or make mistakes halfway through.
+- *Expert:* Sorts the whole pile into the two right groups on their own once shown where each group goes.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>understand.words.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.categorical-organization.1</code></summary>
 
-Når du nevner noe barnet kjenner, som «Hvor er ballen?», finner hen det blant andre ting?
+If you give your child a mixed pile of items and ask them to sort them into two clear groups (such as "Big vs. Small" or "Animals vs. Food"), how do they do?
 
-- *Ikke ennå:* Ikke ennå.
-- *På vei:* Finner noen yndlingsting når det bare er to å velge mellom.
-- *Nesten:* Finner mange kjente ting og bilder hjemme.
-- *Kan det:* Finner ting, bilder og kroppsdeler etter navn, i bøker, hjemme og ute.
+- *Nybegynner:* Mixes everything together, lines items up randomly, or doesn't group them by type.
+- *Lærer:* Sorts a few items accurately, though they need reminders or make mistakes halfway through.
+- *Ekspert:* Sorts the whole pile into the two right groups on their own once shown where each group goes.
 
 </details>
 
-**Does your child understand action words, like "jump", "eat" or "sleep", in pictures or play?**
+**When several toys or items are spread out in front of your child and you ask for one by its look (like "Give me the blue one" or "Find the big ball"), what happens?**
 
-- *Not yet:* Not yet.
-- *Starting:* Understands one or two with gestures.
-- *Getting there:* Understands several familiar action words.
-- *Got it:* Understands many action words in books, play and daily life.
+- *Beginner:* Grabs the closest item without looking for the color, shape, or size you asked for.
+- *Learner:* Finds the item if there are only 2 or 3 choices, or if you point in the general area.
+- *Expert:* Scans the clutter and picks the right item quickly on their own.
 
-<details><summary>Norsk (draft) · source: everyday · id <code>understand.words.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.categorical-organization.2</code></summary>
 
-Forstår barnet handlingsord, som «hoppe», «spise» eller «sove», i bilder eller lek?
+When several toys or items are spread out in front of your child and you ask for one by its look (like "Give me the blue one" or "Find the big ball"), what happens?
 
-- *Ikke ennå:* Ikke ennå.
-- *På vei:* Forstår ett eller to med tegn eller gester.
-- *Nesten:* Forstår flere kjente handlingsord.
-- *Kan det:* Forstår mange handlingsord i bøker, lek og hverdag.
+- *Nybegynner:* Grabs the closest item without looking for the color, shape, or size you asked for.
+- *Lærer:* Finds the item if there are only 2 or 3 choices, or if you point in the general area.
+- *Ekspert:* Scans the clutter and picks the right item quickly on their own.
 
 </details>
 
-### Questions and stories · `understand.questions`
+**Can your child sort items or pictures by how we use them—such as "things we wear" vs. "things we eat" or "things that go"?**
 
-Understands who, what and where questions and short stories.
+- *Beginner:* Doesn't group items by how they are used yet.
+- *Learner:* Sorts familiar categories (like food vs. clothes) with a little help or an example first.
+- *Expert:* Easily sorts items by what they are used for across several everyday categories.
 
-**When you read a short picture book together and ask "Who is that?" or "Where did the cat go?", what happens?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.categorical-organization.3</code></summary>
 
-- *Not yet:* Doesn't answer or point yet.
-- *Starting:* Points to the answer if you give two choices.
-- *Getting there:* Answers who and what questions about familiar books.
-- *Got it:* Answers who, what and where questions about new stories too.
+Can your child sort items or pictures by how we use them—such as "things we wear" vs. "things we eat" or "things that go"?
 
-<details><summary>Norsk (draft) · source: everyday · id <code>understand.questions.1</code></summary>
-
-Når dere leser en kort bildebok og du spør «Hvem er det?» eller «Hvor ble katten av?», hva skjer?
-
-- *Ikke ennå:* Svarer eller peker ikke ennå.
-- *På vei:* Peker på svaret hvis du gir to valg.
-- *Nesten:* Svarer på hvem- og hva-spørsmål om kjente bøker.
-- *Kan det:* Svarer på hvem-, hva- og hvor-spørsmål også om nye fortellinger.
+- *Nybegynner:* Doesn't group items by how they are used yet.
+- *Lærer:* Sorts familiar categories (like food vs. clothes) with a little help or an example first.
+- *Ekspert:* Easily sorts items by what they are used for across several everyday categories.
 
 </details>
 
+### Structural Reproduction & Logic · `visual-spatial.structural-reproduction-logic`
 
-<a id="express"></a>
-## Expressing
+Replicating patterns, structures, and solving spatial puzzles
 
-Asking, saying no, naming, describing and telling, in any form: speech, signs, pictures or a device all count.
+**If you show your child a simple pattern card or row (like Red–Blue–Red blocks or beads), can they copy the exact same order?**
 
-### Asking for things · `express.asking`
+- *Beginner:* Places blocks or beads in any order without copying the pattern.
+- *Learner:* Starts the pattern right, though they may lose track after 2 items or need a reminder to check the example.
+- *Expert:* Copies simple 3- or 4-step color or shape patterns accurately on their own.
 
-Lets you know what they want.
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.structural-reproduction-logic.1</code></summary>
 
-**When your child wants something out of reach, like a snack on a shelf, what do they usually do?**
+If you show your child a simple pattern card or row (like Red–Blue–Red blocks or beads), can they copy the exact same order?
 
-- *Not yet:* Cries or waits for you to guess.
-- *Starting:* Pulls your hand to it, or asks if you show how first.
-- *Getting there:* Points, signs, uses a picture or says a word, mostly at home.
-- *Got it:* Asks clearly in their own way, with anyone, at home and outside.
-
-<details><summary>Norsk (draft) · source: cdc · id <code>express.asking.1</code></summary>
-
-Når barnet vil ha noe som er utenfor rekkevidde, som noe å spise på en hylle, hva gjør hen vanligvis?
-
-- *Ikke ennå:* Gråter eller venter på at du skal gjette.
-- *På vei:* Drar deg i hånden dit, eller ber om det hvis du viser hvordan først.
-- *Nesten:* Peker, bruker tegn, et bilde eller sier et ord, mest hjemme.
-- *Kan det:* Ber tydelig på sin måte, til hvem som helst, hjemme og ute.
+- *Nybegynner:* Places blocks or beads in any order without copying the pattern.
+- *Lærer:* Starts the pattern right, though they may lose track after 2 items or need a reminder to check the example.
+- *Ekspert:* Copies simple 3- or 4-step color or shape patterns accurately on their own.
 
 </details>
 
-**When your child needs help, like opening a box or fixing a toy, how do they ask?**
+**If you build a simple structure with blocks (like a small tower or bridge) and ask your child to build one that looks the same, what do they do?**
 
-- *Not yet:* Gets upset or gives up.
-- *Starting:* Brings it to you if you're close.
-- *Getting there:* Asks for help with a word, sign or picture at home.
-- *Got it:* Asks for help with different people, including at barnehage or school.
+- *Beginner:* Stacks blocks their own way or knocks them down rather than copying your build.
+- *Learner:* Copies simple 2- or 3-block towers with a bit of guidance, though trickier shapes are tough.
+- *Expert:* Looks at your model and builds a matching block structure on their own.
 
-<details><summary>Norsk (draft) · source: everyday · id <code>express.asking.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.structural-reproduction-logic.2</code></summary>
 
-Når barnet trenger hjelp, som å åpne en boks eller fikse en leke, hvordan ber hen om det?
+If you build a simple structure with blocks (like a small tower or bridge) and ask your child to build one that looks the same, what do they do?
 
-- *Ikke ennå:* Blir frustrert eller gir opp.
-- *På vei:* Kommer med den til deg hvis du er nær.
-- *Nesten:* Ber om hjelp med ord, tegn eller bilde hjemme.
-- *Kan det:* Ber om hjelp hos ulike personer, også i barnehagen eller på skolen.
+- *Nybegynner:* Stacks blocks their own way or knocks them down rather than copying your build.
+- *Lærer:* Copies simple 2- or 3-block towers with a bit of guidance, though trickier shapes are tough.
+- *Ekspert:* Looks at your model and builds a matching block structure on their own.
 
 </details>
 
-### Saying no and stop · `express.saying-no`
+**How does your child do with shape sorters or interlocking jigsaw puzzles?**
 
-Refuses or protests in a clear, safe way.
+- *Beginner:* Holds or mouths pieces, dumps them out, or needs hand-over-hand help to fit shapes into holes.
+- *Learner:* Fits simple inset pieces or 2–4 piece puzzles, though they sometimes force pieces before turning them.
+- *Expert:* Turns and fits pieces smoothly into shape sorters or multi-piece jigsaw puzzles on their own.
 
-**When your child doesn't want something, like a food or an activity, how do they show it?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>visual-spatial.structural-reproduction-logic.3</code></summary>
 
-- *Not yet:* Mostly by crying, hitting or throwing.
-- *Starting:* Pushes it away or turns away.
-- *Getting there:* Shakes their head, signs or says "no" most of the time.
-- *Got it:* Says or signs "no", "stop" or "finished" calmly, with different people.
+How does your child do with shape sorters or interlocking jigsaw puzzles?
 
-<details><summary>Norsk (draft) · source: everyday · id <code>express.saying-no.1</code></summary>
-
-Når barnet ikke vil ha noe, som en matrett eller en aktivitet, hvordan viser hen det?
-
-- *Ikke ennå:* Mest ved å gråte, slå eller kaste.
-- *På vei:* Dytter det bort eller snur seg vekk.
-- *Nesten:* Rister på hodet, bruker tegn eller sier «nei» som oftest.
-- *Kan det:* Sier eller viser «nei», «stopp» eller «ferdig» rolig, med ulike personer.
-
-</details>
-
-### Naming · `express.naming`
-
-Names people, things and actions.
-
-**When you look at pictures or things together and ask "What's this?", what does your child do?**
-
-- *Not yet:* Doesn't name things yet.
-- *Starting:* Names a few things if you say the first sound.
-- *Getting there:* Names many familiar things in their own way.
-- *Got it:* Names things, people and actions, including new ones, in books and outside.
-
-<details><summary>Norsk (draft) · source: cdc · id <code>express.naming.1</code></summary>
-
-Når dere ser på bilder eller ting sammen og du spør «Hva er det?», hva gjør barnet?
-
-- *Ikke ennå:* Benevner ikke ting ennå.
-- *På vei:* Benevner noen ting hvis du sier første lyd.
-- *Nesten:* Benevner mange kjente ting på sin måte.
-- *Kan det:* Benevner ting, personer og handlinger, også nye, i bøker og ute.
-
-</details>
-
-### Telling and describing · `express.telling`
-
-Shares news, comments and describes.
-
-**Does your child tell you about things without being asked, like "Big truck!" or something from their day?**
-
-- *Not yet:* Not yet; mostly talks or signs to get things.
-- *Starting:* Comments now and then on very exciting things.
-- *Getting there:* Often comments with a few words, signs or pictures.
-- *Got it:* Tells you about things that happened, using sentences or several signs or pictures.
-
-<details><summary>Norsk (draft) · source: everyday · id <code>express.telling.1</code></summary>
-
-Forteller barnet om ting uten å bli spurt, som «Stor lastebil!» eller noe fra dagen?
-
-- *Ikke ennå:* Ikke ennå; snakker eller bruker tegn mest for å få ting.
-- *På vei:* Kommenterer nå og da på veldig spennende ting.
-- *Nesten:* Kommenterer ofte med noen ord, tegn eller bilder.
-- *Kan det:* Forteller om ting som har skjedd, med setninger eller flere tegn eller bilder.
-
-</details>
-
-**When your child talks or signs, how long are the messages?**
-
-- *Not yet:* Single sounds or no words yet.
-- *Starting:* Single words, signs or pictures.
-- *Getting there:* Two or three words together, like "more juice".
-- *Got it:* Short sentences, like "I want the red car".
-
-<details><summary>Norsk (draft) · source: cdc · id <code>express.telling.2</code></summary>
-
-Når barnet snakker eller bruker tegn, hvor lange er beskjedene?
-
-- *Ikke ennå:* Enkeltlyder eller ingen ord ennå.
-- *På vei:* Enkeltord, tegn eller bilder.
-- *Nesten:* To eller tre ord sammen, som «mer saft».
-- *Kan det:* Korte setninger, som «jeg vil ha den røde bilen».
+- *Nybegynner:* Holds or mouths pieces, dumps them out, or needs hand-over-hand help to fit shapes into holes.
+- *Lærer:* Fits simple inset pieces or 2–4 piece puzzles, though they sometimes force pieces before turning them.
+- *Ekspert:* Turns and fits pieces smoothly into shape sorters or multi-piece jigsaw puzzles on their own.
 
 </details>
 
 
-<a id="social"></a>
-## Social and play
+<a id="auditory-comprehension"></a>
+## Auditory Comprehension
 
-Copying others, taking turns, playing alongside and with others, and pretend play.
+Listening and understanding spoken language.
 
-### Copying others · `social.copying`
+### Listener Orientation & Single-Step Cues · `auditory-comprehension.listener-orientation-cues`
 
-Copies actions, sounds and words.
+Acknowledging spoken language and responding to basic motor commands
 
-**When you clap, wave or make a funny face, does your child copy you?**
+**When you call your child's name or say "Look" in a normal speaking voice, how do they respond?**
 
-- *Not yet:* Not yet.
-- *Starting:* Copies sometimes if you help their hands.
-- *Getting there:* Copies simple actions with family.
-- *Got it:* Copies actions, sounds and words from different people, also new ones.
+- *Beginner:* Rarely turns or looks up when their name is called, even when close by.
+- *Learner:* Looks toward you sometimes, or needs you to repeat their name or tap their shoulder first.
+- *Expert:* Turns their head or looks toward you right away most of the time.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>social.copying.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.listener-orientation-cues.1</code></summary>
 
-Når du klapper, vinker eller lager en morsom grimase, hermer barnet etter deg?
+When you call your child's name or say "Look" in a normal speaking voice, how do they respond?
 
-- *Ikke ennå:* Ikke ennå.
-- *På vei:* Hermer noen ganger hvis du hjelper hendene.
-- *Nesten:* Hermer enkle bevegelser med familien.
-- *Kan det:* Hermer bevegelser, lyder og ord fra ulike personer, også nye.
+- *Nybegynner:* Rarely turns or looks up when their name is called, even when close by.
+- *Lærer:* Looks toward you sometimes, or needs you to repeat their name or tap their shoulder first.
+- *Ekspert:* Turns their head or looks toward you right away most of the time.
 
 </details>
 
-**Does your child copy everyday things grown-ups do, like sweeping, stirring or talking on the phone?**
+**When you give a simple body direction without showing them first—like "Stand up," "Sit down," or "Clap hands"—what does your child do?**
 
-- *Not yet:* Not yet.
-- *Starting:* Sometimes, if you show them right in front of them.
-- *Getting there:* Often copies at home.
-- *Got it:* Copies on their own during play, at home and at barnehage.
+- *Beginner:* Doesn't respond to spoken body directions unless you physically guide them or show them.
+- *Learner:* Follows a few familiar directions, though they often need a hand gesture or reminder.
+- *Expert:* Does the movement right away just from hearing your words.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>social.copying.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.listener-orientation-cues.2</code></summary>
 
-Hermer barnet etter hverdagsting voksne gjør, som å feie, røre i gryta eller snakke i telefonen?
+When you give a simple body direction without showing them first—like "Stand up," "Sit down," or "Clap hands"—what does your child do?
 
-- *Ikke ennå:* Ikke ennå.
-- *På vei:* Noen ganger, hvis du viser det rett foran hen.
-- *Nesten:* Hermer ofte hjemme.
-- *Kan det:* Hermer på eget initiativ i lek, hjemme og i barnehagen.
+- *Nybegynner:* Doesn't respond to spoken body directions unless you physically guide them or show them.
+- *Lærer:* Follows a few familiar directions, though they often need a hand gesture or reminder.
+- *Ekspert:* Does the movement right away just from hearing your words.
 
 </details>
 
-### Taking turns · `social.turns`
+**When your child is near an everyday object and you give a simple instruction—like "Roll the ball," "Push the car," or "Close the door"—what happens?**
 
-Takes turns in a game or with a toy.
+- *Beginner:* Plays with the object their own way or ignores the spoken request.
+- *Learner:* Does it for very familiar routines, or needs you to point to the object while asking.
+- *Expert:* Carries out the right action with the object on their own.
 
-**In a simple game with you, like rolling a ball back and forth, does your child take turns?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.listener-orientation-cues.3</code></summary>
 
-- *Not yet:* Doesn't give the ball back yet.
-- *Starting:* Takes a turn or two with a lot of help.
-- *Getting there:* Takes several turns with you.
-- *Got it:* Takes turns with other children and grown-ups too.
+When your child is near an everyday object and you give a simple instruction—like "Roll the ball," "Push the car," or "Close the door"—what happens?
 
-<details><summary>Norsk (draft) · source: cdc · id <code>social.turns.1</code></summary>
-
-I en enkel lek med deg, som å trille en ball fram og tilbake, venter barnet på tur?
-
-- *Ikke ennå:* Gir ikke ballen tilbake ennå.
-- *På vei:* Tar en tur eller to med mye hjelp.
-- *Nesten:* Tar flere turer med deg.
-- *Kan det:* Venter på tur også med andre barn og voksne.
+- *Nybegynner:* Plays with the object their own way or ignores the spoken request.
+- *Lærer:* Does it for very familiar routines, or needs you to point to the object while asking.
+- *Ekspert:* Carries out the right action with the object on their own.
 
 </details>
 
-### Playing with others · `social.playing-together`
+### Lexical Selection (Noun & Verb Identification) · `auditory-comprehension.lexical-selection`
 
-Plays near and then with other children.
+Identifying objects, people, and actions from a field of choices
 
-**When other children are playing nearby, like at the playground, what does your child do?**
+**If 3 or more everyday items are on the table (like a cup, shoe, and ball) and you say "Give me the cup," what does your child do?**
 
-- *Not yet:* Stays away or doesn't notice them.
-- *Starting:* Watches them or plays near them.
-- *Getting there:* Joins in short games, like chasing, now and then.
-- *Got it:* Plays with other children, joins in and sometimes invites them.
+- *Beginner:* Grabs any item at random or doesn't respond to the object's name yet.
+- *Learner:* Picks the right item when there are only 2 choices or when it's a favorite toy.
+- *Expert:* Picks out and hands you the exact item you named on their own.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>social.playing-together.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.lexical-selection.1</code></summary>
 
-Når andre barn leker i nærheten, som på lekeplassen, hva gjør barnet?
+If 3 or more everyday items are on the table (like a cup, shoe, and ball) and you say "Give me the cup," what does your child do?
 
-- *Ikke ennå:* Holder seg unna eller legger ikke merke til dem.
-- *På vei:* Ser på dem eller leker i nærheten.
-- *Nesten:* Blir med i korte leker, som sisten, nå og da.
-- *Kan det:* Leker med andre barn, blir med og inviterer noen ganger selv.
+- *Nybegynner:* Grabs any item at random or doesn't respond to the object's name yet.
+- *Lærer:* Picks the right item when there are only 2 choices or when it's a favorite toy.
+- *Ekspert:* Picks out and hands you the exact item you named on their own.
 
 </details>
 
-### Pretend play · `social.pretend`
+**When looking at a picture book or flashcards and you ask "Where is the dog?" or "Touch the apple," how does your child respond?**
 
-Uses toys and objects to pretend.
+- *Beginner:* Flips pages or pats the book without pointing to the specific picture you named.
+- *Learner:* Finds a few favorite pictures in a familiar book, though new pictures are harder.
+- *Expert:* Points to or touches the right picture across many different books and cards.
 
-**Does your child pretend in play, like feeding a teddy or using a block as a phone?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.lexical-selection.2</code></summary>
 
-- *Not yet:* Not yet; plays with toys in the same way each time.
-- *Starting:* Copies a pretend action if you show it.
-- *Getting there:* Pretends in a few familiar ways.
-- *Got it:* Makes up pretend games, sometimes with others.
+When looking at a picture book or flashcards and you ask "Where is the dog?" or "Touch the apple," how does your child respond?
 
-<details><summary>Norsk (draft) · source: cdc · id <code>social.pretend.1</code></summary>
-
-Leker barnet late som, som å mate en bamse eller bruke en kloss som telefon?
-
-- *Ikke ennå:* Ikke ennå; leker med leker på samme måte hver gang.
-- *På vei:* Hermer en late som-handling hvis du viser den.
-- *Nesten:* Later som på noen kjente måter.
-- *Kan det:* Finner på late som-lek, noen ganger med andre.
+- *Nybegynner:* Flips pages or pats the book without pointing to the specific picture you named.
+- *Lærer:* Finds a few favorite pictures in a familiar book, though new pictures are harder.
+- *Ekspert:* Points to or touches the right picture across many different books and cards.
 
 </details>
 
+**If you show pictures of people doing things and ask "Who is running?" or "Show me who is sleeping," can your child find it?**
 
-<a id="thinking"></a>
-## Thinking and early learning
+- *Beginner:* Points to a person or object at random rather than matching the action word.
+- *Learner:* Recognizes 1 or 2 very common actions, or needs a small hint to find them.
+- *Expert:* Easily points to the right action picture for everyday verbs (eating, jumping, sleeping).
 
-Matching and sorting, puzzles and patterns, early letters and early numbers.
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.lexical-selection.3</code></summary>
 
-### Matching and sorting · `thinking.matching-sorting`
+If you show pictures of people doing things and ask "Who is running?" or "Show me who is sleeping," can your child find it?
 
-Puts things that go together, together.
-
-**When you tidy up together, can your child put things where they belong, like cars in one box and blocks in another?**
-
-- *Not yet:* Not yet.
-- *Starting:* Sorts with you showing each one.
-- *Getting there:* Sorts familiar things into two groups.
-- *Got it:* Sorts by kind, colour or size, also with new things.
-
-<details><summary>Norsk (draft) · source: everyday · id <code>thinking.matching-sorting.1</code></summary>
-
-Når dere rydder sammen, klarer barnet å legge ting der de hører hjemme, som biler i én kasse og klosser i en annen?
-
-- *Ikke ennå:* Ikke ennå.
-- *På vei:* Sorterer når du viser hver ting.
-- *Nesten:* Sorterer kjente ting i to grupper.
-- *Kan det:* Sorterer etter type, farge eller størrelse, også med nye ting.
+- *Nybegynner:* Points to a person or object at random rather than matching the action word.
+- *Lærer:* Recognizes 1 or 2 very common actions, or needs a small hint to find them.
+- *Ekspert:* Easily points to the right action picture for everyday verbs (eating, jumping, sleeping).
 
 </details>
 
-**Can your child find two things that are the same, like a matching sock or two of the same picture?**
+**When you ask "Where is Daddy?" or say a sibling's, grandparent's, or teacher's name, how does your child react?**
 
-- *Not yet:* Not yet.
-- *Starting:* Matches when there are only two to choose from.
-- *Getting there:* Matches pictures and objects among a few choices.
-- *Got it:* Matches quickly among many choices, including pictures to real things.
+- *Beginner:* Doesn't seem to connect spoken names with specific people yet.
+- *Learner:* Recognizes 1 or 2 closest family members when they are right in front of them.
+- *Expert:* Looks toward, walks over to, or points to the right person (or their photo) right away.
 
-<details><summary>Norsk (draft) · source: everyday · id <code>thinking.matching-sorting.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.lexical-selection.4</code></summary>
 
-Klarer barnet å finne to ting som er like, som en sokk som passer eller to like bilder?
+When you ask "Where is Daddy?" or say a sibling's, grandparent's, or teacher's name, how does your child react?
 
-- *Ikke ennå:* Ikke ennå.
-- *På vei:* Matcher når det bare er to å velge mellom.
-- *Nesten:* Matcher bilder og ting blant noen få valg.
-- *Kan det:* Matcher raskt blant mange valg, også bilder til ekte ting.
+- *Nybegynner:* Doesn't seem to connect spoken names with specific people yet.
+- *Lærer:* Recognizes 1 or 2 closest family members when they are right in front of them.
+- *Ekspert:* Looks toward, walks over to, or points to the right person (or their photo) right away.
 
 </details>
 
-### Puzzles and patterns · `thinking.puzzles`
+### Logical Feature & Function Processing · `auditory-comprehension.logical-feature-function`
 
-Solves simple puzzles and copies patterns.
+Understanding 'what things do' or 'what they look like' rather than just their names
 
-**How does your child do with simple puzzles or shape sorters?**
+**If you ask for something by what it does instead of its name—like "Find the one we eat with" or "Which one do we wear on our feet?"—what happens?**
 
-- *Not yet:* Not interested or can't fit pieces yet.
-- *Starting:* Fits a piece or two with your hand guiding.
-- *Getting there:* Does familiar inset puzzles or shape sorters alone.
-- *Got it:* Does new puzzles with several pieces and copies simple block patterns.
+- *Beginner:* Only knows items by their direct names, or doesn't respond to "what we do with it" clues.
+- *Learner:* Gets it right for one or two daily items, especially if you act out a small clue.
+- *Expert:* Picks the right item (like a spoon or shoe) just from hearing what it is used for.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>thinking.puzzles.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.logical-feature-function.1</code></summary>
 
-Hvordan går det med enkle puslespill eller putteklosser for barnet?
+If you ask for something by what it does instead of its name—like "Find the one we eat with" or "Which one do we wear on our feet?"—what happens?
 
-- *Ikke ennå:* Ikke interessert eller får ikke bitene på plass ennå.
-- *På vei:* Får en bit eller to på plass med hånden din som hjelp.
-- *Nesten:* Legger kjente knottpuslespill eller putteklosser selv.
-- *Kan det:* Legger nye puslespill med flere biter og kopierer enkle klossmønstre.
+- *Nybegynner:* Only knows items by their direct names, or doesn't respond to "what we do with it" clues.
+- *Lærer:* Gets it right for one or two daily items, especially if you act out a small clue.
+- *Ekspert:* Picks the right item (like a spoon or shoe) just from hearing what it is used for.
 
 </details>
 
-### Early letters · `thinking.letters`
+**When looking at similar items, can your child pick one based on a describing word—like "Give me the red one," "Find the big ball," or "Touch the one with stripes"?**
 
-Interest in books, letters and their own name.
+- *Beginner:* Picks any item without matching the color, size, or look you described.
+- *Learner:* Understands basic color or size words sometimes, but gets mixed up when there are many choices.
+- *Expert:* Easily picks the right item using color, size, or pattern words on their own.
 
-**How does your child take part when you look at books?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.logical-feature-function.2</code></summary>
 
-- *Not yet:* Not interested in books yet.
-- *Starting:* Looks at the pictures for a short while with you.
-- *Getting there:* Turns pages, points at pictures and has favourite books.
-- *Got it:* Knows some letters, such as in their own name, or recognises some words.
+When looking at similar items, can your child pick one based on a describing word—like "Give me the red one," "Find the big ball," or "Touch the one with stripes"?
 
-<details><summary>Norsk (draft) · source: cdc · id <code>thinking.letters.1</code></summary>
-
-Hvordan deltar barnet når dere ser i bøker?
-
-- *Ikke ennå:* Ikke interessert i bøker ennå.
-- *På vei:* Ser på bildene en kort stund med deg.
-- *Nesten:* Blar, peker på bilder og har yndlingsbøker.
-- *Kan det:* Kjenner noen bokstaver, som i sitt eget navn, eller kjenner igjen noen ord.
+- *Nybegynner:* Picks any item without matching the color, size, or look you described.
+- *Lærer:* Understands basic color or size words sometimes, but gets mixed up when there are many choices.
+- *Ekspert:* Easily picks the right item using color, size, or pattern words on their own.
 
 </details>
 
-### Early numbers · `thinking.numbers`
+**If several toys or pictures are spread out and you say "Find all the animals" or "Give me the clothes," how does your child do?**
 
-Counting, more and less, how many.
+- *Beginner:* Doesn't group items by category words like "animals," "food," or "toys" yet.
+- *Learner:* Finds one or two items in the group, then stops or needs reminders to keep looking.
+- *Expert:* Gathers or points to all the items in that group on their own.
 
-**When you count things together, like stairs or apples, what does your child do?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.logical-feature-function.3</code></summary>
 
-- *Not yet:* Doesn't join in yet.
-- *Starting:* Joins in saying some numbers with you.
-- *Getting there:* Counts a few things, touching each one.
-- *Got it:* Counts out a number of things when asked, like "Give me three".
+If several toys or pictures are spread out and you say "Find all the animals" or "Give me the clothes," how does your child do?
 
-<details><summary>Norsk (draft) · source: cdc · id <code>thinking.numbers.1</code></summary>
-
-Når dere teller ting sammen, som trappetrinn eller epler, hva gjør barnet?
-
-- *Ikke ennå:* Blir ikke med ennå.
-- *På vei:* Sier noen tall sammen med deg.
-- *Nesten:* Teller noen få ting og tar på hver.
-- *Kan det:* Teller opp et antall ting når du ber om det, som «Gi meg tre».
+- *Nybegynner:* Doesn't group items by category words like "animals," "food," or "toys" yet.
+- *Lærer:* Finds one or two items in the group, then stops or needs reminders to keep looking.
+- *Ekspert:* Gathers or points to all the items in that group on their own.
 
 </details>
 
+### Complex Syntactic Following (Multi-Step & Spatial) · `auditory-comprehension.complex-syntactic-following`
 
-<a id="body"></a>
-## Body and movement
+Processing longer strings of information and relational concepts
 
-Big movements like running, climbing and ball play, and hand skills like grasping, building, drawing and cutting.
+**When you give 2 or 3 steps in a row—like "Pick up your cup, put it in the sink, and come sit down"—how does your child handle it?**
 
-### Big movements · `body.big-movements`
+- *Beginner:* Gets overwhelmed, walks away, or needs help completing even one step.
+- *Learner:* Does the first step well, then forgets the rest unless you repeat each step one at a time.
+- *Expert:* Completes all 2 or 3 steps in order without needing reminders in between.
 
-Running, jumping, climbing and balance.
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.complex-syntactic-following.1</code></summary>
 
-**How does your child manage running, climbing and jumping, like at the playground?**
+When you give 2 or 3 steps in a row—like "Pick up your cup, put it in the sink, and come sit down"—how does your child handle it?
 
-- *Not yet:* Finds these very hard or avoids them.
-- *Starting:* Climbs or jumps with your hand to hold.
-- *Getting there:* Runs, climbs and jumps on familiar equipment.
-- *Got it:* Moves confidently on new equipment, jumps with both feet and keeps balance.
-
-<details><summary>Norsk (draft) · source: cdc · id <code>body.big-movements.1</code></summary>
-
-Hvordan klarer barnet å løpe, klatre og hoppe, som på lekeplassen?
-
-- *Ikke ennå:* Synes dette er veldig vanskelig eller unngår det.
-- *På vei:* Klatrer eller hopper når hen holder deg i hånden.
-- *Nesten:* Løper, klatrer og hopper på kjente lekeapparater.
-- *Kan det:* Beveger seg trygt på nye apparater, hopper jevnfota og holder balansen.
+- *Nybegynner:* Gets overwhelmed, walks away, or needs help completing even one step.
+- *Lærer:* Does the first step well, then forgets the rest unless you repeat each step one at a time.
+- *Ekspert:* Completes all 2 or 3 steps in order without needing reminders in between.
 
 </details>
 
-### Ball play · `body.ball`
+**Does your child understand location words like in, on, under, next to, or behind (for example, "Put the block under the chair" or "Look behind the pillow")?**
 
-Throwing, catching and kicking.
+- *Beginner:* Places items anywhere or looks only where they can directly see without following the position word.
+- *Learner:* Understands basic ones like "in" or "on," though "under" or "behind" still needs pointing.
+- *Expert:* Follows directions using position words accurately on their own.
 
-**When you play ball, what does your child do?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.complex-syntactic-following.2</code></summary>
 
-- *Not yet:* Doesn't play with a ball yet.
-- *Starting:* Rolls or pushes a ball with help.
-- *Getting there:* Throws and kicks a ball towards you.
-- *Got it:* Throws, kicks and catches a big ball, also in games with others.
+Does your child understand location words like in, on, under, next to, or behind (for example, "Put the block under the chair" or "Look behind the pillow")?
 
-<details><summary>Norsk (draft) · source: cdc · id <code>body.ball.1</code></summary>
-
-Når dere leker med ball, hva gjør barnet?
-
-- *Ikke ennå:* Leker ikke med ball ennå.
-- *På vei:* Triller eller dytter ballen med hjelp.
-- *Nesten:* Kaster og sparker ballen mot deg.
-- *Kan det:* Kaster, sparker og tar imot en stor ball, også i lek med andre.
+- *Nybegynner:* Places items anywhere or looks only where they can directly see without following the position word.
+- *Lærer:* Understands basic ones like "in" or "on," though "under" or "behind" still needs pointing.
+- *Ekspert:* Follows directions using position words accurately on their own.
 
 </details>
 
-### Hand skills · `body.hands`
+**Can your child follow "If/Then" or rule-based directions—like "If you have your shoes on, go to the door" or "Give me everything except the red block"?**
 
-Picking up, building and using both hands together.
+- *Beginner:* Reacts only to the last few words they hear and misses the condition or rule.
+- *Learner:* Gets simple "If/Then" rules when the situation is familiar, though "except" or tricky rules confuse them.
+- *Expert:* Understands the rule and responds accurately without extra explanation.
 
-**How does your child use their hands for small things, like picking up raisins, building blocks or opening a lid?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>auditory-comprehension.complex-syntactic-following.3</code></summary>
 
-- *Not yet:* Finds small things very hard to grasp.
-- *Starting:* Picks up small things with the whole hand.
-- *Getting there:* Picks up small things with finger and thumb and builds a small tower.
-- *Got it:* Uses both hands together for things like opening lids, threading beads or building tall towers.
+Can your child follow "If/Then" or rule-based directions—like "If you have your shoes on, go to the door" or "Give me everything except the red block"?
 
-<details><summary>Norsk (draft) · source: cdc · id <code>body.hands.1</code></summary>
-
-Hvordan bruker barnet hendene til små ting, som å plukke opp rosiner, bygge med klosser eller skru av et lokk?
-
-- *Ikke ennå:* Synes små ting er veldig vanskelige å gripe.
-- *På vei:* Plukker opp små ting med hele hånden.
-- *Nesten:* Plukker opp små ting med tommel og pekefinger og bygger et lite tårn.
-- *Kan det:* Bruker begge hender sammen, som å skru av lokk, træ perler eller bygge høye tårn.
-
-</details>
-
-### Crayons and scissors · `body.pencil-scissors`
-
-Drawing, tracing and cutting.
-
-**What does your child do with crayons, and with scissors if they have tried them?**
-
-- *Not yet:* Doesn't use crayons yet, or only mouths or throws them.
-- *Starting:* Scribbles with a crayon in their fist.
-- *Getting there:* Draws lines and circles and copies simple shapes.
-- *Got it:* Draws people or things and snips or cuts along a line.
-
-<details><summary>Norsk (draft) · source: cdc · id <code>body.pencil-scissors.1</code></summary>
-
-Hva gjør barnet med fargestifter, og med saks hvis hen har prøvd?
-
-- *Ikke ennå:* Bruker ikke fargestifter ennå, eller putter dem i munnen eller kaster dem.
-- *På vei:* Rabler med fargestiften i knyttneven.
-- *Nesten:* Tegner streker og sirkler og kopierer enkle former.
-- *Kan det:* Tegner personer eller ting og klipper langs en strek.
+- *Nybegynner:* Reacts only to the last few words they hear and misses the condition or rule.
+- *Lærer:* Gets simple "If/Then" rules when the situation is familiar, though "except" or tricky rules confuse them.
+- *Ekspert:* Understands the rule and responds accurately without extra explanation.
 
 </details>
 
 
-<a id="daily"></a>
-## Daily living and safety
+<a id="observational-learning"></a>
+## Observational Learning
 
-Eating, dressing, toilet and washing, sleep routines, and staying safe at home and outside.
+Learning by watching and duplicating others.
 
-### Eating and drinking · `daily.eating`
+### Gross & Fine Motor Modeling · `observational-learning.gross-fine-motor`
 
-Feeds themselves and tries foods.
+The ability to copy large and small body movements
 
-**At mealtimes, how does your child eat and drink?**
+**When you show your child a big body movement—like clapping, waving, or jumping—and say "Do this," what do they do?**
 
-- *Not yet:* Needs to be fed most of the time.
-- *Starting:* Eats finger food alone and needs help with a spoon or cup.
-- *Getting there:* Uses a spoon and an open cup, with some spills.
-- *Got it:* Eats with a spoon or fork and drinks from a cup, at home and away.
+- *Beginner:* Watches you without copying, or does a different movement instead.
+- *Learner:* Copies a few favorite movements (like clapping), or needs a little hand-over-hand help to start.
+- *Expert:* Copies big body movements right away just by watching you.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>daily.eating.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.gross-fine-motor.1</code></summary>
 
-Ved måltidene, hvordan spiser og drikker barnet?
+When you show your child a big body movement—like clapping, waving, or jumping—and say "Do this," what do they do?
 
-- *Ikke ennå:* Må mates det meste av tiden.
-- *På vei:* Spiser fingermat selv og trenger hjelp med skje eller kopp.
-- *Nesten:* Bruker skje og åpen kopp, med litt søl.
-- *Kan det:* Spiser med skje eller gaffel og drikker av kopp, hjemme og borte.
+- *Nybegynner:* Watches you without copying, or does a different movement instead.
+- *Lærer:* Copies a few favorite movements (like clapping), or needs a little hand-over-hand help to start.
+- *Ekspert:* Copies big body movements right away just by watching you.
 
 </details>
 
-**How does your child manage new or different foods?**
+**Can your child copy smaller hand or finger movements—like pointing with one finger, giving a "thumbs up," or wiggling fingers?**
 
-- *Not yet:* Accepts very few foods and gets upset by new ones on the plate.
-- *Starting:* Tolerates a new food on the plate or touches it.
-- *Getting there:* Tastes new foods now and then with encouragement.
-- *Got it:* Tries new foods, also at other people's homes or barnehage.
+- *Beginner:* Doesn't copy hand or finger movements yet.
+- *Learner:* Tries to copy with their whole hand, though exact finger positions are tricky.
+- *Expert:* Copies specific hand and finger movements accurately on their own.
 
-<details><summary>Norsk (draft) · source: everyday · id <code>daily.eating.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.gross-fine-motor.2</code></summary>
 
-Hvordan takler barnet ny eller annerledes mat?
+Can your child copy smaller hand or finger movements—like pointing with one finger, giving a "thumbs up," or wiggling fingers?
 
-- *Ikke ennå:* Godtar svært få matvarer og blir lei seg av ny mat på tallerkenen.
-- *På vei:* Tåler ny mat på tallerkenen eller tar på den.
-- *Nesten:* Smaker på ny mat nå og da med oppmuntring.
-- *Kan det:* Smaker på ny mat, også hjemme hos andre eller i barnehagen.
+- *Nybegynner:* Doesn't copy hand or finger movements yet.
+- *Lærer:* Tries to copy with their whole hand, though exact finger positions are tricky.
+- *Ekspert:* Copies specific hand and finger movements accurately on their own.
 
 </details>
 
-### Dressing · `daily.dressing`
+**If you strike a simple pose—like putting your hands on your head or holding your arms out wide—and ask them to copy you, what happens?**
 
-Takes clothes off and puts them on.
+- *Beginner:* Doesn't copy held poses yet.
+- *Learner:* Briefly puts their hands or arms near the right spot, then drops them right away.
+- *Expert:* Copies the pose and holds it for a few seconds just like you.
 
-**When it's time to get dressed, what does your child do?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.gross-fine-motor.3</code></summary>
 
-- *Not yet:* You do it all.
-- *Starting:* Helps a little, like pushing arms through sleeves.
-- *Getting there:* Takes off clothes and puts some on, like trousers or a hat.
-- *Got it:* Dresses with little help, including shoes and a jacket.
+If you strike a simple pose—like putting your hands on your head or holding your arms out wide—and ask them to copy you, what happens?
 
-<details><summary>Norsk (draft) · source: cdc · id <code>daily.dressing.1</code></summary>
-
-Når det er tid for å kle på seg, hva gjør barnet?
-
-- *Ikke ennå:* Du gjør alt.
-- *På vei:* Hjelper litt, som å stikke armene gjennom ermene.
-- *Nesten:* Tar av seg klær og tar på noen, som bukse eller lue.
-- *Kan det:* Kler på seg med lite hjelp, også sko og jakke.
+- *Nybegynner:* Doesn't copy held poses yet.
+- *Lærer:* Briefly puts their hands or arms near the right spot, then drops them right away.
+- *Ekspert:* Copies the pose and holds it for a few seconds just like you.
 
 </details>
 
-### Toilet and washing · `daily.toilet-washing`
+### Object-Functional Modeling · `observational-learning.object-functional-modeling`
 
-Toileting, washing hands and brushing teeth.
+Watching how an object is used and repeating that specific action
 
-**How does your child manage washing hands and brushing teeth?**
+**When you show your child a simple action with one toy—like rolling a car or tapping a drum—and hand it to them, what do they do?**
 
-- *Not yet:* Resists or needs you to do it all.
-- *Starting:* Accepts it and helps a little.
-- *Getting there:* Does most steps with picture or spoken reminders.
-- *Got it:* Does it alone, at home and in other places.
+- *Beginner:* Holds, mouths, drops, or spins the toy instead of copying what you did.
+- *Learner:* Copies the action with favorite toys, though they sometimes go back to playing their own way.
+- *Expert:* Repeats the exact action you just showed them on their own.
 
-<details><summary>Norsk (draft) · source: everyday · id <code>daily.toilet-washing.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.object-functional-modeling.1</code></summary>
 
-Hvordan klarer barnet håndvask og tannpuss?
+When you show your child a simple action with one toy—like rolling a car or tapping a drum—and hand it to them, what do they do?
 
-- *Ikke ennå:* Protesterer eller trenger at du gjør alt.
-- *På vei:* Godtar det og hjelper litt.
-- *Nesten:* Gjør de fleste stegene med påminnelser, med bilder eller ord.
-- *Kan det:* Gjør det selv, hjemme og andre steder.
+- *Nybegynner:* Holds, mouths, drops, or spins the toy instead of copying what you did.
+- *Lærer:* Copies the action with favorite toys, though they sometimes go back to playing their own way.
+- *Ekspert:* Repeats the exact action you just showed them on their own.
 
 </details>
 
-**Where is your child with using the toilet?**
+**If you show your child how to use two items together—like putting a spoon in a bowl or placing a block on a tray—can they copy you?**
 
-- *Not yet:* In nappies and not interested yet.
-- *Starting:* Sits on the potty or toilet when taken.
-- *Getting there:* Uses the toilet at set times or with reminders, with some accidents.
-- *Got it:* Goes to the toilet when needed, also away from home.
+- *Beginner:* Plays with only one item at a time and doesn't put them together like you showed.
+- *Learner:* Copies simple combinations if the items are right in front of them, though they may need a reminder.
+- *Expert:* Watches and copies two-item actions smoothly on their own.
 
-<details><summary>Norsk (draft) · source: everyday · id <code>daily.toilet-washing.2</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.object-functional-modeling.2</code></summary>
 
-Hvor er barnet når det gjelder å bruke do?
+If you show your child how to use two items together—like putting a spoon in a bowl or placing a block on a tray—can they copy you?
 
-- *Ikke ennå:* Bruker bleie og er ikke interessert ennå.
-- *På vei:* Sitter på potte eller do når hen blir tatt med.
-- *Nesten:* Bruker do til faste tider eller med påminnelser, med noen uhell.
-- *Kan det:* Går på do når hen trenger det, også borte.
+- *Nybegynner:* Plays with only one item at a time and doesn't put them together like you showed.
+- *Lærer:* Copies simple combinations if the items are right in front of them, though they may need a reminder.
+- *Ekspert:* Watches and copies two-item actions smoothly on their own.
 
 </details>
 
-### Sleep routine · `daily.sleep`
+**When you show your child how to use a simple tool—like pressing an ink stamp, using a glue stick, or using a rolling pin—how do they do?**
 
-Settles to sleep with a routine.
+- *Beginner:* Bangs, waves, or explores the tool without using it the way you showed.
+- *Learner:* Tries to use the tool the right way, though they need a little help with grip or pressure.
+- *Expert:* Watches how you use the tool and copies the right motion on their own.
 
-**At bedtime, how does your child settle?**
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.object-functional-modeling.3</code></summary>
 
-- *Not yet:* It takes a very long time, with lots of upset most nights.
-- *Starting:* Settles with a grown-up staying close for a long time.
-- *Getting there:* Settles with a set routine most nights.
-- *Got it:* Settles with the routine, also away from home, such as at grandparents'.
+When you show your child how to use a simple tool—like pressing an ink stamp, using a glue stick, or using a rolling pin—how do they do?
 
-<details><summary>Norsk (draft) · source: everyday · id <code>daily.sleep.1</code></summary>
-
-Ved leggetid, hvordan faller barnet til ro?
-
-- *Ikke ennå:* Det tar veldig lang tid, med mye uro de fleste kvelder.
-- *På vei:* Faller til ro når en voksen er nær lenge.
-- *Nesten:* Faller til ro med en fast rutine de fleste kvelder.
-- *Kan det:* Faller til ro med rutinen, også borte, som hos besteforeldre.
+- *Nybegynner:* Bangs, waves, or explores the tool without using it the way you showed.
+- *Lærer:* Tries to use the tool the right way, though they need a little help with grip or pressure.
+- *Ekspert:* Watches how you use the tool and copies the right motion on their own.
 
 </details>
 
-### Staying safe · `daily.safety`
+### Phonological & Vocal Echoics · `observational-learning.phonological-vocal-echoics`
 
-Stays close, stops when told, and knows simple dangers.
+The 'Echoic' ability—repeating sounds, words, and rhythms
 
-**When you are outside near a road or car park, how does your child stay safe?**
+**When you make a single simple sound—like "Ah," "Mmm," or "Buh"—and pause for your child to repeat it, what happens?**
 
-- *Not yet:* Runs off or doesn't notice danger yet.
-- *Starting:* Stays safe only when holding your hand firmly.
-- *Getting there:* Stops when you say "Stop!" most of the time.
-- *Got it:* Stops at the kerb, stays close and stops when told, in new places too.
+- *Beginner:* Stays quiet or makes unrelated sounds instead of repeating yours.
+- *Learner:* Repeats a few favorite sounds sometimes, especially during songs or playful games.
+- *Expert:* Repeats single vowel and consonant sounds right after hearing you.
 
-<details><summary>Norsk (draft) · source: cdc · id <code>daily.safety.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.phonological-vocal-echoics.1</code></summary>
 
-Når dere er ute nær en vei eller parkeringsplass, hvordan holder barnet seg trygg?
+When you make a single simple sound—like "Ah," "Mmm," or "Buh"—and pause for your child to repeat it, what happens?
 
-- *Ikke ennå:* Løper av gårde eller merker ikke fare ennå.
-- *På vei:* Er trygg bare når hen holder godt i hånden din.
-- *Nesten:* Stopper når du sier «Stopp!» som oftest.
-- *Kan det:* Stopper ved fortauskanten, holder seg nær og stopper på beskjed, også på nye steder.
+- *Nybegynner:* Stays quiet or makes unrelated sounds instead of repeating yours.
+- *Lærer:* Repeats a few favorite sounds sometimes, especially during songs or playful games.
+- *Ekspert:* Repeats single vowel and consonant sounds right after hearing you.
+
+</details>
+
+**Can your child repeat two sounds put together right after you say them—like "Ma-ma," "Ba-na," or "Bye-bye"?**
+
+- *Beginner:* Doesn't repeat combined sounds yet.
+- *Learner:* Repeats just one part of the sound (like "Ba" for "Ba-na") or gets close.
+- *Expert:* Repeats two-syllable sounds or short words clearly right after you.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.phonological-vocal-echoics.2</code></summary>
+
+Can your child repeat two sounds put together right after you say them—like "Ma-ma," "Ba-na," or "Bye-bye"?
+
+- *Nybegynner:* Doesn't repeat combined sounds yet.
+- *Lærer:* Repeats just one part of the sound (like "Ba" for "Ba-na") or gets close.
+- *Ekspert:* Repeats two-syllable sounds or short words clearly right after you.
+
+</details>
+
+**When you change how your voice sounds—like whispering, cheering loudly, or using a playful "Uh-oh!" voice—does your child copy your tone?**
+
+- *Beginner:* Uses the same flat volume or tone without matching how your voice sounds.
+- *Learner:* Copies fun voices or volume changes occasionally during songs or silly play.
+- *Expert:* Matches your volume, pitch, or playful expression when copying sounds or words.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.phonological-vocal-echoics.3</code></summary>
+
+When you change how your voice sounds—like whispering, cheering loudly, or using a playful "Uh-oh!" voice—does your child copy your tone?
+
+- *Nybegynner:* Uses the same flat volume or tone without matching how your voice sounds.
+- *Lærer:* Copies fun voices or volume changes occasionally during songs or silly play.
+- *Ekspert:* Matches your volume, pitch, or playful expression when copying sounds or words.
+
+</details>
+
+### Dynamic Sequence Observation · `observational-learning.dynamic-sequence-observation`
+
+Watching a series of actions and performing the routine
+
+**If you do 2 or 3 actions in a row—like clapping your hands and then touching your nose—can your child copy both in order?**
+
+- *Beginner:* Only copies one action at a time, or gets confused when two actions are combined.
+- *Learner:* Copies the first or last action, but forgets the middle step unless shown again.
+- *Expert:* Watches the whole sequence and copies all 2–3 steps in the right order.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.dynamic-sequence-observation.1</code></summary>
+
+If you do 2 or 3 actions in a row—like clapping your hands and then touching your nose—can your child copy both in order?
+
+- *Nybegynner:* Only copies one action at a time, or gets confused when two actions are combined.
+- *Lærer:* Copies the first or last action, but forgets the middle step unless shown again.
+- *Ekspert:* Watches the whole sequence and copies all 2–3 steps in the right order.
+
+</details>
+
+**In a group or around family, does your child naturally copy what others are doing without being asked (like sitting down when everyone sits for snack)?**
+
+- *Beginner:* Does their own thing without noticing or copying what kids or adults around them are doing.
+- *Learner:* Occasionally follows what others do, though they still need an adult to call them over most of the time.
+- *Expert:* Notices what others are doing and naturally joins in or copies them on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.dynamic-sequence-observation.2</code></summary>
+
+In a group or around family, does your child naturally copy what others are doing without being asked (like sitting down when everyone sits for snack)?
+
+- *Nybegynner:* Does their own thing without noticing or copying what kids or adults around them are doing.
+- *Lærer:* Occasionally follows what others do, though they still need an adult to call them over most of the time.
+- *Ekspert:* Notices what others are doing and naturally joins in or copies them on their own.
+
+</details>
+
+**Does your child ever copy something they saw someone else do earlier in the day or the next day (like trying a toy the way another child played with it earlier)?**
+
+- *Beginner:* Only copies things right in the moment, or doesn't copy actions seen earlier.
+- *Learner:* Occasionally copies something they saw earlier, usually from a favorite show or family member.
+- *Expert:* Often remembers and tries out actions, play ideas, or phrases they saw hours or days earlier.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>observational-learning.dynamic-sequence-observation.3</code></summary>
+
+Does your child ever copy something they saw someone else do earlier in the day or the next day (like trying a toy the way another child played with it earlier)?
+
+- *Nybegynner:* Only copies things right in the moment, or doesn't copy actions seen earlier.
+- *Lærer:* Occasionally copies something they saw earlier, usually from a favorite show or family member.
+- *Ekspert:* Often remembers and tries out actions, play ideas, or phrases they saw hours or days earlier.
+
+</details>
+
+
+<a id="expressive-outreach"></a>
+## Expressive Outreach & Identification
+
+Transitioning from basic needs to identifying the world and using voice independently.
+
+### Functional Requesting (Need Signaling) · `expressive-outreach.functional-requesting`
+
+Using communication to obtain desired items or activities
+
+**How does your child let you know what they want (food, toy, help)?**
+
+- *Beginner:* Cries, pulls, or has a meltdown without clear signals.
+- *Learner:* Points, hands you a picture, or says a word when prompted.
+- *Expert:* Spontaneously asks using full words or short sentences ('I want juice').
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.functional-requesting.1</code></summary>
+
+How does your child let you know what they want (food, toy, help)?
+
+- *Nybegynner:* Cries, pulls, or has a meltdown without clear signals.
+- *Lærer:* Points, hands you a picture, or says a word when prompted.
+- *Ekspert:* Spontaneously asks using full words or short sentences ('I want juice').
+
+</details>
+
+### Environmental Identification (Labeling/Tacts) · `expressive-outreach.environmental-identification`
+
+Naming things in the world without wanting them
+
+**Does your child name things they see (a dog, a car, mum)?**
+
+- *Beginner:* Doesn't yet name things spontaneously.
+- *Learner:* Names objects when you ask 'What's that?'
+- *Expert:* Spontaneously labels things and tells you about them ('Look, big bus!').
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.environmental-identification.1</code></summary>
+
+Does your child name things they see (a dog, a car, mum)?
+
+- *Nybegynner:* Doesn't yet name things spontaneously.
+- *Lærer:* Names objects when you ask 'What's that?'
+- *Ekspert:* Spontaneously labels things and tells you about them ('Look, big bus!').
+
+</details>
+
+### Feature & Property Description · `expressive-outreach.feature-property-description`
+
+Using adjectives and descriptors to provide more detail
+
+**Can your child describe an object (its colour, size, or what it does)?**
+
+- *Beginner:* Doesn't yet describe — only names the object.
+- *Learner:* Adds one feature ('red ball', 'big dog') when prompted.
+- *Expert:* Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks').
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.feature-property-description.1</code></summary>
+
+Can your child describe an object (its colour, size, or what it does)?
+
+- *Nybegynner:* Doesn't yet describe — only names the object.
+- *Lærer:* Adds one feature ('red ball', 'big dog') when prompted.
+- *Ekspert:* Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks').
+
+</details>
+
+### Spontaneous Narrative Initiation · `expressive-outreach.spontaneous-narrative-initiation`
+
+Sharing observations without a direct prompt
+
+**Does your child start conversations or tell you about their day on their own?**
+
+- *Beginner:* Doesn't yet initiate — only responds when asked.
+- *Learner:* Shares short comments ('I went park').
+- *Expert:* Tells full stories or news without being asked.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.spontaneous-narrative-initiation.1</code></summary>
+
+Does your child start conversations or tell you about their day on their own?
+
+- *Nybegynner:* Doesn't yet initiate — only responds when asked.
+- *Lærer:* Shares short comments ('I went park').
+- *Ekspert:* Tells full stories or news without being asked.
+
+</details>
+
+
+<a id="structural-language"></a>
+## Structural Language Mastery
+
+The transition from single-word labels to complex, grammatically correct sentences.
+
+### Morphological Inflections (Word Endings) · `structural-language.morphological-inflections`
+
+Modifying base words to indicate number or time
+
+**Does your child use word endings correctly (plurals, -ing, -ed)?**
+
+- *Beginner:* Uses only single root words ('dog', 'run').
+- *Learner:* Uses some endings inconsistently ('runned', 'foots').
+- *Expert:* Uses plurals, past tense and -ing endings correctly most of the time.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.morphological-inflections.1</code></summary>
+
+Does your child use word endings correctly (plurals, -ing, -ed)?
+
+- *Nybegynner:* Uses only single root words ('dog', 'run').
+- *Lærer:* Uses some endings inconsistently ('runned', 'foots').
+- *Ekspert:* Uses plurals, past tense and -ing endings correctly most of the time.
+
+</details>
+
+### Syntactic Complexity (Sentence Building) · `structural-language.syntactic-complexity`
+
+Increasing the length and variety of word combinations
+
+**How long are the sentences your child speaks?**
+
+- *Beginner:* Mostly single words.
+- *Learner:* Two- to three-word phrases ('want juice', 'daddy go car').
+- *Expert:* Full sentences of 5+ words with proper grammar.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.syntactic-complexity.1</code></summary>
+
+How long are the sentences your child speaks?
+
+- *Nybegynner:* Mostly single words.
+- *Lærer:* Two- to three-word phrases ('want juice', 'daddy go car').
+- *Ekspert:* Full sentences of 5+ words with proper grammar.
+
+</details>
+
+### Functional Grammar & Referencing · `structural-language.functional-grammar-referencing`
+
+Using words that clarify relationships between people and things
+
+**Does your child use pronouns and prepositions correctly (I/you, on/under/in)?**
+
+- *Beginner:* Doesn't yet use pronouns or position words.
+- *Learner:* Uses them sometimes, often mixed up ('me go', 'in' for 'on').
+- *Expert:* Uses pronouns and position words correctly in conversation.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.functional-grammar-referencing.1</code></summary>
+
+Does your child use pronouns and prepositions correctly (I/you, on/under/in)?
+
+- *Nybegynner:* Doesn't yet use pronouns or position words.
+- *Lærer:* Uses them sometimes, often mixed up ('me go', 'in' for 'on').
+- *Ekspert:* Uses pronouns and position words correctly in conversation.
+
+</details>
+
+### Connective & Explanatory Logic · `structural-language.connective-explanatory-logic`
+
+Using 'glue words' to link multiple ideas
+
+**Can your child use connecting words to explain (because, and, but, so)?**
+
+- *Beginner:* Doesn't yet connect ideas — speaks in single thoughts.
+- *Learner:* Uses 'and' to join two ideas.
+- *Expert:* Uses 'because', 'but', 'so' to explain reasons and choices.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.connective-explanatory-logic.1</code></summary>
+
+Can your child use connecting words to explain (because, and, but, so)?
+
+- *Nybegynner:* Doesn't yet connect ideas — speaks in single thoughts.
+- *Lærer:* Uses 'and' to join two ideas.
+- *Ekspert:* Uses 'because', 'but', 'so' to explain reasons and choices.
+
+</details>
+
+
+<a id="social-intelligence"></a>
+## Interactive Social Intelligence
+
+The ability to engage in back-and-forth exchanges, shared play, and the navigation of social expectations.
+
+### Verbal Reciprocity (Intraverbal Exchange) · `social-intelligence.verbal-reciprocity`
+
+Answering questions and completing verbal sequences without a visual model
+
+**Can your child take turns in a back-and-forth chat with you?**
+
+- *Beginner:* Doesn't yet take turns — talks at others or stays silent.
+- *Learner:* Answers a question, but conversation stops there.
+- *Expert:* Has 3+ turn conversations and asks questions back.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.verbal-reciprocity.1</code></summary>
+
+Can your child take turns in a back-and-forth chat with you?
+
+- *Nybegynner:* Doesn't yet take turns — talks at others or stays silent.
+- *Lærer:* Answers a question, but conversation stops there.
+- *Ekspert:* Has 3+ turn conversations and asks questions back.
+
+</details>
+
+### Collaborative Play & Leisure · `social-intelligence.collaborative-play-leisure`
+
+Engaging with materials and peers in a socially appropriate way
+
+**How does your child play with other children?**
+
+- *Beginner:* Plays alone, even when others are nearby.
+- *Learner:* Plays next to others (parallel) and shares occasionally.
+- *Expert:* Joins cooperative pretend or rule-based games happily.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.collaborative-play-leisure.1</code></summary>
+
+How does your child play with other children?
+
+- *Nybegynner:* Plays alone, even when others are nearby.
+- *Lærer:* Plays next to others (parallel) and shares occasionally.
+- *Ekspert:* Joins cooperative pretend or rule-based games happily.
+
+</details>
+
+### Social Pragmatics & Awareness · `social-intelligence.social-pragmatics-awareness`
+
+Navigating the unwritten 'rules' of being with others
+
+**Does your child use greetings, manners and personal space?**
+
+- *Beginner:* Rarely greets or shows awareness of personal space.
+- *Learner:* Greets when reminded; learning 'please' and 'thank you'.
+- *Expert:* Uses greetings, manners and space appropriately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.social-pragmatics-awareness.1</code></summary>
+
+Does your child use greetings, manners and personal space?
+
+- *Nybegynner:* Rarely greets or shows awareness of personal space.
+- *Lærer:* Greets when reminded; learning 'please' and 'thank you'.
+- *Ekspert:* Uses greetings, manners and space appropriately on their own.
+
+</details>
+
+### Emotional & Perspective Logic · `social-intelligence.emotional-perspective-logic`
+
+Recognizing the internal states of self and others
+
+**Can your child recognise how others feel (happy, sad, angry)?**
+
+- *Beginner:* Doesn't yet notice others' feelings.
+- *Learner:* Names basic emotions in pictures (happy/sad).
+- *Expert:* Notices feelings in real life and tries to comfort or share.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.emotional-perspective-logic.1</code></summary>
+
+Can your child recognise how others feel (happy, sad, angry)?
+
+- *Nybegynner:* Doesn't yet notice others' feelings.
+- *Lærer:* Names basic emotions in pictures (happy/sad).
+- *Ekspert:* Notices feelings in real life and tries to comfort or share.
+
+</details>
+
+
+<a id="environmental-flow"></a>
+## Group & Environmental Flow
+
+Navigating collective routines, responding to group-wide instructions, and transferring skills to new settings.
+
+### Routine Mechanics & Transitions · `environmental-flow.routine-mechanics-transitions`
+
+Moving through the 'flow' of a school or home day with autonomy
+
+**How does your child handle changes in routine (leaving home, ending playtime)?**
+
+- *Beginner:* Has strong meltdowns at any transition.
+- *Learner:* Transitions with a warning ('5 more minutes') or visual schedule.
+- *Expert:* Transitions smoothly, even with unexpected changes.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.routine-mechanics-transitions.1</code></summary>
+
+How does your child handle changes in routine (leaving home, ending playtime)?
+
+- *Nybegynner:* Has strong meltdowns at any transition.
+- *Lærer:* Transitions with a warning ('5 more minutes') or visual schedule.
+- *Ekspert:* Transitions smoothly, even with unexpected changes.
+
+</details>
+
+### Collective Instructional Response · `environmental-flow.collective-instructional-response`
+
+Learning to listen when the teacher is talking to 'everyone,' not just 'me'
+
+**Does your child follow group instructions (e.g., 'Everyone stand up')?**
+
+- *Beginner:* Only responds when called by name 1-on-1.
+- *Learner:* Follows group instructions if a peer models it first.
+- *Expert:* Follows group instructions independently in class or family settings.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.collective-instructional-response.1</code></summary>
+
+Does your child follow group instructions (e.g., 'Everyone stand up')?
+
+- *Nybegynner:* Only responds when called by name 1-on-1.
+- *Lærer:* Follows group instructions if a peer models it first.
+- *Ekspert:* Follows group instructions independently in class or family settings.
+
+</details>
+
+### Observational Group Learning · `environmental-flow.observational-group-learning`
+
+Picking up skills by watching peers rather than direct 1-on-1 teaching
+
+**Does your child learn by watching other kids (e.g., a new game at the park)?**
+
+- *Beginner:* Doesn't yet learn from watching others.
+- *Learner:* Copies after seeing a peer do it several times.
+- *Expert:* Picks up new skills quickly just by watching peers.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.observational-group-learning.1</code></summary>
+
+Does your child learn by watching other kids (e.g., a new game at the park)?
+
+- *Nybegynner:* Doesn't yet learn from watching others.
+- *Lærer:* Copies after seeing a peer do it several times.
+- *Ekspert:* Picks up new skills quickly just by watching peers.
+
+</details>
+
+### Dynamic Skill Generalization · `environmental-flow.dynamic-skill-generalization`
+
+Ensuring a skill isn't 'stuck' in the therapy room
+
+**Does your child use skills learned at home in other places (school, park, family visits)?**
+
+- *Beginner:* Skills appear only in the place where they were taught.
+- *Learner:* Uses skills in 1–2 familiar new settings with help.
+- *Expert:* Uses skills flexibly across many people and places.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.dynamic-skill-generalization.1</code></summary>
+
+Does your child use skills learned at home in other places (school, park, family visits)?
+
+- *Nybegynner:* Skills appear only in the place where they were taught.
+- *Lærer:* Uses skills in 1–2 familiar new settings with help.
+- *Ekspert:* Uses skills flexibly across many people and places.
+
+</details>
+
+
+<a id="foundational-academics"></a>
+## Foundational Academics
+
+Building blocks for reading, writing, and math
+
+### Literacy · `foundational-academics.literacy`
+
+Communication and reading fundamentals
+
+**Where is your child with letters and reading?**
+
+- *Beginner:* Doesn't yet recognise letters.
+- *Learner:* Knows some letter names and their sounds; reads a few sight words.
+- *Expert:* Reads simple sentences or short stories and understands them.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.1</code></summary>
+
+Where is your child with letters and reading?
+
+- *Nybegynner:* Doesn't yet recognise letters.
+- *Lærer:* Knows some letter names and their sounds; reads a few sight words.
+- *Ekspert:* Reads simple sentences or short stories and understands them.
+
+</details>
+
+### Quantitative Reasoning · `foundational-academics.quantitative-reasoning`
+
+Understanding numbers, quantity, and basic mathematical operations
+
+**Where is your child with numbers and counting?**
+
+- *Beginner:* Doesn't yet count or recognise numerals.
+- *Learner:* Counts to 10 and matches numerals 1–10 to quantities.
+- *Expert:* Adds, subtracts small numbers and solves simple word problems.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.1</code></summary>
+
+Where is your child with numbers and counting?
+
+- *Nybegynner:* Doesn't yet count or recognise numerals.
+- *Lærer:* Counts to 10 and matches numerals 1–10 to quantities.
+- *Ekspert:* Adds, subtracts small numbers and solves simple word problems.
+
+</details>
+
+### Graphomotor Expression · `foundational-academics.graphomotor-expression`
+
+The physical mechanics of producing symbols and the intent of written text
+
+**How does your child hold a pencil and write?**
+
+- *Beginner:* Scribbles only; uses a fist grip.
+- *Learner:* Traces lines, shapes and some letters with a proper grip.
+- *Expert:* Writes their name and short words/sentences on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.1</code></summary>
+
+How does your child hold a pencil and write?
+
+- *Nybegynner:* Scribbles only; uses a fist grip.
+- *Lærer:* Traces lines, shapes and some letters with a proper grip.
+- *Ekspert:* Writes their name and short words/sentences on their own.
+
+</details>
+
+### Orthographic Construction · `foundational-academics.orthographic-construction`
+
+The internal memory and rules for correct letter sequencing/spelling
+
+**Can your child spell simple words on their own?**
+
+- *Beginner:* Doesn't yet spell — copies letters without meaning.
+- *Learner:* Spells 3-letter (CVC) words like 'cat', 'sun' with prompts.
+- *Expert:* Spells many common words and short sentences independently.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.1</code></summary>
+
+Can your child spell simple words on their own?
+
+- *Nybegynner:* Doesn't yet spell — copies letters without meaning.
+- *Lærer:* Spells 3-letter (CVC) words like 'cat', 'sun' with prompts.
+- *Ekspert:* Spells many common words and short sentences independently.
+
+</details>
+
+
+<a id="physical-autonomy"></a>
+## Physical & Life Autonomy
+
+Self-care and motor skills for independence across environments.
+
+### Gross Motor Development · `physical-autonomy.gross-motor-development`
+
+Large body movements, balance, and coordination
+
+**How does your child handle big body movements (running, jumping, climbing, balance)?**
+
+- *Beginner:* Avoids or struggles with big movements; often falls.
+- *Learner:* Runs, jumps, climbs with support or caution.
+- *Expert:* Runs, hops on one foot, climbs and balances confidently.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.1</code></summary>
+
+How does your child handle big body movements (running, jumping, climbing, balance)?
+
+- *Nybegynner:* Avoids or struggles with big movements; often falls.
+- *Lærer:* Runs, jumps, climbs with support or caution.
+- *Ekspert:* Runs, hops on one foot, climbs and balances confidently.
+
+</details>
+
+### Fine Motor Development · `physical-autonomy.fine-motor-development`
+
+Small muscle control for manipulation and precision tasks
+
+**How does your child use their hands for small tasks (buttons, scissors, threading)?**
+
+- *Beginner:* Has difficulty with small hand tasks; needs full help.
+- *Learner:* Manages large buttons, scribbles, simple cutting with help.
+- *Expert:* Uses scissors, buttons clothes, threads beads independently.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.1</code></summary>
+
+How does your child use their hands for small tasks (buttons, scissors, threading)?
+
+- *Nybegynner:* Has difficulty with small hand tasks; needs full help.
+- *Lærer:* Manages large buttons, scribbles, simple cutting with help.
+- *Ekspert:* Uses scissors, buttons clothes, threads beads independently.
+
+</details>
+
+### Daily Living & Self-Care · `physical-autonomy.daily-living-self`
+
+Independence in personal hygiene, dressing, and feeding
+
+**How independent is your child with self-care (eating, dressing, toileting, brushing)?**
+
+- *Beginner:* Needs full help with most self-care tasks.
+- *Learner:* Does parts of self-care with reminders or step-by-step help.
+- *Expert:* Eats, dresses, toilets and brushes teeth on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.1</code></summary>
+
+How independent is your child with self-care (eating, dressing, toileting, brushing)?
+
+- *Nybegynner:* Needs full help with most self-care tasks.
+- *Lærer:* Does parts of self-care with reminders or step-by-step help.
+- *Ekspert:* Eats, dresses, toilets and brushes teeth on their own.
+
+</details>
+
+### Safety & Community Awareness · `physical-autonomy.safety-community-awareness`
+
+Recognizing dangers and navigating public environments safely
+
+**How aware is your child of safety (roads, strangers, hot things)?**
+
+- *Beginner:* Doesn't yet show awareness of danger; needs constant supervision.
+- *Learner:* Stops at the road or avoids hot things when reminded.
+- *Expert:* Follows safety rules independently and can tell you why they matter.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.1</code></summary>
+
+How aware is your child of safety (roads, strangers, hot things)?
+
+- *Nybegynner:* Doesn't yet show awareness of danger; needs constant supervision.
+- *Lærer:* Stops at the road or avoids hot things when reminded.
+- *Ekspert:* Follows safety rules independently and can tell you why they matter.
 
 </details>
 
 ## Sources
 
-- `cdc`: US CDC "Learn the Signs. Act Early." developmental milestones, a US government resource. Used only for the topics of questions; all wording is AutiBoard's own. <https://www.cdc.gov/act-early/milestones/index.html>
-- `everyday`: Written for AutiBoard from everyday family situations.
+- `skill-mapper`: Skill Mapper: parent questionnaire (1 Beginner, 2 Learner, 3 Expert) and, for Collaborative Engagement, the skill items (0 to 4).

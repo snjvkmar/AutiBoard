@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Room background -->
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Soft window on left -->
+  <rect x="18" y="22" width="66" height="125" rx="4" fill="#FFFFFF" stroke="#E5DAD0" stroke-width="2"/>
+  <line x1="51" y1="22" x2="51" y2="147" stroke="#E5DAD0" stroke-width="2"/>
+  <line x1="18" y1="84" x2="84" y2="84" stroke="#E5DAD0" stroke-width="2"/>
+
+  <!-- Terracotta rug -->
+  <path d="M64 220 L336 220 L364 278 L36 278 Z" fill="#C88972"/>
+
+  <!-- Block tower in the center between instructor and child -->
+  <g>
+    <!-- Base block -->
+    <rect x="184" y="226" width="32" height="22" rx="3" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+    <!-- Second block -->
+    <rect x="186" y="204" width="28" height="22" rx="3" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <!-- Third block -->
+    <rect x="188" y="182" width="24" height="22" rx="3" fill="#D47A5E" stroke="#A84A32" stroke-width="1.5"/>
+    <!-- Block being gently added on top by instructor -->
+    <rect x="189" y="156" width="22" height="20" rx="3" fill="#7D9BAE" stroke="#5F7E91" stroke-width="1.5"/>
+  </g>
+
+  <!-- Instructor sitting on left, gently adding a block -->
+  <g>
+    <path d="M108 214 C108 214, 140 218, 148 230 C150 238, 128 242, 108 236 Z" fill="#8F9E8F" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M94 166 C92 188, 96 210, 110 218 L134 214 C136 196, 132 172, 122 162 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <!-- Arm reaching smoothly to place top block -->
+    <path d="M124 174 C146 170, 168 166, 185 166" stroke="#B87B64" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="187" cy="166" r="4.5" fill="#F0CBB5"/>
+    <!-- Head -->
+    <circle cx="112" cy="142" r="17" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M94 144 C92 126, 108 118, 122 124 C130 128, 132 136, 128 140 C120 132, 106 134, 98 148 Z" fill="#7A5A4A"/>
+    <circle cx="119" cy="141" r="1.6" fill="#4E382E"/>
+    <path d="M118 148 Q122 151 125 148" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Child sitting on right, watching calmly and smiling -->
+  <g>
+    <path d="M262 204 C254 216, 256 238, 266 244 L290 244 C294 230, 290 210, 280 202 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M262 238 L240 246 C236 248, 238 254, 244 252 L268 244 Z" fill="#F0CBB5"/>
+    <!-- Arm resting comfortably near blocks -->
+    <path d="M260 214 L238 224" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <!-- Head -->
+    <circle cx="270" cy="182" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M256 178 C258 164, 276 162, 284 172 C286 178, 284 184, 280 184 C274 174, 264 174, 256 178 Z" fill="#B88E68"/>
+    <circle cx="263" cy="181" r="1.6" fill="#4E382E"/>
+    <path d="M260 188 Q264 191 267 188" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

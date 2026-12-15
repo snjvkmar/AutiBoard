@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Room background -->
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Soft window on left -->
+  <rect x="20" y="22" width="64" height="122" rx="4" fill="#FFFFFF" stroke="#E5DAD0" stroke-width="2"/>
+  <line x1="52" y1="22" x2="52" y2="144" stroke="#E5DAD0" stroke-width="2"/>
+  <line x1="20" y1="83" x2="84" y2="83" stroke="#E5DAD0" stroke-width="2"/>
+
+  <!-- Learning table & chairs -->
+  <rect x="132" y="168" width="128" height="10" rx="4" fill="#DFC3A8" stroke="#B89678" stroke-width="1.5"/>
+  <rect x="142" y="178" width="8" height="48" rx="2" fill="#C9A88C"/>
+  <rect x="242" y="178" width="8" height="48" rx="2" fill="#C9A88C"/>
+
+  <!-- Empty child chair on right side of table -->
+  <path d="M226 144 L226 226 M226 184 L260 184 L260 226" stroke="#8FA695" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="224" y="180" width="38" height="7" rx="3" fill="#6D8A76"/>
+
+  <!-- Instructor seated on left, gently gesturing toward chair -->
+  <g>
+    <rect x="96" y="140" width="8" height="86" rx="3" fill="#8FA695"/>
+    <rect x="96" y="182" width="38" height="8" rx="3" fill="#6D8A76"/>
+    <!-- Legs -->
+    <path d="M112 182 L138 184 L142 222 L128 222 L124 196 L108 194 Z" fill="#8F9E8F" stroke="#6E7C6E" stroke-width="1.5"/>
+    <!-- Sweater -->
+    <path d="M102 128 C100 150, 102 178, 114 184 L132 182 C134 162, 130 140, 122 126 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <!-- Gentle welcoming hand gesture toward the empty chair -->
+    <path d="M126 140 L166 150" stroke="#B87B64" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="170" cy="151" r="4.5" fill="#F0CBB5"/>
+    <!-- Head -->
+    <circle cx="116" cy="106" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M100 108 C98 90, 114 84, 128 90 C134 94, 134 102, 130 104 C124 98, 112 98, 104 112 Z" fill="#7A5A4A"/>
+    <circle cx="123" cy="105" r="1.6" fill="#4E382E"/>
+    <path d="M121 112 Q125 115 128 112" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtle dotted cue path toward chair -->
+  <path d="M300 226 Q280 232 266 218" stroke="#6D8A76" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <polygon points="264,216 271,216 266,223" fill="#6D8A76"/>
+
+  <!-- Child walking willingly toward the chair -->
+  <g>
+    <!-- Walking legs -->
+    <path d="M312 188 L300 224 L310 226 L320 190 Z" fill="#F0CBB5"/>
+    <path d="M322 188 L334 222 L324 225 L314 190 Z" fill="#E3B9A0"/>
+    <!-- Sage overalls / shirt -->
+    <path d="M306 146 C302 162, 304 184, 310 192 L330 192 C334 178, 332 158, 326 146 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <!-- Relaxed arm -->
+    <path d="M308 154 L296 172" stroke="#F0CBB5" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- Head facing left toward table -->
+    <circle cx="316" cy="126" r="14.5" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M303 122 C305 108, 322 106, 330 116 C332 122, 330 128, 326 128 C320 118, 310 118, 303 122 Z" fill="#B88E68"/>
+    <circle cx="309" cy="125" r="1.5" fill="#4E382E"/>
+    <path d="M306 132 Q310 135 313 132" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

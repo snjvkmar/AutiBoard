@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Summary · AutiBoard</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F6F1E9">
+<meta name="theme-color" content="#FFFFFF">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -56,8 +56,8 @@
     var last = Care.lastCheckin(D);
     if (!last) { box.appendChild(el("p", "", L("Do a check-in first.", "Gjør en kartlegging først."))); return; }
     box.appendChild(el("h1", "", L("Summary", "Sammendrag") + (child ? " · " + child : "")));
-    box.appendChild(el("p", "g-muted", L("From AutiBoard, " + Care.fmtDate(Date.now()) + ". Last check-in " + Care.fmtDate(last.completedAt) + ". Parents' observations in everyday life, on a four-step scale (Not yet, Starting, Getting there, Got it). Not a clinical assessment.",
-      "Fra AutiBoard, " + Care.fmtDate(Date.now()) + ". Siste kartlegging " + Care.fmtDate(last.completedAt) + ". Foreldrenes observasjoner i hverdagen, på en firedelt skala (Ikke ennå, På vei, Nesten, Kan det). Ikke en klinisk vurdering.")));
+    box.appendChild(el("p", "g-muted", L("From AutiBoard, " + Care.fmtDate(Date.now()) + ". Last check-in " + Care.fmtDate(last.completedAt) + ". Parents' observations in everyday life, on the Skill Mapper scale (Beginner, Learner, Expert). Not a clinical assessment.",
+      "Fra AutiBoard, " + Care.fmtDate(Date.now()) + ". Siste kartlegging " + Care.fmtDate(last.completedAt) + ". Foreldrenes observasjoner i hverdagen, på Skill Mapper-skalaen (Nybegynner, Lærer, Ekspert). Ikke en klinisk vurdering.")));
     var rows = Care.dimScores(D.fw, D.care.checkins);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
     box.appendChild(svg); Care.spider(svg, rows);
@@ -74,8 +74,8 @@
 
     var strong = [];
     D.fw.dimensions.forEach(function (d) { d.skills.forEach(function (s) { if (Care.step(Care.latestSkill(D.care.checkins, s)) === 3) strong.push(tx(s.title)); }); });
-    box.appendChild(el("h2", "", L("Strengths (Got it)", "Styrker (Kan det)")));
-    box.appendChild(el("p", "", strong.length ? strong.join(", ") + "." : L("None rated Got it yet.", "Ingen vurdert som «Kan det» ennå.")));
+    box.appendChild(el("h2", "", L("Strengths (Expert)", "Styrker (Ekspert)")));
+    box.appendChild(el("p", "", strong.length ? strong.join(", ") + "." : L("None rated Expert yet.", "Ingen vurdert som «Ekspert» ennå.")));
 
     if (D.care.plan) {
       box.appendChild(el("h2", "", L("What we are practising now", "Hva vi øver på nå")));

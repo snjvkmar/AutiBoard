@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="200" width="400" height="100" fill="#EFE6DC"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- 2D Photo Card on left -->
+  <rect x="66" y="76" width="112" height="142" rx="12" fill="#FFFFFF" stroke="#C7B2A3" stroke-width="2"/>
+  <rect x="78" y="88" width="88" height="96" rx="8" fill="#FAF8F5" stroke="#E5DAD0" stroke-width="1.5"/>
+  <!-- 2D Apple illustration inside photo card -->
+  <path d="M122 114 C106 114, 98 128, 102 146 C106 162, 118 166, 122 162 C126 166, 138 162, 142 146 C146 128, 138 114, 122 114 Z" fill="#C86D51" stroke="#A84A32" stroke-width="1.5"/>
+  <path d="M122 114 L124 102" stroke="#7A5A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="131" cy="105" rx="7" ry="4" transform="rotate(-20 131 105)" fill="#8FA695"/>
+
+  <!-- Connecting association arc -->
+  <path d="M192 146 Q220 124 248 146" stroke="#6D8A76" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <polygon points="190,148 197,148 193,141" fill="#6D8A76"/>
+
+  <!-- 3D Physical Apple Object on right -->
+  <ellipse cx="292" cy="192" rx="34" ry="10" fill="#DFD3C6"/>
+  <path d="M292 126 C270 126, 258 144, 264 168 C270 190, 286 194, 292 190 C298 194, 314 190, 320 168 C326 144, 314 126, 292 126 Z" fill="#C86D51" stroke="#A84A32" stroke-width="2"/>
+  <!-- Subtle 3D highlight -->
+  <path d="M274 142 C272 150, 272 158, 275 166" stroke="#E5A28D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M292 126 L295 112" stroke="#7A5A4A" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="304" cy="115" rx="9" ry="5" transform="rotate(-20 304 115)" fill="#6D8A76"/>
+</svg>

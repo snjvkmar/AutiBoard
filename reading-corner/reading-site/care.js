@@ -59,8 +59,12 @@
   }
   function mean(xs) { return xs.length ? xs.reduce(function (a, b) { return a + b; }, 0) / xs.length : null; }
   // average level of the answered questions in a list; "not sure" (null) and unanswered are left out
+  // every answer is put on one 0..3 line: parent questions are 1..3 already; skill items with their
+  // own 0..4 scale become score / 4 * 3, so a skill's level is (sum of scores / sum of maximums)
+  function qMax(q) { return q.scale ? Math.max.apply(null, q.scale.map(function (s) { return s.value; })) : 3; }
+  function norm(q, v) { return v === null || v === undefined ? v : v * 3 / qMax(q); }
   function scoreOf(checkin, questions) {
-    var v = questions.map(function (q) { return checkin.answers[q.id]; }).filter(function (x) { return x !== null && x !== undefined; });
+    var v = questions.map(function (q) { return norm(q, checkin.answers[q.id]); }).filter(function (x) { return x !== null && x !== undefined; });
     return { score: mean(v), answered: v.length, total: questions.length };
   }
   function dimQuestions(dim) { var q = []; dim.skills.forEach(function (s) { q = q.concat(s.questions); }); return q; }
@@ -85,15 +89,16 @@
       .filter(function (h) { return h.score !== null; });
   }
   function latestSkill(checkins, skill) { var h = skillHistory(checkins, skill); return h.length ? h[h.length - 1].score : null; }
-  var WORDS = [["Not yet", "Ikke ennå"], ["Starting", "På vei"], ["Getting there", "Nesten"], ["Got it", "Kan det"]];
-  function step(score) { return score === null ? -1 : score < 0.5 ? 0 : score < 1.5 ? 1 : score < 2.5 ? 2 : 3; }
+  // Skill Mapper scale: 1 = Beginner (33%), 2 = Learner (67%), 3 = Expert (100%); index 0 is unused
+  var WORDS = [["Not checked yet", "Ikke kartlagt ennå"], ["Beginner", "Nybegynner"], ["Learner", "Lærer"], ["Expert", "Ekspert"]];
+  function step(score) { return score === null ? -1 : score < 1.5 ? 1 : score < 2.5 ? 2 : 3; }   // below 50% Beginner, below 83% Learner
   function word(score, lang) {
     var s = step(score); if (s < 0) return L("Not checked yet", "Ikke kartlagt ennå");
     return WORDS[s][(lang || window.LANG) === "no" ? 1 : 0];
   }
 
   /* ---------- plan suggestion: simple rules a parent can follow ----------
-     1. skills rated Starting or Getting there come first (practice pays off most there)
+     1. skills rated Beginner or Learner come first (Expert is never suggested) (practice pays off most there)
      2. areas chosen in the latest check-in come first
      3. at most one skill per area while there are other areas to pick from, three in all
      4. each skill gets up to two app activities and one do-together card            */
@@ -113,7 +118,7 @@
       if (score === null) return;
       var s = step(score);
       var pri = chosen.indexOf(sk.dim.id) >= 0;
-      var band = s === 1 || s === 2 ? 0 : s === 0 ? 1 : 2;           // Starting/Getting there, then Not yet, never Got it
+      var band = s === 1 || s === 2 ? 0 : s === 0 ? 1 : 2;           // Beginner/Learner, never Expert
       if (band === 2) return;
       list.push({ skill: sid, score: score, band: band, pri: pri, dim: sk.dim.id });
     });
@@ -229,7 +234,7 @@
 
   window.Care = {
     api: api, load: load, dimScores: dimScores, skillHistory: skillHistory, latestSkill: latestSkill, skillScore: skillScore,
-    word: word, step: step, suggest: suggest, candidates: candidates, todayItems: todayItems, actById: actById,
+    word: word, step: step, norm: norm, qMax: qMax, suggest: suggest, candidates: candidates, todayItems: todayItems, actById: actById,
     lastCheckin: lastCheckin, nextCheckin: nextCheckin, completed: completed, practiceCounts: practiceCounts,
     fmtDate: fmtDate, spider: spiderLive, addPractice: addPractice, esc: esc, DAY: DAY,
   };

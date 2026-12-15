@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="200" width="400" height="100" fill="#EFE6DC"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <rect x="44" y="88" width="312" height="142" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Plain sage shirt -->
+  <path d="M74 134 L88 128 C96 134, 110 134, 118 128 L132 134 L138 152 L126 155 L124 148 L124 186 L82 186 L82 148 L80 155 L68 152 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Striped terracotta shirt (Selected: "with stripes") -->
+  <rect x="160" y="114" width="80" height="88" rx="12" fill="#F9DCD5" stroke="#A84A32" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M170 134 L184 128 C192 134, 206 134, 214 128 L228 134 L234 152 L222 155 L220 148 L220 186 L178 186 L178 148 L176 155 L164 152 Z" fill="#D47A5E" stroke="#A84A32" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="179" y1="148" x2="219" y2="148" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="179" y1="160" x2="219" y2="160" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="179" y1="172" x2="219" y2="172" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- Plain warm sand shirt -->
+  <path d="M266 134 L280 128 C288 134, 302 134, 310 128 L324 134 L330 152 L318 155 L316 148 L316 186 L274 186 L274 148 L272 155 L260 152 Z" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Child's hand pointing to the striped shirt -->
+  <path d="M218 264 L202 186" stroke="#F0CBB5" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="201" cy="182" r="8" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+</svg>

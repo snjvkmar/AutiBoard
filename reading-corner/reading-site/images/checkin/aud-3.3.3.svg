@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="200" width="400" height="100" fill="#EFE6DC"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Board of 4 cards: 2 animals highlighted + 2 non-animals -->
+  <rect x="44" y="62" width="312" height="178" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Card 1: Cat (Animal - selected) -->
+  <rect x="66" y="80" width="124" height="66" rx="10" fill="#F9DCD5" stroke="#A84A32" stroke-width="2"/>
+  <circle cx="128" cy="116" r="14" fill="#B87B64"/>
+  <polygon points="116,106 118,94 126,104" fill="#B87B64"/>
+  <polygon points="140,106 138,94 130,104" fill="#B87B64"/>
+  <circle cx="172" cy="96" r="8" fill="#A84A32"/>
+  <path d="M168 96 L171 99 L176 93" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 2: Cup (Not selected) -->
+  <rect x="210" y="80" width="124" height="66" rx="10" fill="#FAF8F5" stroke="#E5DAD0" stroke-width="1.5"/>
+  <path d="M260 100 H282 L279 124 H263 Z" fill="#8FA695"/>
+
+  <!-- Card 3: Car (Not selected) -->
+  <rect x="66" y="158" width="124" height="66" rx="10" fill="#FAF8F5" stroke="#E5DAD0" stroke-width="1.5"/>
+  <rect x="104" y="186" width="48" height="16" rx="4" fill="#E6C59E"/>
+  <circle cx="116" cy="202" r="5" fill="#4E382E"/>
+  <circle cx="140" cy="202" r="5" fill="#4E382E"/>
+
+  <!-- Card 4: Bird/Duck (Animal - selected) -->
+  <rect x="210" y="158" width="124" height="66" rx="10" fill="#F9DCD5" stroke="#A84A32" stroke-width="2"/>
+  <ellipse cx="268" cy="198" rx="16" ry="11" fill="#8FA695"/>
+  <circle cx="280" cy="184" r="8" fill="#8FA695"/>
+  <polygon points="288,184 296,186 288,189" fill="#D47A5E"/>
+  <circle cx="316" cy="174" r="8" fill="#A84A32"/>
+  <path d="M312 174 L315 177 L320 171" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Child's hand touching the second animal card -->
+  <path d="M294 266 L276 202" stroke="#F0CBB5" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="275" cy="198" r="7" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+</svg>

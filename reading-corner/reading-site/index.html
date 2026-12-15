@@ -9,7 +9,7 @@
   <title>AutiBoard</title>
   <meta name="description" content="AutiBoard: calm, picture-first reading and learning activities in English and Norwegian.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#F6F1E9">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="AutiBoard">
   <link rel="manifest" href="manifest.json">
@@ -22,20 +22,30 @@
 
   <!-- ============ GROWN-UP HOME (modes.js) ============ -->
   <div id="grown" class="grown" hidden>
-    <header class="g-head">
-      <h1><span aria-hidden="true">📚</span> AutiBoard</h1>
-      <p class="g-sub" id="gHello"></p>
+    <header class="g-topbar">
+      <div class="g-topbar-in">
+        <a class="g-brand" href="./" id="gHome"><span class="g-brand-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="#89331D"><path d="M2 5.5C4.6 4.4 7.6 4.5 11 6v13c-3.4-1.5-6.4-1.6-9-.5zM22 5.5C19.4 4.4 16.4 4.5 13 6v13c3.4-1.5 6.4-1.6 9-.5z"/></svg></span>AutiBoard</a>
+        <button type="button" class="g-icon-btn" id="gSettings">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
     </header>
-    <section class="g-panel" id="tab-today" aria-labelledby="tb-today"></section>
-    <section class="g-panel" id="tab-progress" aria-labelledby="tb-progress" hidden></section>
-    <section class="g-panel" id="tab-activities" aria-labelledby="tb-activities" hidden></section>
-    <section class="g-panel" id="tab-family" aria-labelledby="tb-family" hidden></section>
-    <nav class="g-tabs" aria-label="Grown-up sections">
-      <button type="button" id="tb-today" data-tab="today"></button>
-      <button type="button" id="tb-progress" data-tab="progress"></button>
-      <button type="button" id="tb-activities" data-tab="activities"></button>
-      <button type="button" id="tb-family" data-tab="family"></button>
+    <div class="g-head">
+      <h2 class="g-page" id="gPage"></h2>
+      <p class="g-sub" id="gHello"></p>
+    </div>
+    <section class="g-panel" id="tab-today"></section>
+    <nav class="g-home-cards" id="homeCards" aria-label="Sections">
+      <button type="button" class="g-tile" data-tab="kid"><b></b><span class="g-muted"></span>
+        <span class="g-illo" aria-hidden="true"><img src="icons/home/kid-zone.svg" alt="" width="240" height="240"></span></button>
+      <button type="button" class="g-tile" data-tab="progress"><b></b><span class="g-muted"></span>
+        <span class="g-illo" aria-hidden="true"><img src="icons/home/progress.svg" alt="" width="240" height="240"></span></button>
+      <button type="button" class="g-tile" data-tab="activities"><b></b><span class="g-muted"></span>
+        <span class="g-illo" aria-hidden="true"><img src="icons/home/activities.svg" alt="" width="240" height="240"></span></button>
     </nav>
+    <section class="g-panel" id="tab-progress" hidden></section>
+    <section class="g-panel" id="tab-activities" hidden></section>
+    <section class="g-panel" id="tab-family" hidden></section>
   </div>
 
   <!-- grown-up check before leaving child mode -->

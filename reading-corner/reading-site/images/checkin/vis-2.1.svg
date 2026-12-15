@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="200" width="400" height="100" fill="#EFE6DC"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Left tray: Big items -->
+  <rect x="36" y="92" width="148" height="148" rx="14" fill="#FFFFFF" stroke="#8FA695" stroke-width="2"/>
+  <circle cx="84" cy="144" r="26" fill="#D47A5E" stroke="#A84A32" stroke-width="2"/>
+  <rect x="118" y="158" width="46" height="46" rx="8" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+
+  <!-- Right tray: Small items -->
+  <rect x="216" y="92" width="148" height="148" rx="14" fill="#FFFFFF" stroke="#C7B2A3" stroke-width="2"/>
+  <circle cx="262" cy="148" r="12" fill="#D47A5E" stroke="#A84A32" stroke-width="1.5"/>
+  <rect x="296" y="178" width="22" height="22" rx="4" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+  <circle cx="326" cy="136" r="11" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+
+  <!-- Child's hand placing a small circle into the small group -->
+  <path d="M294 64 C288 86, 286 108, 286 122" stroke="#F0CBB5" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="286" cy="126" r="10" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+</svg>

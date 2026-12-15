@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <rect width="240" height="240" rx="24" fill="#F5F3F0"/>
+  <!-- Soft distant hills -->
+  <path d="M0 154 C42 128, 84 148, 132 132 C176 118, 212 130, 240 120 L240 240 L0 240 Z" fill="#E7EFEA"/>
+  <path d="M0 196 C58 176, 128 190, 240 162 L240 240 L0 240 Z" fill="#EFE8E0"/>
+  <!-- Gentle winding path -->
+  <path d="M24 218 C64 204, 88 164, 120 132 C148 104, 178 82, 218 68" stroke="#DCC0BA" stroke-width="34" stroke-linecap="round" opacity="0.35"/>
+  <!-- Stepping stones -->
+  <ellipse cx="52" cy="196" rx="18" ry="10" fill="#BD5A40"/>
+  <ellipse cx="82" cy="172" rx="16" ry="9" fill="#6D9A85"/>
+  <ellipse cx="110" cy="146" rx="15" ry="8.5" fill="#D47A5E"/>
+  <ellipse cx="138" cy="120" rx="14" ry="8" fill="#87B59F"/>
+  <ellipse cx="166" cy="96" rx="13" ry="7.5" fill="#BD5A40"/>
+  <!-- Goal mound + sprout -->
+  <ellipse cx="192" cy="76" rx="16" ry="8" fill="#A84A32"/>
+  <path d="M192 72 L192 52" stroke="#3B6754" stroke-width="3" stroke-linecap="round"/>
+  <path d="M192 58 C182 54, 178 46, 186 42 C192 44, 194 50, 192 58 Z" fill="#54806C"/>
+  <path d="M192 55 C202 51, 206 43, 198 39 C192 41, 190 47, 192 55 Z" fill="#6D9A85"/>
+  <!-- Foreground accent hill & leaves -->
+  <path d="M148 240 C168 206, 204 190, 240 198 L240 240 Z" fill="#BD5A40"/>
+  <path d="M18 164 C14 154, 18 146, 24 146 C26 154, 24 160, 18 164 Z" fill="#6D9A85"/>
+  <path d="M22 166 C26 156, 34 152, 38 156 C34 162, 28 166, 22 166 Z" fill="#54806C"/>
+</svg>

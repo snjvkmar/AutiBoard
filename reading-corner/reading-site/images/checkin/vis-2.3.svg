@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="200" width="400" height="100" fill="#EFE6DC"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Left Category Mat: Things we wear (Hat + Shirt) -->
+  <rect x="36" y="74" width="150" height="170" rx="14" fill="#FFFFFF" stroke="#8FA695" stroke-width="2"/>
+  <!-- Simple Sun Hat -->
+  <ellipse cx="111" cy="134" rx="34" ry="10" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+  <path d="M89 132 C89 110, 133 110, 133 132 Z" fill="#D47A5E" stroke="#A84A32" stroke-width="1.5"/>
+  <!-- Simple T-Shirt -->
+  <path d="M82 164 L96 158 C104 164, 118 164, 126 158 L140 164 L148 182 L134 186 L132 178 L132 218 L90 218 L90 178 L88 186 L74 182 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Right Category Mat: Things we drive (Car + Bus) -->
+  <rect x="214" y="74" width="150" height="170" rx="14" fill="#FFFFFF" stroke="#C7B2A3" stroke-width="2"/>
+  <!-- Simple Car -->
+  <path d="M254 134 L264 114 L308 114 L318 134 Z" fill="#A6BCAC" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="244" y="132" width="84" height="22" rx="6" fill="#D47A5E" stroke="#A84A32" stroke-width="1.5"/>
+  <circle cx="264" cy="154" r="8" fill="#4E382E"/>
+  <circle cx="308" cy="154" r="8" fill="#4E382E"/>
+  <!-- Simple Bus -->
+  <rect x="244" y="180" width="84" height="34" rx="6" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+  <rect x="252" y="186" width="16" height="12" rx="2" fill="#FFFFFF"/>
+  <rect x="274" y="186" width="16" height="12" rx="2" fill="#FFFFFF"/>
+  <rect x="296" y="186" width="16" height="12" rx="2" fill="#FFFFFF"/>
+  <circle cx="264" cy="214" r="8" fill="#4E382E"/>
+  <circle cx="308" cy="214" r="8" fill="#4E382E"/>
+</svg>
