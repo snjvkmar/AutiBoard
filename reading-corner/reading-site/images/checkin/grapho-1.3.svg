@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Shape Copying Sheet -->
+  <rect x="64" y="44" width="272" height="190" rx="12" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2.5"/>
+  <line x1="84" y1="138" x2="316" y2="138" stroke="#EFE6DC" stroke-width="2"/>
+
+  <!-- Model Shapes (Top Row) -->
+  <circle cx="122" cy="92" r="22" stroke="#6D8A76" stroke-width="3"/>
+  <path d="M200 70 L200 114 M178 92 L222 92" stroke="#6D8A76" stroke-width="3" stroke-linecap="round"/>
+  <rect x="256" y="70" width="44" height="44" rx="3" stroke="#6D8A76" stroke-width="3"/>
+
+  <!-- Child's Copied Shapes (Bottom Row) -->
+  <circle cx="122" cy="184" r="21" stroke="#C88972" stroke-width="3"/>
+  <path d="M200 162 L200 206 M178 184 L222 184" stroke="#C88972" stroke-width="3" stroke-linecap="round"/>
+  <rect x="256" y="162" width="44" height="44" rx="4" stroke="#C88972" stroke-width="3"/>
+</svg>

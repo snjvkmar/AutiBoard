@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Warm kitchen background -->
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="196" width="400" height="104" fill="#EFE6DC"/>
+  <line x1="0" y1="196" x2="400" y2="196" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Tabletop -->
+  <rect x="44" y="176" width="312" height="24" rx="8" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+  <rect x="74" y="200" width="14" height="68" rx="4" fill="#B88E68"/>
+  <rect x="312" y="200" width="14" height="68" rx="4" fill="#B88E68"/>
+
+  <!-- Divided plate in center -->
+  <ellipse cx="195" cy="176" rx="76" ry="22" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="2"/>
+  <line x1="195" y1="156" x2="195" y2="196" stroke="#EAE8E5" stroke-width="2"/>
+  <line x1="130" y1="176" x2="195" y2="176" stroke="#EAE8E5" stroke-width="2"/>
+
+  <!-- Friendly, separated food items -->
+  <!-- Red apple slices -->
+  <path d="M150 166 C158 158, 174 158, 180 168 Z" fill="#D47A5E" stroke="#A84A32" stroke-width="1.5"/>
+  <!-- Soft sandwich triangle -->
+  <polygon points="210,164 246,164 236,184" fill="#F2D7A0" stroke="#B88E68" stroke-width="1.5"/>
+  <!-- Green broccoli / peas -->
+  <circle cx="158" cy="184" r="6" fill="#8FA695" stroke="#6D8A76" stroke-width="1.2"/>
+  <circle cx="172" cy="184" r="6" fill="#8FA695" stroke="#6D8A76" stroke-width="1.2"/>
+
+  <!-- Open cup on right -->
+  <path d="M288 134 L318 134 L314 174 L292 174 Z" fill="#9BBAC7" stroke="#5F7E91" stroke-width="1.5"/>
+  <ellipse cx="303" cy="134" rx="15" ry="4" fill="#E6F1F5" stroke="#5F7E91" stroke-width="1.5"/>
+
+  <!-- Child-friendly spoon on left -->
+  <ellipse cx="94" cy="166" rx="9" ry="6" fill="#BDEDD5" stroke="#6D8A76" stroke-width="1.5"/>
+  <line x1="102" y1="169" x2="120" y2="178" stroke="#6D8A76" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Warm hanging pendant light -->
+  <line x1="200" y1="0" x2="200" y2="46" stroke="#89726C" stroke-width="2"/>
+  <path d="M168 68 L232 68 L218 46 L182 46 Z" fill="#F9DCD5" stroke="#C88972" stroke-width="1.5"/>
+</svg>

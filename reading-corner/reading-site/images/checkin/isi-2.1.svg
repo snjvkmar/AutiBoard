@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+  <!-- Shared Rug -->
+  <ellipse cx="200" cy="242" rx="150" ry="30" fill="#E3C0B2" opacity="0.65"/>
+
+  <!-- Child 1 on left playing with blocks -->
+  <g>
+    <rect x="86" y="218" width="38" height="14" rx="7" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="84" y="162" width="42" height="54" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+    <rect x="86" y="176" width="38" height="40" rx="10" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <path d="M124 176 L146 204" stroke="#F0CBB5" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="147" cy="205" r="5" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <circle cx="105" cy="136" r="21" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M84 134 C84 114 126 114 126 134 C118 122 92 122 84 134 Z" fill="#B88E68"/>
+    <circle cx="102" cy="137" r="2.2" fill="#5A3E32"/>
+    <circle cx="114" cy="137" r="2.2" fill="#5A3E32"/>
+    <path d="M103 145 Q108 149 113 145" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+    <!-- Blocks -->
+    <rect x="142" y="212" width="20" height="20" rx="3" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+    <rect x="164" y="212" width="20" height="20" rx="3" fill="#E3B26F" stroke="#965E49" stroke-width="2"/>
+    <rect x="153" y="192" width="20" height="20" rx="3" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  </g>
+
+  <!-- Gentle divider space -->
+  <line x1="205" y1="126" x2="205" y2="236" stroke="#6D8A76" stroke-width="2" stroke-dasharray="5 5" opacity="0.5"/>
+
+  <!-- Child 2 on right playing with toy train -->
+  <g>
+    <rect x="276" y="218" width="38" height="14" rx="7" fill="#B87B64" stroke="#965E49" stroke-width="2"/>
+    <rect x="274" y="162" width="42" height="54" rx="14" fill="#B87B64" stroke="#965E49" stroke-width="2"/>
+    <path d="M276 176 L254 206" stroke="#E5B9A0" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="253" cy="207" r="5" fill="#E5B9A0" stroke="#965E49" stroke-width="2"/>
+    <circle cx="295" cy="136" r="21" fill="#E5B9A0" stroke="#965E49" stroke-width="2"/>
+    <path d="M274 134 C274 114 316 114 316 134 C308 122 282 122 274 134 Z" fill="#5A3E32"/>
+    <circle cx="286" cy="137" r="2.2" fill="#5A3E32"/>
+    <circle cx="298" cy="137" r="2.2" fill="#5A3E32"/>
+    <path d="M287 145 Q292 149 297 145" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+    <!-- Toy Train -->
+    <rect x="220" y="212" width="32" height="16" rx="4" fill="#6D8A76" stroke="#3B6754" stroke-width="2"/>
+    <rect x="224" y="202" width="12" height="10" rx="2" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+    <circle cx="228" cy="230" r="4" fill="#5A3E32"/>
+    <circle cx="244" cy="230" r="4" fill="#5A3E32"/>
+  </g>
+</svg>

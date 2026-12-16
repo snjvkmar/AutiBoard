@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Model Card "SUN" on Left -->
+  <rect x="64" y="64" width="118" height="72" rx="10" fill="#FFFFFF" stroke="#965E49" stroke-width="2.5"/>
+  <text x="123" y="110" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#965E49">SUN</text>
+
+  <!-- Copy Arrow -->
+  <path d="M188 100 L214 100" stroke="#6D8A76" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <path d="M208 95 L216 100 L208 105" stroke="#6D8A76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Child's Paper on Right with copied "SUN" -->
+  <rect x="220" y="64" width="124" height="160" rx="10" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <line x1="236" y1="126" x2="328" y2="126" stroke="#DCE6EB" stroke-width="2"/>
+  <text x="282" y="118" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#3B6754">SUN</text>
+</svg>

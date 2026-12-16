@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Sunny outdoor neighborhood background -->
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="206" width="400" height="94" fill="#EAE4DC"/>
+  <line x1="0" y1="206" x2="400" y2="206" stroke="#D5C8BA" stroke-width="1.5"/>
+
+  <!-- Friendly neighborhood bakery / shop -->
+  <rect x="234" y="88" width="128" height="118" rx="8" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1.5"/>
+  <path d="M228 88 L368 88 L358 112 L238 112 Z" fill="#D47A5E" stroke="#A84A32" stroke-width="1.5"/>
+  <rect x="252" y="130" width="42" height="44" rx="4" fill="#E6F1F5" stroke="#9BBAC7" stroke-width="1.5"/>
+  <rect x="308" y="130" width="36" height="76" rx="4" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+
+  <!-- Soft green bush & tree -->
+  <circle cx="60" cy="146" r="34" fill="#BDEDD5" stroke="#6D8A76" stroke-width="1.5"/>
+  <rect x="55" y="176" width="10" height="30" rx="3" fill="#B88E68"/>
+
+  <!-- Parent & child walking hand-in-hand -->
+  <g>
+    <!-- Parent on left -->
+    <path d="M120 162 C116 184, 118 206, 128 214 L152 214 C156 196, 152 172, 142 160 Z" fill="#3B6754" stroke="#284B3C" stroke-width="1.5"/>
+    <path d="M126 214 L124 246" stroke="#5F7E91" stroke-width="8" stroke-linecap="round"/>
+    <path d="M144 214 L148 246" stroke="#5F7E91" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="134" cy="138" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M118 136 C120 120, 142 118, 148 132 C142 126, 126 126, 118 136 Z" fill="#7A5A4A"/>
+    <circle cx="140" cy="137" r="1.5" fill="#4E382E"/>
+    <path d="M138 144 Q142 146 145 144" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Holding hands -->
+    <path d="M148 176 Q162 192 172 198" stroke="#3B6754" stroke-width="7" stroke-linecap="round"/>
+    <path d="M182 194 L172 198" stroke="#F0CBB5" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="172" cy="198" r="4.5" fill="#F0CBB5"/>
+
+    <!-- Child on right with small backpack -->
+    <rect x="198" y="188" width="12" height="22" rx="4" fill="#D47A5E" stroke="#A84A32" stroke-width="1.5"/>
+    <path d="M180 186 C176 202, 178 220, 186 226 L204 226 C206 212, 204 194, 196 186 Z" fill="#7D9BAE" stroke="#5F7E91" stroke-width="1.5"/>
+    <path d="M186 226 L184 246" stroke="#89726C" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M198 226 L202 246" stroke="#89726C" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="190" cy="168" r="13.5" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M177 166 C179 154, 197 152, 203 164 C197 158, 184 158, 177 166 Z" fill="#B88E68"/>
+    <circle cx="194" cy="167" r="1.4" fill="#4E382E"/>
+    <path d="M193 173 Q196 175 198 173" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

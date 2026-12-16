@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Plate with Crackers -->
+  <ellipse cx="200" cy="184" rx="126" ry="26" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2.5"/>
+
+  <!-- 3 Remaining Crackers -->
+  <rect x="108" y="156" width="34" height="34" rx="6" fill="#E3B26F" stroke="#965E49" stroke-width="2"/>
+  <rect x="156" y="156" width="34" height="34" rx="6" fill="#E3B26F" stroke="#965E49" stroke-width="2"/>
+  <rect x="204" y="156" width="34" height="34" rx="6" fill="#E3B26F" stroke="#965E49" stroke-width="2"/>
+
+  <!-- 1 Taken Away / Eaten Cracker (dashed outline) -->
+  <rect x="258" y="156" width="34" height="34" rx="6" fill="#FAF8F5" stroke="#C88972" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="275" y="142" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#C88972">-1</text>
+
+  <!-- Answer Bubble -->
+  <rect x="136" y="42" width="128" height="44" rx="22" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="200" y="69" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#3B6754">"3 left!"</text>
+</svg>

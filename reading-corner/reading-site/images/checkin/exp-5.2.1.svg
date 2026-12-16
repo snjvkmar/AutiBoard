@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M64 220 L336 220 L364 276 L36 276 Z" fill="#C88972"/>
+
+  <!-- Speech bubble: "Ball!" -->
+  <rect x="148" y="84" width="64" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="162,118 154,128 170,118" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="180" y="106" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Ball!</text>
+
+  <!-- Child pointing to ball on the rug (spontaneous labeling) -->
+  <g>
+    <path d="M126 202 C118 214, 120 236, 130 242 L154 242 C158 228, 154 208, 144 200 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M126 236 L106 244 C102 246, 104 252, 110 250 L134 242 Z" fill="#F0CBB5"/>
+    <path d="M150 212 L198 226" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="136" cy="180" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M122 176 C124 162, 142 160, 150 170 C152 176, 150 182, 146 182 C140 172, 130 172, 122 176 Z" fill="#B88E68"/>
+    <circle cx="143" cy="179" r="1.6" fill="#4E382E"/>
+    <path d="M140 186 Q144 189 147 186" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Ball on rug -->
+  <circle cx="242" cy="238" r="20" fill="#8FA695" stroke="#54806C" stroke-width="2"/>
+  <path d="M230 228 Q242 238 254 248" stroke="#FAF8F5" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

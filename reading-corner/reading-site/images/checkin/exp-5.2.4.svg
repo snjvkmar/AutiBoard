@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Open doorway on left -->
+  <rect x="28" y="36" width="84" height="169" fill="#E6DDD3" stroke="#C7B2A3" stroke-width="2"/>
+  <rect x="34" y="42" width="72" height="163" fill="#F4EFE9"/>
+
+  <path d="M126 220 L356 220 L376 274 L106 274 Z" fill="#C88972"/>
+
+  <!-- Mommy entering through doorway -->
+  <g>
+    <path d="M84 186 L74 234 L86 236 L98 188 Z" fill="#8F9E8F" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M98 186 L112 232 L124 228 L108 184 Z" fill="#7D8E7D" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M80 128 C78 154, 80 182, 84 190 L114 188 C116 164, 114 140, 104 126 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M108 140 L132 130" stroke="#B87B64" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="96" cy="106" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M80 108 C78 90, 94 84, 108 90 C114 94, 114 102, 110 104 C104 98, 92 98, 84 112 Z" fill="#7A5A4A"/>
+    <circle cx="104" cy="105" r="1.6" fill="#4E382E"/>
+    <path d="M102 112 Q106 115 109 112" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Speech bubble: "Mommy!" -->
+  <rect x="196" y="92" width="84" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="258,126 266,136 250,126" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="238" y="114" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Mommy!</text>
+
+  <!-- Child smiling and naming Mommy upon seeing her -->
+  <g>
+    <path d="M262 204 C254 216, 256 238, 266 244 L290 244 C294 230, 290 210, 280 202 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M262 238 L242 248 C238 250, 240 256, 246 254 L270 246 Z" fill="#F0CBB5"/>
+    <path d="M262 212 L232 198" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="270" cy="182" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M256 178 C258 164, 276 162, 284 172 C286 178, 284 184, 280 184 C274 174, 264 174, 256 178 Z" fill="#B88E68"/>
+    <circle cx="263" cy="181" r="1.6" fill="#4E382E"/>
+    <path d="M260 188 Q264 191 267 188" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

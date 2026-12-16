@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M64 220 L336 220 L364 276 L36 276 Z" fill="#C88972"/>
+
+  <!-- Speech bubble: "Jumping!" -->
+  <rect x="88" y="88" width="84" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="104,122 96,132 112,122" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="130" y="110" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Jumping!</text>
+
+  <!-- Child on left watching and naming the action -->
+  <g>
+    <path d="M106 202 C98 214, 100 236, 110 242 L134 242 C138 228, 134 208, 124 200 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M106 236 L86 244 C82 246, 84 252, 90 250 L114 242 Z" fill="#F0CBB5"/>
+    <circle cx="116" cy="180" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M102 176 C104 162, 122 160, 130 170 C132 176, 130 182, 126 182 C120 172, 110 172, 102 176 Z" fill="#B88E68"/>
+    <circle cx="123" cy="179" r="1.6" fill="#4E382E"/>
+    <path d="M120 186 Q124 189 127 186" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Adult / Peer jumping in mid-air on right -->
+  <g>
+    <ellipse cx="276" cy="242" rx="28" ry="6" fill="#A86B55" opacity="0.4"/>
+    <path d="M264 164 L256 202 L268 204 L276 168 Z" fill="#8F9E8F"/>
+    <path d="M278 164 L288 200 L298 196 L288 162 Z" fill="#7D8E7D"/>
+    <path d="M260 112 C258 136, 260 160, 264 168 L292 166 C294 146, 292 124, 282 110 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M262 122 L246 104 M288 122 L304 104" stroke="#B87B64" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="274" cy="90" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M258 92 C256 76, 272 70, 284 76 C290 80, 290 88, 286 90 C280 84, 268 84, 258 92 Z" fill="#7A5A4A"/>
+    <!-- Jump motion arcs -->
+    <path d="M254 214 Q276 222 298 214" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -580,10 +580,138 @@ body.q-mode .g-top { display: none; }
 .g-brand-ic { width: 40px; height: 40px; border-radius: 10px; background: #F9DCD5; display: grid; place-items: center; }
 
 /* progress: spider chart left, pillars right; stacked on phones */
-.g-prog-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.g-prog-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; }
 .g-prog-grid .g-dims { margin-top: 0; }
-@media (max-width: 860px) { .g-prog-grid { grid-template-columns: 1fr; gap: 8px; } }
-.g-prog-head { text-align: center; margin: 16px 0 28px; }
-.g-prog-head h1 { font-family: "Poppins", "Avenir Next", var(--font-en); font-size: 1.9rem; margin: 0; }
-.g-prog-head p { margin: 6px 0 0; color: var(--ink-soft); }
-.g-prog { margin: 0 0 24px; }
+@media (max-width: 860px) { .g-prog-grid { grid-template-columns: 1fr; gap: 16px; } .g-prog { margin-top: 16px; } }
+.g-topbar-in { position: relative; }
+.g-top-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; white-space: nowrap; }
+.g-top-title[hidden] { display: none; }
+.g-top-title h1 { font-family: "Poppins", "Avenir Next", var(--font-en); font-size: 1.15rem; font-weight: 600; line-height: 1.2; margin: 0; }
+.g-top-title p { margin: 2px 0 0; font-size: .8rem; color: var(--ink-soft); line-height: 1.2; }
+.g-prog { margin: 32px 0 24px; }
+@media (max-width: 600px) { .g-topbar-in:has(.g-top-title:not([hidden])) .g-brand { font-size: 0; gap: 0; } }
+/* pillar colours: list tiles, bars and chart legend */
+.g-dim summary { justify-content: flex-start; flex-wrap: nowrap; padding: 12px 0; }
+.g-dim summary > .g-muted { margin-left: auto; white-space: nowrap; }
+.g-dim-ic { flex: none; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--pc) 14%, #fff); position: relative; }
+.g-dim-ic::after { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--pc); }
+.g-dim-name { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.g-dim-bar { display: block; height: 6px; max-width: 160px; border-radius: 3px; background: color-mix(in srgb, var(--pc) 14%, #fff); overflow: hidden; }
+.g-dim-bar > span { display: block; height: 100%; background: var(--pc); border-radius: 3px; }
+.g-dim summary b::after { color: var(--pc); }
+.g-legend { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; font-size: .85rem; }
+.g-legend li { display: flex; align-items: center; gap: 8px; }
+.g-legend li b { margin-left: auto; font-size: .8rem; }
+.g-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.sp-note { fill: var(--ink-soft); font-weight: 400; }
+/* progress: sticky footer with the three actions */
+.g-prog-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; justify-content: center; gap: 12px; margin: 0; width: 100%; box-sizing: border-box; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.05); }
+@media (max-width: 600px) { .g-prog-foot { gap: 8px; } .g-prog-foot > * { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; text-align: center; font-size: .85rem; } }
+/* Progress section uses the full screen width (capped like the top bar) */
+.grown.g-full, .grown.page.g-full { max-width: 1440px; padding-left: 24px; padding-right: 24px; }
+body.q-mode .grown.page { max-width: 1440px; padding-left: 24px; padding-right: 24px; }
+.q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.q-prog { max-width: 480px; }
+
+/* Progress: arrow at the end of each pillar row, straight to its questions */
+.g-dim-go { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%;
+  color: var(--pc); background: color-mix(in srgb, var(--pc) 12%, #fff); text-decoration: none; transition: background .15s; }
+.g-dim-go:hover, .g-dim-go:focus-visible { background: color-mix(in srgb, var(--pc) 24%, #fff); }
+
+/* header: Kid zone + settings side by side */
+.g-top-actions { display: flex; align-items: center; gap: 10px; }
+.g-kid-btn { background: #FBE6DF; color: #89331D; }
+.g-kid-btn:hover { background: #F6D5CA; }
+
+/* home: activities 2/3, progress 1/3 */
+.g-home { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 32px; align-items: start; margin-top: 8px; }
+.g-home-main > .g-card:first-child { margin-top: 0; }
+.g-home-h { font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 600; font-size: 1.3rem; margin: 8px 0 14px; }
+.g-home-main .g-home-h ~ .g-home-h { margin-top: 32px; }
+.g-acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.g-actcard { font: inherit; text-align: left; padding: 0; border: 1px solid #E6D3D0; border-radius: 16px; background: #fff; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column; color: var(--ink); transition: box-shadow .15s, transform .15s; }
+.g-actcard:hover { box-shadow: 0 4px 16px rgba(137, 51, 29, .10); transform: translateY(-2px); }
+.g-actcard:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.g-actcard-top { flex: none; height: 120px; overflow: hidden; position: relative; display: grid; place-items: center; font-size: 3rem; background: color-mix(in srgb, var(--pc) 16%, #fff); }
+.g-actcard-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.g-actcard-body { position: relative; padding: 14px 56px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+.g-actcard-body b { font-size: 1.08rem; line-height: 1.3; }
+.g-actcard-body .g-muted { font-size: .92rem; }
+.g-actcard-go { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; background: var(--pc); }
+.g-home-side { position: sticky; top: 84px; }
+.g-side-card { background: #fff; border: 1px solid #E6D3D0; border-radius: 16px; padding: 18px 18px 20px; }
+.g-side-head { all: unset; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; width: 100%; margin-bottom: 8px; }
+.g-side-head h2 { margin: 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 600; font-size: 1.2rem; }
+.g-side-more { color: #3B6754; font-weight: 700; font-size: .95rem; }
+.g-side-head:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.g-side-dims { list-style: none; margin: 0; padding: 0; }
+.g-side-dim { display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-radius: 10px; color: inherit; text-decoration: none; }
+.g-side-dim:hover { background: color-mix(in srgb, var(--pc) 7%, #fff); }
+.g-side-dim .g-dim-ic { width: 32px; height: 32px; }
+.g-side-dim .g-dim-ic::after { inset: 11px; }
+.g-side-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.g-side-txt b { font-size: .95rem; line-height: 1.25; }
+.g-side-txt .g-dim-bar { max-width: none; }
+.g-side-pct { flex: none; min-width: 38px; text-align: right; font-weight: 700; font-size: .9rem; color: var(--pc); }
+.g-side-note { margin: 12px 0 10px; font-size: .92rem; }
+@media (max-width: 900px) {
+  .g-home { grid-template-columns: 1fr; }
+  .g-home-side { position: static; }
+}
+@media (max-width: 520px) { .g-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .g-actcard-top { height: 90px; } }
+.g-home-lead { margin: 0 0 4px; }
+.g-home-main .g-home-h { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+.g-home-main .g-home-h::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
+.g-acts-btn { background: #E4EFE9; color: #3B6754; }
+.g-acts-btn:hover, .g-acts-btn.on { background: #D2E6DB; }
+#tab-activities .g-home-h:first-child { margin-top: 4px; }
+#tab-activities .g-home-h { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+#tab-activities .g-home-h::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
+.g-actcard-soon { cursor: default; }
+.g-actcard-soon:hover { transform: none; box-shadow: none; }
+/* room under the Progress page so the fixed footer never covers the last pillar */
+#tab-progress:has(.g-prog-foot) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+/* Progress page restyle: warm page, Strengths map card, pillar rows as cards */
+body:has(#grown.g-full #tab-progress:not([hidden])) { background: #FBF9F6; }
+.g-prog-chart { background: #fff; border: 1px solid #E2C9C3; border-radius: 20px; padding: 26px 26px 30px; }
+.g-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.g-map-head h2 { margin: 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 500; font-size: 1.5rem; line-height: 1.3; color: #1B1C1A; }
+.g-map-head p { margin: 4px 0 0; color: #6B4F48; font-size: 1.05rem; }
+.g-map-pill { flex: none; background: #F3F0EC; color: #4A3833; font-weight: 700; border-radius: 999px; padding: 8px 18px; font-size: 1rem; margin-top: 8px; }
+.g-prog-chart svg.spider { margin: 8px 0 0; }
+.g-prog-chart .sp-ring { fill: #8B6B63; font-family: var(--font-en); }
+.g-map-empty { background: #F3F0EC; border-radius: 14px; padding: 14px 20px; text-align: center; color: #6B4F48; margin: 0; font-size: 1.05rem; line-height: 1.6; }
+.g-prog-chart .g-legend { border-top: 1px solid #E2C9C3; margin-top: 26px; padding-top: 22px; gap: 18px 16px; font-size: .9rem; color: #1B1C1A; }
+.g-prog-chart .g-legend li { gap: 10px; }
+.g-prog-chart .g-legend .g-dot { flex: none; width: 13px; height: 13px; }
+.g-legend-name { min-width: 0; white-space: nowrap; overflow: hidden; }
+.g-prog-grid { gap: 32px; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
+.g-prog-grid .g-dims { display: flex; flex-direction: column; gap: 12px; }
+.g-prog-grid .g-dim { background: #fff; border: 1px solid #E6D3D0; border-radius: 16px; overflow: hidden; }
+.g-prog-grid .g-dim summary { border-bottom: 0; padding: 16px 18px; min-height: 0; }
+.g-prog-grid .g-dim .g-dim-ic { width: 14px; height: 14px; border-radius: 50%; background: var(--pc); }
+.g-prog-grid .g-dim .g-dim-ic::after { display: none; }
+.g-prog-grid .g-dim-name b { font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 500; font-size: 1.12rem; }
+.g-prog-grid .g-dim summary b::after { content: " \2304"; color: #56423D; font-size: .9em; }
+.g-prog-grid .g-dim[open] summary b::after { content: " \2303"; }
+.g-prog-grid .g-dim-bar { max-width: 300px; height: 6px; background: #EDE7E2; }
+.g-prog-grid .g-dim summary > .g-muted { font-weight: 700; color: #56423D; }
+.g-prog-grid .g-dim .g-skills { padding: 0 18px 14px 50px; margin: 0; }
+@media (max-width: 860px) { .g-prog-grid { grid-template-columns: 1fr; } }
+
+/* Progress page header: back button, left-aligned title + subtitle, gear only, on the warm background */
+.g-back { background: #F3F0EC; color: #4A3833; }
+.g-on-progress .g-topbar { background: #FBF9F6; border-bottom: 0; position: static; }
+.g-on-progress .g-topbar-in { justify-content: flex-start; padding-top: 22px; padding-bottom: 10px; }
+.g-on-progress .g-brand, .g-on-progress #gKid, .g-on-progress #gActs { display: none; }
+.g-on-progress .g-top-actions { margin-left: auto; }
+.g-on-progress #gSettings { background: #F3F0EC; color: #4A3833; }
+.g-on-progress .g-top-title { position: static; transform: none; text-align: left; pointer-events: auto; white-space: normal; }
+.g-on-progress .g-top-title h1 { font-size: 1.75rem; font-weight: 600; color: #1B1C1A; line-height: 1.15; }
+.g-on-progress .g-top-title p { font-size: 1rem; color: #56423D; margin-top: 6px; }
+.g-on-progress .g-back, .g-on-progress #gSettings { width: 48px; height: 48px; }
+.g-actcard-soon .g-actcard-top { height: auto; aspect-ratio: 4 / 3; }
+.g-actcard-soon .g-actcard-top.pic { background: #fff; }

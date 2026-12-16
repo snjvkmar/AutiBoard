@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- 5 Wooden Blocks in a row -->
+  <rect x="66" y="164" width="38" height="38" rx="6" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+  <rect x="120" y="164" width="38" height="38" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  <rect x="174" y="164" width="38" height="38" rx="6" fill="#E3B26F" stroke="#965E49" stroke-width="2"/>
+  <rect x="228" y="164" width="38" height="38" rx="6" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+  <rect x="282" y="164" width="38" height="38" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+
+  <!-- Count Numbers above each block -->
+  <text x="85" y="150" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#3B6754">1</text>
+  <text x="139" y="150" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#3B6754">2</text>
+  <text x="193" y="150" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#3B6754">3</text>
+  <text x="247" y="150" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#DFD3C6">4</text>
+  <text x="301" y="150" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#DFD3C6">5</text>
+
+  <!-- Pointing hand touching block #3 -->
+  <g>
+    <path d="M193 66 L193 118" stroke="#F0CBB5" stroke-width="14" stroke-linecap="round"/>
+    <path d="M193 66 L193 118" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="193" cy="122" r="7" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <circle cx="193" cy="122" r="14" stroke="#C88972" stroke-width="2" stroke-dasharray="3 3"/>
+  </g>
+</svg>

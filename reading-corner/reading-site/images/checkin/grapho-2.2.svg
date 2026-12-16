@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Lined Paper -->
+  <rect x="54" y="54" width="292" height="176" rx="12" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2.5"/>
+  <!-- Top, Midline (dashed), and Baseline -->
+  <line x1="74" y1="100" x2="326" y2="100" stroke="#DCE6EB" stroke-width="2"/>
+  <line x1="74" y1="125" x2="326" y2="125" stroke="#DCE6EB" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="74" y1="150" x2="326" y2="150" stroke="#6D8A76" stroke-width="2.5"/>
+
+  <line x1="74" y1="186" x2="326" y2="186" stroke="#DCE6EB" stroke-width="2"/>
+  <line x1="74" y1="210" x2="326" y2="210" stroke="#6D8A76" stroke-width="2.5"/>
+
+  <!-- Words sitting neatly on baseline -->
+  <text x="200" y="146" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#3B6754">cat   dog</text>
+</svg>

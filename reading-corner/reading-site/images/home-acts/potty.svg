@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Calm bathroom background -->
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="208" width="400" height="92" fill="#EFE6DC"/>
+  <line x1="0" y1="208" x2="400" y2="208" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Wall star chart -->
+  <rect x="242" y="42" width="102" height="72" rx="8" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1.5"/>
+  <rect x="256" y="54" width="48" height="7" rx="3.5" fill="#89726C"/>
+  <!-- 3 cheerful stars -->
+  <polygon points="266,76 269,83 276,84 271,89 272,96 266,92 260,96 261,89 256,84 263,83" fill="#D48A29"/>
+  <polygon points="293,76 296,83 303,84 298,89 299,96 293,92 287,96 288,89 283,84 290,83" fill="#D48A29"/>
+  <polygon points="320,76 323,83 330,84 325,89 326,96 320,92 314,96 315,89 310,84 317,83" fill="#EAE8E5" stroke="#DCC0BA" stroke-width="1"/>
+
+  <!-- Child-friendly potty chair on left -->
+  <rect x="86" y="138" width="66" height="58" rx="12" fill="#FFFFFF" stroke="#9BBAC7" stroke-width="2"/>
+  <rect x="92" y="182" width="54" height="36" rx="10" fill="#BDEDD5" stroke="#6D8A76" stroke-width="1.5"/>
+  <ellipse cx="119" cy="182" rx="26" ry="7" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5"/>
+
+  <!-- Step stool in center -->
+  <path d="M174 222 L236 222 L242 246 L168 246 Z" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+  <rect x="178" y="214" width="54" height="8" rx="4" fill="#D47A5E"/>
+
+  <!-- Handwashing sink & soap pump on right -->
+  <rect x="282" y="162" width="22" height="56" rx="4" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1.5"/>
+  <path d="M254 142 L332 142 C332 162, 316 172, 293 172 C270 172, 254 162, 254 142 Z" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="2"/>
+  <path d="M293 122 L293 136" stroke="#89726C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M293 122 Q284 122 284 130" stroke="#89726C" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Soap bottle -->
+  <rect x="310" y="120" width="16" height="22" rx="4" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+  <line x1="318" y1="114" x2="318" y2="120" stroke="#6D8A76" stroke-width="2.5"/>
+  <line x1="314" y1="114" x2="322" y2="114" stroke="#6D8A76" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

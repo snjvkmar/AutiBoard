@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="200" width="400" height="100" fill="#EFE6DC"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Open picture book on tabletop -->
+  <rect x="64" y="76" width="272" height="164" rx="14" fill="#FFFFFF" stroke="#C7B2A3" stroke-width="2"/>
+  <line x1="200" y1="86" x2="200" y2="230" stroke="#E5DAD0" stroke-width="2"/>
+
+  <!-- Friendly Lion picture on right page -->
+  <circle cx="268" cy="154" r="30" fill="#D47A5E"/>
+  <circle cx="268" cy="154" r="20" fill="#E6C59E"/>
+  <circle cx="261" cy="151" r="2" fill="#4E382E"/>
+  <circle cx="275" cy="151" r="2" fill="#4E382E"/>
+  <polygon points="268,155 265,159 271,159" fill="#965E49"/>
+
+  <!-- Text lines on left page -->
+  <line x1="92" y1="120" x2="172" y2="120" stroke="#DFD3C6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="92" y1="138" x2="160" y2="138" stroke="#DFD3C6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="92" y1="156" x2="168" y2="156" stroke="#DFD3C6" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Speech bubble: "Lion!" -->
+  <rect x="234" y="34" width="68" height="32" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="268" y="55" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Lion!</text>
+
+  <!-- Child's finger pointing to the lion picture -->
+  <path d="M294 264 L274 188" stroke="#F0CBB5" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="273" cy="184" r="7" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+</svg>

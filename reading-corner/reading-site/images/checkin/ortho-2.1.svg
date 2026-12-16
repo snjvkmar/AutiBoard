@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Picture Card of a Dog -->
+  <g>
+    <rect x="54" y="84" width="96" height="96" rx="10" fill="#FFFFFF" stroke="#965E49" stroke-width="2.5"/>
+    <ellipse cx="102" cy="140" rx="22" ry="13" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+    <circle cx="120" cy="122" r="12" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+    <ellipse cx="114" cy="122" rx="3.5" ry="6" fill="#965E49"/>
+    <circle cx="124" cy="120" r="2" fill="#5A3E32"/>
+  </g>
+
+  <!-- Scrambled Tiles (Top): G O D -->
+  <rect x="184" y="64" width="46" height="46" rx="8" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+  <text x="207" y="95" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#965E49">G</text>
+
+  <rect x="240" y="64" width="46" height="46" rx="8" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+  <text x="263" y="95" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#965E49">O</text>
+
+  <rect x="296" y="64" width="46" height="46" rx="8" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+  <text x="319" y="95" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#965E49">D</text>
+
+  <!-- Arrow down -->
+  <path d="M263 116 L263 138" stroke="#6D8A76" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M258 133 L263 140 L268 133" stroke="#6D8A76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Unscrambled Tiles (Bottom): D O G -->
+  <rect x="184" y="146" width="46" height="46" rx="8" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <text x="207" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#3B6754">D</text>
+
+  <rect x="240" y="146" width="46" height="46" rx="8" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <text x="263" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#3B6754">O</text>
+
+  <rect x="296" y="146" width="46" height="46" rx="8" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <text x="319" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#3B6754">G</text>
+</svg>

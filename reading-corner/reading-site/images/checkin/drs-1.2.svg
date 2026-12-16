@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Child dressed neatly with shirt front facing forward -->
+  <g>
+    <rect x="178" y="196" width="14" height="36" rx="6" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="198" y="196" width="14" height="36" rx="6" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="185" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <ellipse cx="205" cy="234" rx="9" ry="5" fill="#C88972"/>
+
+    <!-- Front-facing Pullover Shirt with pocket/star -->
+    <rect x="170" y="144" width="52" height="56" rx="14" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+    <!-- Shirt front pocket / star cue -->
+    <polygon points="196,158 199,165 206,165 200,170 202,177 196,173 190,177 192,170 186,165 193,165" fill="#FAF8F5"/>
+
+    <!-- Arms putting sleeves down -->
+    <path d="M170 154 L152 178" stroke="#C88972" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="150" cy="180" r="5.5" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M222 154 L240 178" stroke="#C88972" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="242" cy="180" r="5.5" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+
+    <circle cx="196" cy="116" r="22" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M174 114 C174 92 218 92 218 114 C210 102 182 102 174 114 Z" fill="#B88E68"/>
+    <circle cx="189" cy="116" r="2.2" fill="#5A3E32"/>
+    <circle cx="203" cy="116" r="2.2" fill="#5A3E32"/>
+    <path d="M190 125 Q196 131 202 125" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtle Checkmark -->
+  <circle cx="272" cy="96" r="16" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  <path d="M265 96 L270 101 L280 91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

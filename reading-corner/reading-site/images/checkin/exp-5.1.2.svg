@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M64 220 L336 220 L364 276 L36 276 Z" fill="#C88972"/>
+
+  <!-- Speech bubble: "Help" -->
+  <rect x="120" y="76" width="64" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="134,110 126,120 142,110" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="152" y="98" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Help</text>
+
+  <!-- Child holding closed jar toward adult -->
+  <g>
+    <rect x="106" y="196" width="11" height="42" rx="5" fill="#F0CBB5"/>
+    <rect x="124" y="196" width="11" height="42" rx="5" fill="#E3B9A0"/>
+    <path d="M102 150 C98 168, 100 190, 106 198 L136 198 C140 184, 138 162, 132 150 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <!-- Arms holding out closed jar -->
+    <path d="M132 162 L166 164" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <!-- Closed jar -->
+    <rect x="168" y="150" width="24" height="28" rx="5" fill="#FFFFFF" stroke="#8FA695" stroke-width="2"/>
+    <rect x="166" y="144" width="28" height="7" rx="3" fill="#D47A5E"/>
+    <circle cx="118" cy="128" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M104 124 C106 110, 124 108, 132 118 C134 124, 132 130, 128 130 C122 120, 112 120, 104 124 Z" fill="#B88E68"/>
+    <circle cx="124" cy="127" r="1.5" fill="#4E382E"/>
+    <path d="M121 134 Q124 136 127 134" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Adult reaching out to help open the jar -->
+  <g>
+    <path d="M266 184 L256 236 L268 238 L280 186 Z" fill="#8F9E8F" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M280 184 L294 234 L306 230 L290 182 Z" fill="#7D8E7D" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M262 126 C260 152, 262 180, 266 188 L296 186 C298 162, 296 138, 286 124 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M264 142 L208 158" stroke="#B87B64" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="204" cy="159" r="4.5" fill="#F0CBB5"/>
+    <circle cx="276" cy="104" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M260 102 C262 84, 280 82, 292 92 C298 98, 296 106, 292 108 C286 98, 272 96, 260 102 Z" fill="#7A5A4A"/>
+    <circle cx="269" cy="103" r="1.6" fill="#4E382E"/>
+    <path d="M266 110 Q270 113 273 110" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

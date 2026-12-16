@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Letter tiles on table (A, B, C) -->
+  <rect x="192" y="176" width="44" height="44" rx="8" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+  <text x="214" y="206" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#965E49">A</text>
+
+  <rect x="246" y="176" width="44" height="44" rx="8" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <text x="268" y="206" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#3B6754">B</text>
+
+  <rect x="300" y="176" width="44" height="44" rx="8" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+  <text x="322" y="206" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#965E49">C</text>
+
+  <!-- Adult saying "Ball!" -->
+  <g>
+    <rect x="52" y="28" width="114" height="40" rx="20" fill="#FFFFFF" stroke="#965E49" stroke-width="2"/>
+    <text x="109" y="53" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#965E49">"B-b-ball"</text>
+  </g>
+
+  <!-- Child pointing to B -->
+  <g>
+    <rect x="96" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="116" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="103" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <ellipse cx="123" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <rect x="90" y="148" width="46" height="54" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+    <rect x="92" y="164" width="42" height="38" rx="10" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <path d="M134 158 L256 184" stroke="#F0CBB5" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="258" cy="184" r="5" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <circle cx="113" cy="122" r="22" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M91 120 C91 98 135 98 135 120 C127 108 99 108 91 120 Z" fill="#B88E68"/>
+    <circle cx="116" cy="122" r="2.2" fill="#5A3E32"/>
+    <circle cx="127" cy="122" r="2.2" fill="#5A3E32"/>
+    <path d="M114 131 Q120 135 126 131" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

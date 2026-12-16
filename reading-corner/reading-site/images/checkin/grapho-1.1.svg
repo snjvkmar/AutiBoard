@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Paper Sheet on Desk -->
+  <rect x="64" y="138" width="272" height="98" rx="10" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+  <!-- Drawn smooth line -->
+  <path d="M100 198 Q140 176 184 196" stroke="#6D8A76" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Pencil held in neat tripod grip -->
+  <g>
+    <!-- Hand / Forearm -->
+    <path d="M276 74 L216 140" stroke="#F0CBB5" stroke-width="26" stroke-linecap="round"/>
+    <!-- Pencil Shaft -->
+    <path d="M254 58 L194 176" stroke="#E3B26F" stroke-width="14" stroke-linecap="round"/>
+    <path d="M194 176 L184 196 L204 182 Z" fill="#D5B293" stroke="#965E49" stroke-width="1.5"/>
+    <circle cx="184" cy="196" r="2.5" fill="#5A3E32"/>
+    <!-- Eraser end -->
+    <rect x="247" y="48" width="14" height="14" rx="3" transform="rotate(27 254 55)" fill="#C88972" stroke="#965E49" stroke-width="1.5"/>
+    <!-- Thumb & Index Finger pinching near tip -->
+    <ellipse cx="204" cy="156" rx="14" ry="8" transform="rotate(-25 204 156)" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <ellipse cx="220" cy="144" rx="15" ry="8" transform="rotate(35 220 144)" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+  </g>
+</svg>

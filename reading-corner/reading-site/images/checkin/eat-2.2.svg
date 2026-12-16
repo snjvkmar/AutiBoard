@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Table -->
+  <rect x="64" y="182" width="272" height="14" rx="5" fill="#D5B293" stroke="#965E49" stroke-width="2"/>
+  <rect x="82" y="196" width="12" height="38" rx="3" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+  <rect x="306" y="196" width="12" height="38" rx="3" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+
+  <!-- Snack Container / Yogurt Cup -->
+  <path d="M158 134 L242 134 L232 182 L168 182 Z" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <!-- Peel-off Lid being opened -->
+  <path d="M154 134 L246 112" stroke="#C88972" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Two hands opening container -->
+  <path d="M116 164 L158 154" stroke="#F0CBB5" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="160" cy="154" r="6" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+
+  <path d="M286 92 L248 112" stroke="#F0CBB5" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="246" cy="112" r="6" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+</svg>

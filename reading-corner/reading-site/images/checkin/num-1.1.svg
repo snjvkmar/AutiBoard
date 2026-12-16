@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Sequential Number Cards 1, 2, 3, 4, ? -->
+  <rect x="44" y="138" width="52" height="52" rx="10" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="70" y="172" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#3B6754">1</text>
+
+  <rect x="108" y="138" width="52" height="52" rx="10" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="134" y="172" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#3B6754">2</text>
+
+  <rect x="172" y="138" width="52" height="52" rx="10" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="198" y="172" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#3B6754">3</text>
+
+  <rect x="236" y="138" width="52" height="52" rx="10" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="262" y="172" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#3B6754">4</text>
+
+  <rect x="300" y="138" width="52" height="52" rx="10" fill="#8FA695" opacity="0.25" stroke="#6D8A76" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="326" y="172" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#3B6754">5</text>
+
+  <!-- Sequence arrows -->
+  <path d="M98 164 L106 164 M162 164 L170 164 M226 164 L234 164 M290 164 L298 164" stroke="#C88972" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Speech Bubble -->
+  <rect x="128" y="42" width="144" height="44" rx="22" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="200" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#3B6754">"1, 2, 3, 4, 5!"</text>
+</svg>

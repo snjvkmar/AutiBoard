@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Adult on left -->
+  <g>
+    <rect x="66" y="182" width="18" height="46" rx="8" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="90" y="182" width="18" height="46" rx="8" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="75" cy="230" rx="11" ry="6" fill="#7A5A4A"/>
+    <ellipse cx="99" cy="230" rx="11" ry="6" fill="#7A5A4A"/>
+    <rect x="58" y="124" width="58" height="64" rx="18" fill="#B87B64" stroke="#965E49" stroke-width="2"/>
+    <circle cx="87" cy="96" r="23" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M64 94 C64 74 110 74 110 94 C102 82 72 82 64 94 Z" fill="#7A5A4A"/>
+    <circle cx="82" cy="96" r="2.2" fill="#5A3E32"/>
+    <circle cx="96" cy="96" r="2.2" fill="#5A3E32"/>
+    <path d="M83 105 Q89 110 95 105" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Child on right -->
+  <g>
+    <rect x="288" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="308" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="295" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <ellipse cx="315" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <rect x="282" y="148" width="46" height="54" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+    <rect x="284" y="164" width="42" height="38" rx="10" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <circle cx="305" cy="122" r="21" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M284 120 C284 98 326 98 326 120 C318 108 292 108 284 120 Z" fill="#B88E68"/>
+    <circle cx="298" cy="122" r="2.2" fill="#5A3E32"/>
+    <circle cx="312" cy="122" r="2.2" fill="#5A3E32"/>
+    <path d="M299 131 Q305 136 311 131" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Stacked multi-turn conversation bubbles -->
+  <!-- Turn 1 (Adult) -->
+  <rect x="128" y="24" width="116" height="32" rx="16" fill="#FFFFFF" stroke="#965E49" stroke-width="2"/>
+  <text x="186" y="45" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#965E49">"I like pizza"</text>
+
+  <!-- Turn 2 (Child) -->
+  <rect x="166" y="64" width="106" height="32" rx="16" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="219" y="85" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#3B6754">"Me too!"</text>
+
+  <!-- Turn 3 (Adult) -->
+  <rect x="128" y="104" width="112" height="32" rx="16" fill="#FFFFFF" stroke="#965E49" stroke-width="2"/>
+  <text x="184" y="125" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#965E49">"What kind?"</text>
+
+  <!-- Turn 4 (Child) -->
+  <rect x="172" y="144" width="100" height="32" rx="16" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="222" y="165" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#3B6754">"Cheese!"</text>
+</svg>

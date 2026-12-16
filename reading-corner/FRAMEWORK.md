@@ -1,4 +1,4 @@
-# AutiBoard skills framework (v2.7.0-skillmapper)
+# AutiBoard skills framework (v2.13.0-skillmapper)
 
 Generated from `reading-site/data/framework.json` by `tools/framework_doc.py`. Edit the JSON, not this file.
 
@@ -6,7 +6,7 @@ AutiBoard's own framework for parents and caregivers to note how a child is doin
 
 > Spørsmålene er fra Skill Mapper-foreldreskjemaet. Norsk oversettelse mangler ennå; teksten vises på engelsk.
 
-10 dimensions, 38 skills, 67 questions. A check-in is suggested every 8 weeks.
+10 dimensions, 38 skills, 152 questions. A check-in is suggested every 8 weeks.
 
 ## Answer scale
 
@@ -809,19 +809,67 @@ Transitioning from basic needs to identifying the world and using voice independ
 
 Using communication to obtain desired items or activities
 
-**How does your child let you know what they want (food, toy, help)?**
+**When your child sees a favorite snack or toy they want, how do they ask for it?**
 
-- *Beginner:* Cries, pulls, or has a meltdown without clear signals.
-- *Learner:* Points, hands you a picture, or says a word when prompted.
-- *Expert:* Spontaneously asks using full words or short sentences ('I want juice').
+- *Beginner:* Reaches, grabs, cries, or pulls your hand toward it instead of asking.
+- *Learner:* Tries to ask when you model the word or give a small prompt ("Say cookie").
+- *Expert:* Clearly asks for it on their own using a word, sign, or picture card.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.functional-requesting.1</code></summary>
 
-How does your child let you know what they want (food, toy, help)?
+When your child sees a favorite snack or toy they want, how do they ask for it?
 
-- *Nybegynner:* Cries, pulls, or has a meltdown without clear signals.
-- *Lærer:* Points, hands you a picture, or says a word when prompted.
-- *Ekspert:* Spontaneously asks using full words or short sentences ('I want juice').
+- *Nybegynner:* Reaches, grabs, cries, or pulls your hand toward it instead of asking.
+- *Lærer:* Tries to ask when you model the word or give a small prompt ("Say cookie").
+- *Ekspert:* Clearly asks for it on their own using a word, sign, or picture card.
+
+</details>
+
+**When your child needs help—like opening a tight jar, reaching a high toy, or getting picked up—what do they do?**
+
+- *Beginner:* Gets frustrated, throws the item, or gives up without asking for help.
+- *Learner:* Hands you the item or looks at you, and uses the word or sign when reminded.
+- *Expert:* Uses a clear word, sign, or picture (like "Help," "Open," or "Up") on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.functional-requesting.2</code></summary>
+
+When your child needs help—like opening a tight jar, reaching a high toy, or getting picked up—what do they do?
+
+- *Nybegynner:* Gets frustrated, throws the item, or gives up without asking for help.
+- *Lærer:* Hands you the item or looks at you, and uses the word or sign when reminded.
+- *Ekspert:* Uses a clear word, sign, or picture (like "Help," "Open," or "Up") on their own.
+
+</details>
+
+**If something needed for an activity is missing (like getting a bowl of cereal without a spoon, or shoes without socks), does your child ask for it?**
+
+- *Beginner:* Stares at the bowl, eats with their hands, or walks away without asking for the missing item.
+- *Learner:* Looks around for the missing item and names it if you ask "What do you need?"
+- *Expert:* Notices what is missing and asks for it clearly on their own (e.g., "Spoon").
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.functional-requesting.3</code></summary>
+
+If something needed for an activity is missing (like getting a bowl of cereal without a spoon, or shoes without socks), does your child ask for it?
+
+- *Nybegynner:* Stares at the bowl, eats with their hands, or walks away without asking for the missing item.
+- *Lærer:* Looks around for the missing item and names it if you ask "What do you need?"
+- *Ekspert:* Notices what is missing and asks for it clearly on their own (e.g., "Spoon").
+
+</details>
+
+**When your child wants you to do something fun with them—like pushing them on a swing, tickling, or watching them jump—how do they let you know?**
+
+- *Beginner:* Doesn't ask for playful actions or your attention yet.
+- *Learner:* Pulls you over or starts the motion, and uses a word when prompted.
+- *Expert:* Uses words, signs, or clear phrases (like "Push me" or "Watch!") on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.functional-requesting.4</code></summary>
+
+When your child wants you to do something fun with them—like pushing them on a swing, tickling, or watching them jump—how do they let you know?
+
+- *Nybegynner:* Doesn't ask for playful actions or your attention yet.
+- *Lærer:* Pulls you over or starts the motion, and uses a word when prompted.
+- *Ekspert:* Uses words, signs, or clear phrases (like "Push me" or "Watch!") on their own.
 
 </details>
 
@@ -829,19 +877,67 @@ How does your child let you know what they want (food, toy, help)?
 
 Naming things in the world without wanting them
 
-**Does your child name things they see (a dog, a car, mum)?**
+**When your child sees everyday objects or toys around the house, do they name them just to share (not because they want them)?**
 
-- *Beginner:* Doesn't yet name things spontaneously.
-- *Learner:* Names objects when you ask 'What's that?'
-- *Expert:* Spontaneously labels things and tells you about them ('Look, big bus!').
+- *Beginner:* Doesn't name objects yet, even when asked.
+- *Learner:* Names familiar objects when you point and ask "What is that?"
+- *Expert:* Naturally names common objects (like "Ball," "Car," or "Tree") on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.environmental-identification.1</code></summary>
 
-Does your child name things they see (a dog, a car, mum)?
+When your child sees everyday objects or toys around the house, do they name them just to share (not because they want them)?
 
-- *Nybegynner:* Doesn't yet name things spontaneously.
-- *Lærer:* Names objects when you ask 'What's that?'
-- *Ekspert:* Spontaneously labels things and tells you about them ('Look, big bus!').
+- *Nybegynner:* Doesn't name objects yet, even when asked.
+- *Lærer:* Names familiar objects when you point and ask "What is that?"
+- *Ekspert:* Naturally names common objects (like "Ball," "Car," or "Tree") on their own.
+
+</details>
+
+**While looking at books, photos, or shows together, does your child point out and name pictures they see?**
+
+- *Beginner:* Looks at pictures or flips pages without naming what is shown.
+- *Learner:* Names pictures when you point to them and ask "Who's this?"
+- *Expert:* Spontaneously names animals, objects, or characters in pictures (e.g., "Look, a lion!").
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.environmental-identification.2</code></summary>
+
+While looking at books, photos, or shows together, does your child point out and name pictures they see?
+
+- *Nybegynner:* Looks at pictures or flips pages without naming what is shown.
+- *Lærer:* Names pictures when you point to them and ask "Who's this?"
+- *Ekspert:* Spontaneously names animals, objects, or characters in pictures (e.g., "Look, a lion!").
+
+</details>
+
+**Can your child name what someone else is doing—like saying "Jumping," "Eating," or "Daddy sleeping"?**
+
+- *Beginner:* Only names people or objects, not the actions they are doing.
+- *Learner:* Names 1 or 2 common actions when asked "What is he doing?"
+- *Expert:* Easily names everyday actions in real life or in pictures on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.environmental-identification.3</code></summary>
+
+Can your child name what someone else is doing—like saying "Jumping," "Eating," or "Daddy sleeping"?
+
+- *Nybegynner:* Only names people or objects, not the actions they are doing.
+- *Lærer:* Names 1 or 2 common actions when asked "What is he doing?"
+- *Ekspert:* Easily names everyday actions in real life or in pictures on their own.
+
+</details>
+
+**When family members, friends, or teachers walk in (or appear in photos), does your child say their names?**
+
+- *Beginner:* Doesn't call people by their names yet.
+- *Learner:* Names 1 or 2 closest family members (like Mama or Dada), especially when prompted.
+- *Expert:* Greets or names familiar people accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.environmental-identification.4</code></summary>
+
+When family members, friends, or teachers walk in (or appear in photos), does your child say their names?
+
+- *Nybegynner:* Doesn't call people by their names yet.
+- *Lærer:* Names 1 or 2 closest family members (like Mama or Dada), especially when prompted.
+- *Ekspert:* Greets or names familiar people accurately on their own.
 
 </details>
 
@@ -849,19 +945,51 @@ Does your child name things they see (a dog, a car, mum)?
 
 Using adjectives and descriptors to provide more detail
 
-**Can your child describe an object (its colour, size, or what it does)?**
+**Does your child add color or shape words when naming things—like saying "Red ball" or "Blue car"?**
 
-- *Beginner:* Doesn't yet describe — only names the object.
-- *Learner:* Adds one feature ('red ball', 'big dog') when prompted.
-- *Expert:* Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks').
+- *Beginner:* Uses single object names only (just "Ball") without describing colors or shapes.
+- *Learner:* Names colors or shapes if you ask "What color is it?" first.
+- *Expert:* Regularly combines color or shape words with object names on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.feature-property-description.1</code></summary>
 
-Can your child describe an object (its colour, size, or what it does)?
+Does your child add color or shape words when naming things—like saying "Red ball" or "Blue car"?
 
-- *Nybegynner:* Doesn't yet describe — only names the object.
-- *Lærer:* Adds one feature ('red ball', 'big dog') when prompted.
-- *Ekspert:* Gives multi-feature descriptions ('a soft, fluffy, brown dog that barks').
+- *Nybegynner:* Uses single object names only (just "Ball") without describing colors or shapes.
+- *Lærer:* Names colors or shapes if you ask "What color is it?" first.
+- *Ekspert:* Regularly combines color or shape words with object names on their own.
+
+</details>
+
+**Does your child use size or speed words—like big/little, tall/short, or fast/slow—when talking about things?**
+
+- *Beginner:* Doesn't use size or speed words yet.
+- *Learner:* Uses words like "big" or "fast" occasionally when copying you or answering a question.
+- *Expert:* Naturally uses size or speed words to describe toys, vehicles, or animals.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.feature-property-description.2</code></summary>
+
+Does your child use size or speed words—like big/little, tall/short, or fast/slow—when talking about things?
+
+- *Nybegynner:* Doesn't use size or speed words yet.
+- *Lærer:* Uses words like "big" or "fast" occasionally when copying you or answering a question.
+- *Ekspert:* Naturally uses size or speed words to describe toys, vehicles, or animals.
+
+</details>
+
+**Can your child say who something belongs to—like saying "My cup," "Mommy's shoes," or "Daddy's phone"?**
+
+- *Beginner:* Doesn't use words to show who things belong to yet.
+- *Learner:* Says "Mine!" for their own things, though naming other people's items is harder.
+- *Expert:* Clearly uses names or words like "my," "mine," or "yours" to show who owns things.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.feature-property-description.3</code></summary>
+
+Can your child say who something belongs to—like saying "My cup," "Mommy's shoes," or "Daddy's phone"?
+
+- *Nybegynner:* Doesn't use words to show who things belong to yet.
+- *Lærer:* Says "Mine!" for their own things, though naming other people's items is harder.
+- *Ekspert:* Clearly uses names or words like "my," "mine," or "yours" to show who owns things.
 
 </details>
 
@@ -869,19 +997,51 @@ Can your child describe an object (its colour, size, or what it does)?
 
 Sharing observations without a direct prompt
 
-**Does your child start conversations or tell you about their day on their own?**
+**When your child notices something loud, cold, yucky, or bright, do they comment on it out loud (like "Loud truck!" or "Cold water")?**
 
-- *Beginner:* Doesn't yet initiate — only responds when asked.
-- *Learner:* Shares short comments ('I went park').
-- *Expert:* Tells full stories or news without being asked.
+- *Beginner:* Reacts physically (covers ears, pulls away) without using words to describe it.
+- *Learner:* Comments on strong sensations (like loud noises or yummy food) every now and then.
+- *Expert:* Regularly shares short comments about sounds, smells, tastes, or textures on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.spontaneous-narrative-initiation.1</code></summary>
 
-Does your child start conversations or tell you about their day on their own?
+When your child notices something loud, cold, yucky, or bright, do they comment on it out loud (like "Loud truck!" or "Cold water")?
 
-- *Nybegynner:* Doesn't yet initiate — only responds when asked.
-- *Lærer:* Shares short comments ('I went park').
-- *Ekspert:* Tells full stories or news without being asked.
+- *Nybegynner:* Reacts physically (covers ears, pulls away) without using words to describe it.
+- *Lærer:* Comments on strong sensations (like loud noises or yummy food) every now and then.
+- *Ekspert:* Regularly shares short comments about sounds, smells, tastes, or textures on their own.
+
+</details>
+
+**Does your child tell you what they are doing or what just finished—like saying "I painting," "All gone," or "Fell down"?**
+
+- *Beginner:* Moves from one activity to the next without commenting on what happened.
+- *Learner:* Uses a few set phrases (like "All done" or "Uh-oh") when something finishes or drops.
+- *Expert:* Frequently shares quick updates about what they are doing or what just happened.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.spontaneous-narrative-initiation.2</code></summary>
+
+Does your child tell you what they are doing or what just finished—like saying "I painting," "All gone," or "Fell down"?
+
+- *Nybegynner:* Moves from one activity to the next without commenting on what happened.
+- *Lærer:* Uses a few set phrases (like "All done" or "Uh-oh") when something finishes or drops.
+- *Ekspert:* Frequently shares quick updates about what they are doing or what just happened.
+
+</details>
+
+**Does your child ever ask simple "What" or "Where" questions on their own—like "Where's Daddy?" or "What's that?"**
+
+- *Beginner:* Doesn't ask "What" or "Where" questions yet.
+- *Learner:* Occasionally asks "Where's [favorite item/person]?" when looking for something.
+- *Expert:* Asks "What" or "Where" questions naturally to find missing things or learn new words.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>expressive-outreach.spontaneous-narrative-initiation.3</code></summary>
+
+Does your child ever ask simple "What" or "Where" questions on their own—like "Where's Daddy?" or "What's that?"
+
+- *Nybegynner:* Doesn't ask "What" or "Where" questions yet.
+- *Lærer:* Occasionally asks "Where's [favorite item/person]?" when looking for something.
+- *Ekspert:* Asks "What" or "Where" questions naturally to find missing things or learn new words.
 
 </details>
 
@@ -895,19 +1055,51 @@ The transition from single-word labels to complex, grammatically correct sentenc
 
 Modifying base words to indicate number or time
 
-**Does your child use word endings correctly (plurals, -ing, -ed)?**
+**When talking about more than one thing, does your child add the "-s" or "-es" ending (like saying "two cars" or "three boxes" instead of "two car")?**
 
-- *Beginner:* Uses only single root words ('dog', 'run').
-- *Learner:* Uses some endings inconsistently ('runned', 'foots').
-- *Expert:* Uses plurals, past tense and -ing endings correctly most of the time.
+- *Beginner:* Always uses the single word (like "two ball" or "many shoe") without endings.
+- *Learner:* Adds "-s" sometimes on familiar words, though they still drop it often.
+- *Expert:* Consistently adds the right plural ending when talking about multiple items.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.morphological-inflections.1</code></summary>
 
-Does your child use word endings correctly (plurals, -ing, -ed)?
+When talking about more than one thing, does your child add the "-s" or "-es" ending (like saying "two cars" or "three boxes" instead of "two car")?
 
-- *Nybegynner:* Uses only single root words ('dog', 'run').
-- *Lærer:* Uses some endings inconsistently ('runned', 'foots').
-- *Ekspert:* Uses plurals, past tense and -ing endings correctly most of the time.
+- *Nybegynner:* Always uses the single word (like "two ball" or "many shoe") without endings.
+- *Lærer:* Adds "-s" sometimes on familiar words, though they still drop it often.
+- *Ekspert:* Consistently adds the right plural ending when talking about multiple items.
+
+</details>
+
+**When describing something happening right now, does your child use "-ing" endings (like saying "Running" or "He is eating" instead of "He eat")?**
+
+- *Beginner:* Only uses base action words (like "jump" or "eat") without "-ing."
+- *Learner:* Uses "-ing" on a few favorite action words, though they often use plain words.
+- *Expert:* Naturally uses "-ing" words to talk about actions happening in the moment.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.morphological-inflections.2</code></summary>
+
+When describing something happening right now, does your child use "-ing" endings (like saying "Running" or "He is eating" instead of "He eat")?
+
+- *Nybegynner:* Only uses base action words (like "jump" or "eat") without "-ing."
+- *Lærer:* Uses "-ing" on a few favorite action words, though they often use plain words.
+- *Ekspert:* Naturally uses "-ing" words to talk about actions happening in the moment.
+
+</details>
+
+**When talking about something that already happened, does your child use past-tense words (like "I jumped," "We went," or "I ate")?**
+
+- *Beginner:* Talks about past events using present words (like "Yesterday I eat") or doesn't talk about the past yet.
+- *Learner:* Tries to show past actions (sometimes saying "goed" or "eated"), or uses a few memorized past words.
+- *Expert:* Correctly uses both regular ("-ed") and common irregular past words (like "ate" or "went").
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.morphological-inflections.3</code></summary>
+
+When talking about something that already happened, does your child use past-tense words (like "I jumped," "We went," or "I ate")?
+
+- *Nybegynner:* Talks about past events using present words (like "Yesterday I eat") or doesn't talk about the past yet.
+- *Lærer:* Tries to show past actions (sometimes saying "goed" or "eated"), or uses a few memorized past words.
+- *Ekspert:* Correctly uses both regular ("-ed") and common irregular past words (like "ate" or "went").
 
 </details>
 
@@ -915,19 +1107,51 @@ Does your child use word endings correctly (plurals, -ing, -ed)?
 
 Increasing the length and variety of word combinations
 
-**How long are the sentences your child speaks?**
+**Instead of saying just one word for what they want or see, does your child use a starter phrase (like "I want juice" or "I see a dog")?**
 
-- *Beginner:* Mostly single words.
-- *Learner:* Two- to three-word phrases ('want juice', 'daddy go car').
-- *Expert:* Full sentences of 5+ words with proper grammar.
+- *Beginner:* Uses single words only (like "Juice" or "Dog") without starter phrases.
+- *Learner:* Uses one or two favorite starter phrases for preferred snacks or toys, though often falls back to single words.
+- *Expert:* Regularly uses starter phrases like "I want," "I see," or "Give me" with many different words.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.syntactic-complexity.1</code></summary>
 
-How long are the sentences your child speaks?
+Instead of saying just one word for what they want or see, does your child use a starter phrase (like "I want juice" or "I see a dog")?
 
-- *Nybegynner:* Mostly single words.
-- *Lærer:* Two- to three-word phrases ('want juice', 'daddy go car').
-- *Ekspert:* Full sentences of 5+ words with proper grammar.
+- *Nybegynner:* Uses single words only (like "Juice" or "Dog") without starter phrases.
+- *Lærer:* Uses one or two favorite starter phrases for preferred snacks or toys, though often falls back to single words.
+- *Ekspert:* Regularly uses starter phrases like "I want," "I see," or "Give me" with many different words.
+
+</details>
+
+**When your child uses describing words with an object name, do they put them in the right order (like "Big red ball" instead of "Ball red big")?**
+
+- *Beginner:* Uses single words only, or puts words in a jumbled order.
+- *Learner:* Combines two words (like "Blue car") most of the time, though longer descriptions get mixed up.
+- *Expert:* Naturally puts describing words before the object name in smooth, natural order.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.syntactic-complexity.2</code></summary>
+
+When your child uses describing words with an object name, do they put them in the right order (like "Big red ball" instead of "Ball red big")?
+
+- *Nybegynner:* Uses single words only, or puts words in a jumbled order.
+- *Lærer:* Combines two words (like "Blue car") most of the time, though longer descriptions get mixed up.
+- *Ekspert:* Naturally puts describing words before the object name in smooth, natural order.
+
+</details>
+
+**Does your child put together 3-word sentences that tell who is doing what to something (like "Mommy wash cup" or "Dog eat food")?**
+
+- *Beginner:* Speaks mostly in single words rather than putting actions and objects together.
+- *Learner:* Builds 2-word combos (like "Mommy wash" or "Wash cup"), occasionally stretching to 3 words.
+- *Expert:* Regularly builds clear 3-word sentences with a person, an action, and an object.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.syntactic-complexity.3</code></summary>
+
+Does your child put together 3-word sentences that tell who is doing what to something (like "Mommy wash cup" or "Dog eat food")?
+
+- *Nybegynner:* Speaks mostly in single words rather than putting actions and objects together.
+- *Lærer:* Builds 2-word combos (like "Mommy wash" or "Wash cup"), occasionally stretching to 3 words.
+- *Ekspert:* Regularly builds clear 3-word sentences with a person, an action, and an object.
 
 </details>
 
@@ -935,19 +1159,51 @@ How long are the sentences your child speaks?
 
 Using words that clarify relationships between people and things
 
-**Does your child use pronouns and prepositions correctly (I/you, on/under/in)?**
+**Does your child use words like I, you, he, she, or it correctly instead of always saying people's names?**
 
-- *Beginner:* Doesn't yet use pronouns or position words.
-- *Learner:* Uses them sometimes, often mixed up ('me go', 'in' for 'on').
-- *Expert:* Uses pronouns and position words correctly in conversation.
+- *Beginner:* Always uses names (like "Aarav want" instead of "I want") or doesn't use pronouns yet.
+- *Learner:* Uses "I" or "it" sometimes, though they still mix up "you/I" or refer to themselves by their own name.
+- *Expert:* Uses "I," "you," "he," "she," and "it" naturally and accurately in everyday talk.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.functional-grammar-referencing.1</code></summary>
 
-Does your child use pronouns and prepositions correctly (I/you, on/under/in)?
+Does your child use words like I, you, he, she, or it correctly instead of always saying people's names?
 
-- *Nybegynner:* Doesn't yet use pronouns or position words.
-- *Lærer:* Uses them sometimes, often mixed up ('me go', 'in' for 'on').
-- *Ekspert:* Uses pronouns and position words correctly in conversation.
+- *Nybegynner:* Always uses names (like "Aarav want" instead of "I want") or doesn't use pronouns yet.
+- *Lærer:* Uses "I" or "it" sometimes, though they still mix up "you/I" or refer to themselves by their own name.
+- *Ekspert:* Uses "I," "you," "he," "she," and "it" naturally and accurately in everyday talk.
+
+</details>
+
+**Does your child use location words like in, on, under, or next to inside sentences (like "Ball under table" or "Put it in the box")?**
+
+- *Beginner:* Leaves out location words (saying "Ball table") or points instead of using words.
+- *Learner:* Uses "in" or "on" sometimes, though trickier words like "under" or "behind" are left out.
+- *Expert:* Clearly uses several location words in sentences to explain where things are.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.functional-grammar-referencing.2</code></summary>
+
+Does your child use location words like in, on, under, or next to inside sentences (like "Ball under table" or "Put it in the box")?
+
+- *Nybegynner:* Leaves out location words (saying "Ball table") or points instead of using words.
+- *Lærer:* Uses "in" or "on" sometimes, though trickier words like "under" or "behind" are left out.
+- *Ekspert:* Clearly uses several location words in sentences to explain where things are.
+
+</details>
+
+**When your child doesn't want something or disagrees, do they use words like not or don't in a phrase (like "I don't want" or "Not mine") instead of just yelling "No"?**
+
+- *Beginner:* Only says "No" by itself, pushes things away, or cries to show they don't want something.
+- *Learner:* Uses simple 2-word refusals like "No juice" or "No go," though full phrases are rare.
+- *Expert:* Uses "no," "not," and "don't" smoothly inside sentences to refuse or correct something.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.functional-grammar-referencing.3</code></summary>
+
+When your child doesn't want something or disagrees, do they use words like not or don't in a phrase (like "I don't want" or "Not mine") instead of just yelling "No"?
+
+- *Nybegynner:* Only says "No" by itself, pushes things away, or cries to show they don't want something.
+- *Lærer:* Uses simple 2-word refusals like "No juice" or "No go," though full phrases are rare.
+- *Ekspert:* Uses "no," "not," and "don't" smoothly inside sentences to refuse or correct something.
 
 </details>
 
@@ -955,19 +1211,51 @@ Does your child use pronouns and prepositions correctly (I/you, on/under/in)?
 
 Using 'glue words' to link multiple ideas
 
-**Can your child use connecting words to explain (because, and, but, so)?**
+**Does your child use connecting words like and or then to link things together (like "I want juice and cookies" or "Eat first, then play")?**
 
-- *Beginner:* Doesn't yet connect ideas — speaks in single thoughts.
-- *Learner:* Uses 'and' to join two ideas.
-- *Expert:* Uses 'because', 'but', 'so' to explain reasons and choices.
+- *Beginner:* Speaks in single words or separate short phrases without connecting words.
+- *Learner:* Uses "and" occasionally when listing two favorite things, though usually pauses between short phrases.
+- *Expert:* Naturally uses "and" or "then" to list items or connect two actions in one thought.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.connective-explanatory-logic.1</code></summary>
 
-Can your child use connecting words to explain (because, and, but, so)?
+Does your child use connecting words like and or then to link things together (like "I want juice and cookies" or "Eat first, then play")?
 
-- *Nybegynner:* Doesn't yet connect ideas — speaks in single thoughts.
-- *Lærer:* Uses 'and' to join two ideas.
-- *Ekspert:* Uses 'because', 'but', 'so' to explain reasons and choices.
+- *Nybegynner:* Speaks in single words or separate short phrases without connecting words.
+- *Lærer:* Uses "and" occasionally when listing two favorite things, though usually pauses between short phrases.
+- *Ekspert:* Naturally uses "and" or "then" to list items or connect two actions in one thought.
+
+</details>
+
+**Does your child use because or so to explain why something happened or how they feel (like "I'm sad because it's raining")?**
+
+- *Beginner:* Doesn't explain reasons or use "because" or "so" yet.
+- *Learner:* Gives simple reasons when you ask "Why?", though they rarely use "because" on their own.
+- *Expert:* Regularly uses "because" or "so" to give clear reasons for feelings, rules, or events.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.connective-explanatory-logic.2</code></summary>
+
+Does your child use because or so to explain why something happened or how they feel (like "I'm sad because it's raining")?
+
+- *Nybegynner:* Doesn't explain reasons or use "because" or "so" yet.
+- *Lærer:* Gives simple reasons when you ask "Why?", though they rarely use "because" on their own.
+- *Ekspert:* Regularly uses "because" or "so" to give clear reasons for feelings, rules, or events.
+
+</details>
+
+**Does your child use comparing words ending in -er or -est—like bigger, faster, or the biggest—when comparing things?**
+
+- *Beginner:* Uses only basic words (like "big" or "fast") without comparing two or more things.
+- *Learner:* Uses one or two favorite comparing words (like "bigger") in familiar play, though sometimes gets the endings wrong.
+- *Expert:* Accurately uses words like "bigger," "smaller," "faster," or "biggest" to compare toys or people.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>structural-language.connective-explanatory-logic.3</code></summary>
+
+Does your child use comparing words ending in -er or -est—like bigger, faster, or the biggest—when comparing things?
+
+- *Nybegynner:* Uses only basic words (like "big" or "fast") without comparing two or more things.
+- *Lærer:* Uses one or two favorite comparing words (like "bigger") in familiar play, though sometimes gets the endings wrong.
+- *Ekspert:* Accurately uses words like "bigger," "smaller," "faster," or "biggest" to compare toys or people.
 
 </details>
 
@@ -981,19 +1269,67 @@ The ability to engage in back-and-forth exchanges, shared play, and the navigati
 
 Answering questions and completing verbal sequences without a visual model
 
-**Can your child take turns in a back-and-forth chat with you?**
+**When you start a familiar song or fun phrase and pause—like "Ready, set..." or "Twinkle, twinkle, little..."—does your child fill in the missing word?**
 
-- *Beginner:* Doesn't yet take turns — talks at others or stays silent.
-- *Learner:* Answers a question, but conversation stops there.
-- *Expert:* Has 3+ turn conversations and asks questions back.
+- *Beginner:* Listens quietly or keeps singing on their own without filling in your pause.
+- *Learner:* Fills in the last word of one or two favorite songs when you pause and look excited.
+- *Expert:* Happily fills in missing words in familiar songs, rhymes, and daily phrases on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.verbal-reciprocity.1</code></summary>
 
-Can your child take turns in a back-and-forth chat with you?
+When you start a familiar song or fun phrase and pause—like "Ready, set..." or "Twinkle, twinkle, little..."—does your child fill in the missing word?
 
-- *Nybegynner:* Doesn't yet take turns — talks at others or stays silent.
-- *Lærer:* Answers a question, but conversation stops there.
-- *Ekspert:* Has 3+ turn conversations and asks questions back.
+- *Nybegynner:* Listens quietly or keeps singing on their own without filling in your pause.
+- *Lærer:* Fills in the last word of one or two favorite songs when you pause and look excited.
+- *Ekspert:* Happily fills in missing words in familiar songs, rhymes, and daily phrases on their own.
+
+</details>
+
+**When you give a simple word clue without showing a picture—like "A cow says..." or "You sleep in a..."—can your child finish it?**
+
+- *Beginner:* Doesn't answer word clues unless they can see the object or picture right in front of them.
+- *Learner:* Answers a few very familiar clues (like animal sounds), though new clues need hints.
+- *Expert:* Easily answers simple fill-in clues about animal sounds, daily routines, and objects.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.verbal-reciprocity.2</code></summary>
+
+When you give a simple word clue without showing a picture—like "A cow says..." or "You sleep in a..."—can your child finish it?
+
+- *Nybegynner:* Doesn't answer word clues unless they can see the object or picture right in front of them.
+- *Lærer:* Answers a few very familiar clues (like animal sounds), though new clues need hints.
+- *Ekspert:* Easily answers simple fill-in clues about animal sounds, daily routines, and objects.
+
+</details>
+
+**When someone asks simple questions about your child—like "What is your name?" or "How old are you?"—how do they respond?**
+
+- *Beginner:* Stays quiet, repeats your question back, or walks away without answering.
+- *Learner:* Answers one familiar question (like their name) if you give a small prompt or starter sound.
+- *Expert:* Clearly answers basic questions about their name, age, or family members on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.verbal-reciprocity.3</code></summary>
+
+When someone asks simple questions about your child—like "What is your name?" or "How old are you?"—how do they respond?
+
+- *Nybegynner:* Stays quiet, repeats your question back, or walks away without answering.
+- *Lærer:* Answers one familiar question (like their name) if you give a small prompt or starter sound.
+- *Ekspert:* Clearly answers basic questions about their name, age, or family members on their own.
+
+</details>
+
+**Can your child keep a short back-and-forth chat going on the same topic for 2 or more turns (for example, You: "I like pizza." Child: "Me too." You: "What kind?" Child: "Cheese.")?**
+
+- *Beginner:* Doesn't respond to conversational comments or stay in back-and-forth chats yet.
+- *Learner:* Gives one short reply to your comment, then changes the subject or stops talking.
+- *Expert:* Stays on topic and goes back and forth for 2 or more turns naturally.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.verbal-reciprocity.4</code></summary>
+
+Can your child keep a short back-and-forth chat going on the same topic for 2 or more turns (for example, You: "I like pizza." Child: "Me too." You: "What kind?" Child: "Cheese.")?
+
+- *Nybegynner:* Doesn't respond to conversational comments or stay in back-and-forth chats yet.
+- *Lærer:* Gives one short reply to your comment, then changes the subject or stops talking.
+- *Ekspert:* Stays on topic and goes back and forth for 2 or more turns naturally.
 
 </details>
 
@@ -1001,19 +1337,67 @@ Can your child take turns in a back-and-forth chat with you?
 
 Engaging with materials and peers in a socially appropriate way
 
-**How does your child play with other children?**
+**When your child is playing with toys near another child, how do they do sharing the space?**
 
-- *Beginner:* Plays alone, even when others are nearby.
-- *Learner:* Plays next to others (parallel) and shares occasionally.
-- *Expert:* Joins cooperative pretend or rule-based games happily.
+- *Beginner:* Takes others' toys right away, pushes kids away, or leaves the area as soon as someone comes near.
+- *Learner:* Plays nearby for a few minutes, though they may grab a toy or need reminders to share space.
+- *Expert:* Plays calmly side-by-side near other kids without grabbing their toys or getting upset.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.collaborative-play-leisure.1</code></summary>
 
-How does your child play with other children?
+When your child is playing with toys near another child, how do they do sharing the space?
 
-- *Nybegynner:* Plays alone, even when others are nearby.
-- *Lærer:* Plays next to others (parallel) and shares occasionally.
-- *Ekspert:* Joins cooperative pretend or rule-based games happily.
+- *Nybegynner:* Takes others' toys right away, pushes kids away, or leaves the area as soon as someone comes near.
+- *Lærer:* Plays nearby for a few minutes, though they may grab a toy or need reminders to share space.
+- *Ekspert:* Plays calmly side-by-side near other kids without grabbing their toys or getting upset.
+
+</details>
+
+**When given a toy or activity they enjoy (like blocks, trains, or coloring), how long can your child play with it on their own?**
+
+- *Beginner:* Dumps, spins, or drops toys within seconds unless an adult sits and plays with them constantly.
+- *Learner:* Plays on their own for 2–3 minutes before wandering off or needing an adult to restart play.
+- *Expert:* Plays meaningfully with the toy for 5 minutes or more without needing an adult to guide them.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.collaborative-play-leisure.2</code></summary>
+
+When given a toy or activity they enjoy (like blocks, trains, or coloring), how long can your child play with it on their own?
+
+- *Nybegynner:* Dumps, spins, or drops toys within seconds unless an adult sits and plays with them constantly.
+- *Lærer:* Plays on their own for 2–3 minutes before wandering off or needing an adult to restart play.
+- *Ekspert:* Plays meaningfully with the toy for 5 minutes or more without needing an adult to guide them.
+
+</details>
+
+**How does your child do with simple back-and-forth play with another person—like rolling a ball, taking turns on a slide, or building one tower together?**
+
+- *Beginner:* Wants to control all the toys, refuses to take turns, or walks away when someone joins.
+- *Learner:* Takes a turn or two when an adult reminds them ("My turn, your turn"), though waiting is tough.
+- *Expert:* Happily takes turns and works together in simple shared games on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.collaborative-play-leisure.3</code></summary>
+
+How does your child do with simple back-and-forth play with another person—like rolling a ball, taking turns on a slide, or building one tower together?
+
+- *Nybegynner:* Wants to control all the toys, refuses to take turns, or walks away when someone joins.
+- *Lærer:* Takes a turn or two when an adult reminds them ("My turn, your turn"), though waiting is tough.
+- *Ekspert:* Happily takes turns and works together in simple shared games on their own.
+
+</details>
+
+**When playing simple group games with rules—like Hide and Seek, Tag, or Musical Chairs—can your child follow along?**
+
+- *Beginner:* Runs around without following the game's idea, or gets upset by game rules.
+- *Learner:* Joins in the fun and runs or hides, though they need reminders about the rules or taking turns.
+- *Expert:* Understands the basic game rules and plays along happily with other kids or family.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.collaborative-play-leisure.4</code></summary>
+
+When playing simple group games with rules—like Hide and Seek, Tag, or Musical Chairs—can your child follow along?
+
+- *Nybegynner:* Runs around without following the game's idea, or gets upset by game rules.
+- *Lærer:* Joins in the fun and runs or hides, though they need reminders about the rules or taking turns.
+- *Ekspert:* Understands the basic game rules and plays along happily with other kids or family.
 
 </details>
 
@@ -1021,19 +1405,51 @@ How does your child play with other children?
 
 Navigating the unwritten 'rules' of being with others
 
-**Does your child use greetings, manners and personal space?**
+**If you point across the room and say "Look at that!"—or when something surprising happens—does your child look where you point or glance back at you to share the moment?**
 
-- *Beginner:* Rarely greets or shows awareness of personal space.
-- *Learner:* Greets when reminded; learning 'please' and 'thank you'.
-- *Expert:* Uses greetings, manners and space appropriately on their own.
+- *Beginner:* Looks at your finger instead of what you're pointing at, or doesn't notice you pointing.
+- *Learner:* Looks where you point if it's close by, though they rarely look back at your face afterward.
+- *Expert:* Naturally follows your point and looks back at your face to check your reaction.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.social-pragmatics-awareness.1</code></summary>
 
-Does your child use greetings, manners and personal space?
+If you point across the room and say "Look at that!"—or when something surprising happens—does your child look where you point or glance back at you to share the moment?
 
-- *Nybegynner:* Rarely greets or shows awareness of personal space.
-- *Lærer:* Greets when reminded; learning 'please' and 'thank you'.
-- *Ekspert:* Uses greetings, manners and space appropriately on their own.
+- *Nybegynner:* Looks at your finger instead of what you're pointing at, or doesn't notice you pointing.
+- *Lærer:* Looks where you point if it's close by, though they rarely look back at your face afterward.
+- *Ekspert:* Naturally follows your point and looks back at your face to check your reaction.
+
+</details>
+
+**When around family, friends, or other kids, how well does your child respect personal space and use gentle hands?**
+
+- *Beginner:* Frequently grabs, pushes, hits, or crowds into others' space without noticing.
+- *Learner:* Mostly gentle, though they sometimes stand too close, lean on others, or play too rough when excited.
+- *Expert:* Keeps comfortable personal space and uses gentle hands consistently on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.social-pragmatics-awareness.2</code></summary>
+
+When around family, friends, or other kids, how well does your child respect personal space and use gentle hands?
+
+- *Nybegynner:* Frequently grabs, pushes, hits, or crowds into others' space without noticing.
+- *Lærer:* Mostly gentle, though they sometimes stand too close, lean on others, or play too rough when excited.
+- *Ekspert:* Keeps comfortable personal space and uses gentle hands consistently on their own.
+
+</details>
+
+**When someone arrives or leaves and says "Hi" or "Bye-bye," how does your child respond?**
+
+- *Beginner:* Ignores people coming and going without waving, looking, or saying anything.
+- *Learner:* Waves or says "Hi/Bye" when you remind them ("Say bye-bye!").
+- *Expert:* Waves, looks up, or says "Hi" and "Bye" naturally on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.social-pragmatics-awareness.3</code></summary>
+
+When someone arrives or leaves and says "Hi" or "Bye-bye," how does your child respond?
+
+- *Nybegynner:* Ignores people coming and going without waving, looking, or saying anything.
+- *Lærer:* Waves or says "Hi/Bye" when you remind them ("Say bye-bye!").
+- *Ekspert:* Waves, looks up, or says "Hi" and "Bye" naturally on their own.
 
 </details>
 
@@ -1041,19 +1457,51 @@ Does your child use greetings, manners and personal space?
 
 Recognizing the internal states of self and others
 
-**Can your child recognise how others feel (happy, sad, angry)?**
+**When someone is crying, laughing, or looking mad (in real life or in a picture book), can your child name how that person feels?**
 
-- *Beginner:* Doesn't yet notice others' feelings.
-- *Learner:* Names basic emotions in pictures (happy/sad).
-- *Expert:* Notices feelings in real life and tries to comfort or share.
+- *Beginner:* Doesn't connect facial expressions with feeling words yet.
+- *Learner:* Recognizes obvious happy or sad faces when asked, though trickier feelings are hard.
+- *Expert:* Accurately names basic feelings like happy, sad, mad, or scared in others.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.emotional-perspective-logic.1</code></summary>
 
-Can your child recognise how others feel (happy, sad, angry)?
+When someone is crying, laughing, or looking mad (in real life or in a picture book), can your child name how that person feels?
 
-- *Nybegynner:* Doesn't yet notice others' feelings.
-- *Lærer:* Names basic emotions in pictures (happy/sad).
-- *Ekspert:* Notices feelings in real life and tries to comfort or share.
+- *Nybegynner:* Doesn't connect facial expressions with feeling words yet.
+- *Lærer:* Recognizes obvious happy or sad faces when asked, though trickier feelings are hard.
+- *Ekspert:* Accurately names basic feelings like happy, sad, mad, or scared in others.
+
+</details>
+
+**If someone nearby gets hurt, cries, or looks upset, how does your child react?**
+
+- *Beginner:* Doesn't seem to notice when someone else is upset, or laughs/gets overwhelmed by the noise.
+- *Learner:* Pauses and looks concerned when someone cries, though they don't know what to do to help.
+- *Expert:* Notices right away and tries to comfort them—like offering a hug, a toy, or a tissue.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.emotional-perspective-logic.2</code></summary>
+
+If someone nearby gets hurt, cries, or looks upset, how does your child react?
+
+- *Nybegynner:* Doesn't seem to notice when someone else is upset, or laughs/gets overwhelmed by the noise.
+- *Lærer:* Pauses and looks concerned when someone cries, though they don't know what to do to help.
+- *Ekspert:* Notices right away and tries to comfort them—like offering a hug, a toy, or a tissue.
+
+</details>
+
+**When another child has a toy your child wants—or takes a toy from them—how does your child handle it?**
+
+- *Beginner:* Immediately grabs, pushes, screams, or hits when someone has what they want.
+- *Learner:* Tries to ask or wait when reminded by an adult, though their first instinct is still to pull the toy back.
+- *Expert:* Uses words or signals like "My turn," "Wait," or asks an adult for help instead of grabbing.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>social-intelligence.emotional-perspective-logic.3</code></summary>
+
+When another child has a toy your child wants—or takes a toy from them—how does your child handle it?
+
+- *Nybegynner:* Immediately grabs, pushes, screams, or hits when someone has what they want.
+- *Lærer:* Tries to ask or wait when reminded by an adult, though their first instinct is still to pull the toy back.
+- *Ekspert:* Uses words or signals like "My turn," "Wait," or asks an adult for help instead of grabbing.
 
 </details>
 
@@ -1067,19 +1515,51 @@ Navigating collective routines, responding to group-wide instructions, and trans
 
 Moving through the 'flow' of a school or home day with autonomy
 
-**How does your child handle changes in routine (leaving home, ending playtime)?**
+**When arriving home or at school, how well does your child do the usual check-in steps (like taking off shoes, hanging up their coat, or putting their bag away)?**
 
-- *Beginner:* Has strong meltdowns at any transition.
-- *Learner:* Transitions with a warning ('5 more minutes') or visual schedule.
-- *Expert:* Transitions smoothly, even with unexpected changes.
+- *Beginner:* Walks right past without putting things away, or needs hands-on help for every step.
+- *Learner:* Does one or two steps, though they need reminders or pointing to finish the rest.
+- *Expert:* Completes the arrival or departure steps in order on their own with little or no reminding.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.routine-mechanics-transitions.1</code></summary>
 
-How does your child handle changes in routine (leaving home, ending playtime)?
+When arriving home or at school, how well does your child do the usual check-in steps (like taking off shoes, hanging up their coat, or putting their bag away)?
 
-- *Nybegynner:* Has strong meltdowns at any transition.
-- *Lærer:* Transitions with a warning ('5 more minutes') or visual schedule.
-- *Ekspert:* Transitions smoothly, even with unexpected changes.
+- *Nybegynner:* Walks right past without putting things away, or needs hands-on help for every step.
+- *Lærer:* Does one or two steps, though they need reminders or pointing to finish the rest.
+- *Ekspert:* Completes the arrival or departure steps in order on their own with little or no reminding.
+
+</details>
+
+**When a timer goes off or you say it's time to stop a favorite activity (like screens or toys) and move to something else, how does your child react?**
+
+- *Beginner:* Refuses to stop, cries, throws things, or has a meltdown when asked to switch activities.
+- *Learner:* Transitions with a 1- or 2-minute warning or gentle reminder, though they may hesitate or sigh.
+- *Expert:* Stops the favorite activity calmly and moves to the next task without crying or arguing.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.routine-mechanics-transitions.2</code></summary>
+
+When a timer goes off or you say it's time to stop a favorite activity (like screens or toys) and move to something else, how does your child react?
+
+- *Nybegynner:* Refuses to stop, cries, throws things, or has a meltdown when asked to switch activities.
+- *Lærer:* Transitions with a 1- or 2-minute warning or gentle reminder, though they may hesitate or sigh.
+- *Ekspert:* Stops the favorite activity calmly and moves to the next task without crying or arguing.
+
+</details>
+
+**When walking from one room or place to another with family or a group (like moving from the classroom to lunch, or car to store), how well does your child stay with everyone?**
+
+- *Beginner:* Wanders off, bolts ahead, lags far behind, or needs hand-holding the whole way.
+- *Learner:* Stays with the group for short walks, though they need verbal reminders to keep up or stay close.
+- *Expert:* Walks calmly alongside the group or family without wandering off or needing to hold hands constantly.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.routine-mechanics-transitions.3</code></summary>
+
+When walking from one room or place to another with family or a group (like moving from the classroom to lunch, or car to store), how well does your child stay with everyone?
+
+- *Nybegynner:* Wanders off, bolts ahead, lags far behind, or needs hand-holding the whole way.
+- *Lærer:* Stays with the group for short walks, though they need verbal reminders to keep up or stay close.
+- *Ekspert:* Walks calmly alongside the group or family without wandering off or needing to hold hands constantly.
 
 </details>
 
@@ -1087,19 +1567,51 @@ How does your child handle changes in routine (leaving home, ending playtime)?
 
 Learning to listen when the teacher is talking to 'everyone,' not just 'me'
 
-**Does your child follow group instructions (e.g., 'Everyone stand up')?**
+**During group time—like circle time, story time, or family instructions—does your child look toward and pay attention to the person speaking?**
 
-- *Beginner:* Only responds when called by name 1-on-1.
-- *Learner:* Follows group instructions if a peer models it first.
-- *Expert:* Follows group instructions independently in class or family settings.
+- *Beginner:* Looks away, fidgets, or walks away without paying attention to the person leading the group.
+- *Learner:* Watches for a minute or two, though they easily get distracted and need reminders to look back.
+- *Expert:* Turns their body toward the speaker and pays attention throughout the story or group time.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.collective-instructional-response.1</code></summary>
 
-Does your child follow group instructions (e.g., 'Everyone stand up')?
+During group time—like circle time, story time, or family instructions—does your child look toward and pay attention to the person speaking?
 
-- *Nybegynner:* Only responds when called by name 1-on-1.
-- *Lærer:* Follows group instructions if a peer models it first.
-- *Ekspert:* Follows group instructions independently in class or family settings.
+- *Nybegynner:* Looks away, fidgets, or walks away without paying attention to the person leading the group.
+- *Lærer:* Watches for a minute or two, though they easily get distracted and need reminders to look back.
+- *Ekspert:* Turns their body toward the speaker and pays attention throughout the story or group time.
+
+</details>
+
+**When an adult gives a direction to the whole room—like "Everyone wash hands" or "Kids, grab your shoes"—does your child follow along without being called by name?**
+
+- *Beginner:* Doesn't respond unless an adult walks over and speaks directly to them one-on-one.
+- *Learner:* Sometimes follows group directions if they see others moving first, though often needs their own name called.
+- *Expert:* Understands the direction applies to them too and acts right away without a personal reminder.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.collective-instructional-response.2</code></summary>
+
+When an adult gives a direction to the whole room—like "Everyone wash hands" or "Kids, grab your shoes"—does your child follow along without being called by name?
+
+- *Nybegynner:* Doesn't respond unless an adult walks over and speaks directly to them one-on-one.
+- *Lærer:* Sometimes follows group directions if they see others moving first, though often needs their own name called.
+- *Ekspert:* Understands the direction applies to them too and acts right away without a personal reminder.
+
+</details>
+
+**When a teacher or adult asks a question for everyone to answer together—like "What day is today?" or "Ready, set...?"—does your child join in with the group?**
+
+- *Beginner:* Stays silent or talks off-topic instead of answering together with the group.
+- *Learner:* Joins in occasionally during very familiar songs or routines, though usually stays quiet.
+- *Expert:* Happily calls out the answer in unison with the other kids or family members.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.collective-instructional-response.3</code></summary>
+
+When a teacher or adult asks a question for everyone to answer together—like "What day is today?" or "Ready, set...?"—does your child join in with the group?
+
+- *Nybegynner:* Stays silent or talks off-topic instead of answering together with the group.
+- *Lærer:* Joins in occasionally during very familiar songs or routines, though usually stays quiet.
+- *Ekspert:* Happily calls out the answer in unison with the other kids or family members.
 
 </details>
 
@@ -1107,19 +1619,51 @@ Does your child follow group instructions (e.g., 'Everyone stand up')?
 
 Picking up skills by watching peers rather than direct 1-on-1 teaching
 
-**Does your child learn by watching other kids (e.g., a new game at the park)?**
+**When your child sees other kids start a routine—like lining up at the door or opening their lunchboxes—do they copy them right away without being told?**
 
-- *Beginner:* Doesn't yet learn from watching others.
-- *Learner:* Copies after seeing a peer do it several times.
-- *Expert:* Picks up new skills quickly just by watching peers.
+- *Beginner:* Doesn't watch or copy what other kids are doing around them.
+- *Learner:* Copies peers sometimes when the routine is super familiar, though they often wait for an adult cue.
+- *Expert:* Notices what peers are doing and copies the routine immediately on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.observational-group-learning.1</code></summary>
 
-Does your child learn by watching other kids (e.g., a new game at the park)?
+When your child sees other kids start a routine—like lining up at the door or opening their lunchboxes—do they copy them right away without being told?
 
-- *Nybegynner:* Doesn't yet learn from watching others.
-- *Lærer:* Copies after seeing a peer do it several times.
-- *Ekspert:* Picks up new skills quickly just by watching peers.
+- *Nybegynner:* Doesn't watch or copy what other kids are doing around them.
+- *Lærer:* Copies peers sometimes when the routine is super familiar, though they often wait for an adult cue.
+- *Ekspert:* Notices what peers are doing and copies the routine immediately on their own.
+
+</details>
+
+**If another child gets praised for following a rule (like sitting quietly or cleaning up), does your child notice and copy that good behavior too?**
+
+- *Beginner:* Doesn't connect seeing another child praised with what they should do themselves.
+- *Learner:* Occasionally notices when a sibling or peer is praised, though they still need direct reminders.
+- *Expert:* Picks up on what gets praised and quickly adjusts their own behavior to match.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.observational-group-learning.2</code></summary>
+
+If another child gets praised for following a rule (like sitting quietly or cleaning up), does your child notice and copy that good behavior too?
+
+- *Nybegynner:* Doesn't connect seeing another child praised with what they should do themselves.
+- *Lærer:* Occasionally notices when a sibling or peer is praised, though they still need direct reminders.
+- *Ekspert:* Picks up on what gets praised and quickly adjusts their own behavior to match.
+
+</details>
+
+**In a small group activity where each person has a job—like one child gluing, one coloring, or building a big fort together—can your child do their part?**
+
+- *Beginner:* Tries to take over all the materials, walks away, or can't share a group task yet.
+- *Learner:* Does their part for a minute or two if an adult helps organize who does what.
+- *Expert:* Understands their role, does their part, and waits for others to do theirs in a small group task.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.observational-group-learning.3</code></summary>
+
+In a small group activity where each person has a job—like one child gluing, one coloring, or building a big fort together—can your child do their part?
+
+- *Nybegynner:* Tries to take over all the materials, walks away, or can't share a group task yet.
+- *Lærer:* Does their part for a minute or two if an adult helps organize who does what.
+- *Ekspert:* Understands their role, does their part, and waits for others to do theirs in a small group task.
 
 </details>
 
@@ -1127,19 +1671,51 @@ Does your child learn by watching other kids (e.g., a new game at the park)?
 
 Ensuring a skill isn't 'stuck' in the therapy room
 
-**Does your child use skills learned at home in other places (school, park, family visits)?**
+**Can your child use skills they already know (like answering questions, following directions, or asking for things) with new people—such as a grandparent, babysitter, or substitute teacher?**
 
-- *Beginner:* Skills appear only in the place where they were taught.
-- *Learner:* Uses skills in 1–2 familiar new settings with help.
-- *Expert:* Uses skills flexibly across many people and places.
+- *Beginner:* Only responds or uses skills with one or two primary caregivers, shutting down with others.
+- *Learner:* Warms up after a while, though they hold back or need extra prompts with new people at first.
+- *Expert:* Uses their skills just as easily with new or less familiar adults as they do with parents.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.dynamic-skill-generalization.1</code></summary>
 
-Does your child use skills learned at home in other places (school, park, family visits)?
+Can your child use skills they already know (like answering questions, following directions, or asking for things) with new people—such as a grandparent, babysitter, or substitute teacher?
 
-- *Nybegynner:* Skills appear only in the place where they were taught.
-- *Lærer:* Uses skills in 1–2 familiar new settings with help.
-- *Ekspert:* Uses skills flexibly across many people and places.
+- *Nybegynner:* Only responds or uses skills with one or two primary caregivers, shutting down with others.
+- *Lærer:* Warms up after a while, though they hold back or need extra prompts with new people at first.
+- *Ekspert:* Uses their skills just as easily with new or less familiar adults as they do with parents.
+
+</details>
+
+**Does your child use skills they learned at home or therapy (like saying "Please," waiting, or asking for help) out in new places like a store, park, or restaurant?**
+
+- *Beginner:* Skills stay "stuck" in one familiar room and rarely show up in new places.
+- *Learner:* Uses familiar skills in calm places, though busy or new places make them forget without reminders.
+- *Expert:* Naturally uses their learned skills across new places and everyday community outings.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.dynamic-skill-generalization.2</code></summary>
+
+Does your child use skills they learned at home or therapy (like saying "Please," waiting, or asking for help) out in new places like a store, park, or restaurant?
+
+- *Nybegynner:* Skills stay "stuck" in one familiar room and rarely show up in new places.
+- *Lærer:* Uses familiar skills in calm places, though busy or new places make them forget without reminders.
+- *Ekspert:* Naturally uses their learned skills across new places and everyday community outings.
+
+</details>
+
+**Does your child recognize and use everyday things even when they look very different from what they have at home (for example, knowing a beanbag, stool, or park bench is still a "chair")?**
+
+- *Beginner:* Only recognizes or uses the exact familiar version from home or therapy.
+- *Learner:* Recognizes most variations, though unusual-looking versions (like a fancy sink or strange toilet) can confuse them.
+- *Expert:* Easily recognizes and uses objects across all kinds of shapes, colors, and styles.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>environmental-flow.dynamic-skill-generalization.3</code></summary>
+
+Does your child recognize and use everyday things even when they look very different from what they have at home (for example, knowing a beanbag, stool, or park bench is still a "chair")?
+
+- *Nybegynner:* Only recognizes or uses the exact familiar version from home or therapy.
+- *Lærer:* Recognizes most variations, though unusual-looking versions (like a fancy sink or strange toilet) can confuse them.
+- *Ekspert:* Easily recognizes and uses objects across all kinds of shapes, colors, and styles.
 
 </details>
 
@@ -1149,83 +1725,579 @@ Does your child use skills learned at home in other places (school, park, family
 
 Building blocks for reading, writing, and math
 
-### Literacy · `foundational-academics.literacy`
+### Early Literacy & Reading · `foundational-academics.literacy`
 
 Communication and reading fundamentals
 
-**Where is your child with letters and reading?**
+**When your child looks at a page with letters mixed with numbers, shapes, or scribbles, can they point out which ones are letters?**
 
-- *Beginner:* Doesn't yet recognise letters.
-- *Learner:* Knows some letter names and their sounds; reads a few sight words.
-- *Expert:* Reads simple sentences or short stories and understands them.
+- *Beginner:* Treats letters just like any other shape or scribble without telling them apart.
+- *Learner:* Picks out a few familiar letters (like the first letter of their name), though sometimes mixes up letters and numbers.
+- *Expert:* Easily tells letters apart from numbers, shapes, and drawings on their own.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.1</code></summary>
 
-Where is your child with letters and reading?
+When your child looks at a page with letters mixed with numbers, shapes, or scribbles, can they point out which ones are letters?
 
-- *Nybegynner:* Doesn't yet recognise letters.
-- *Lærer:* Knows some letter names and their sounds; reads a few sight words.
-- *Ekspert:* Reads simple sentences or short stories and understands them.
+- *Nybegynner:* Treats letters just like any other shape or scribble without telling them apart.
+- *Lærer:* Picks out a few familiar letters (like the first letter of their name), though sometimes mixes up letters and numbers.
+- *Ekspert:* Easily tells letters apart from numbers, shapes, and drawings on their own.
 
 </details>
 
-### Quantitative Reasoning · `foundational-academics.quantitative-reasoning`
+**Can your child match big (uppercase) letters with their small (lowercase) partners—like matching A to a or B to b?**
+
+- *Beginner:* Doesn't connect big and small letters as being the same letter yet.
+- *Learner:* Matches obvious pairs that look alike (like C/c or S/s), though different-looking ones (A/a, G/g) are tricky.
+- *Expert:* Matches most uppercase and lowercase letters accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.2</code></summary>
+
+Can your child match big (uppercase) letters with their small (lowercase) partners—like matching A to a or B to b?
+
+- *Nybegynner:* Doesn't connect big and small letters as being the same letter yet.
+- *Lærer:* Matches obvious pairs that look alike (like C/c or S/s), though different-looking ones (A/a, G/g) are tricky.
+- *Ekspert:* Matches most uppercase and lowercase letters accurately on their own.
+
+</details>
+
+**If you show alphabet letters out of order (not singing the ABC song), how many letters can your child name?**
+
+- *Beginner:* Names fewer than 5 letters, or only recites the ABC song without knowing individual letters.
+- *Learner:* Names around 5 to 19 letters—especially letters from their own name or favorite books.
+- *Expert:* Names 20 or more letters accurately when shown in random order.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.3</code></summary>
+
+If you show alphabet letters out of order (not singing the ABC song), how many letters can your child name?
+
+- *Nybegynner:* Names fewer than 5 letters, or only recites the ABC song without knowing individual letters.
+- *Lærer:* Names around 5 to 19 letters—especially letters from their own name or favorite books.
+- *Ekspert:* Names 20 or more letters accurately when shown in random order.
+
+</details>
+
+**When you point to a letter (like B or M) and ask "What sound does this make?", how does your child do?**
+
+- *Beginner:* Doesn't connect written letters with their spoken sounds yet.
+- *Learner:* Knows sounds for a handful of favorite letters, though often says the letter's name instead of its sound.
+- *Expert:* Says the right letter sound (like "/b/" or "/mmm/") for most consonants and short vowels.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.4</code></summary>
+
+When you point to a letter (like B or M) and ask "What sound does this make?", how does your child do?
+
+- *Nybegynner:* Doesn't connect written letters with their spoken sounds yet.
+- *Lærer:* Knows sounds for a handful of favorite letters, though often says the letter's name instead of its sound.
+- *Ekspert:* Says the right letter sound (like "/b/" or "/mmm/") for most consonants and short vowels.
+
+</details>
+
+**If you say a word out loud—like "Apple" or "Ball"—can your child tell you or point to the letter it starts with?**
+
+- *Beginner:* Picks a random letter or doesn't hear the starting sound of words yet.
+- *Learner:* Gets the starting letter if you stretch out the first sound ("B-b-ball"), though needs help otherwise.
+- *Expert:* Easily hears the starting sound and picks or names the right first letter on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.5</code></summary>
+
+If you say a word out loud—like "Apple" or "Ball"—can your child tell you or point to the letter it starts with?
+
+- *Nybegynner:* Picks a random letter or doesn't hear the starting sound of words yet.
+- *Lærer:* Gets the starting letter if you stretch out the first sound ("B-b-ball"), though needs help otherwise.
+- *Ekspert:* Easily hears the starting sound and picks or names the right first letter on their own.
+
+</details>
+
+**If you say individual sounds slowly—like "/c/ ... /a/ ... /t/"—can your child push the sounds together to guess the word "Cat"?**
+
+- *Beginner:* Repeats the separate sounds back without hearing the full word.
+- *Learner:* Blends 2 sounds together (like "/m/ ... /e/" = "Me") or gets 3-letter words if you say the sounds quickly.
+- *Expert:* Smoothly blends 3 sounds together to hear the whole word on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.6</code></summary>
+
+If you say individual sounds slowly—like "/c/ ... /a/ ... /t/"—can your child push the sounds together to guess the word "Cat"?
+
+- *Nybegynner:* Repeats the separate sounds back without hearing the full word.
+- *Lærer:* Blends 2 sounds together (like "/m/ ... /e/" = "Me") or gets 3-letter words if you say the sounds quickly.
+- *Ekspert:* Smoothly blends 3 sounds together to hear the whole word on their own.
+
+</details>
+
+**Can your child sound out and read simple 3-letter words like cat, sit, map, or pot?**
+
+- *Beginner:* Looks at the word or guesses from a picture without sounding out the letters.
+- *Learner:* Sounds out each letter slowly, though needs a little help putting the whole word together.
+- *Expert:* Reads simple 3-letter words smoothly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.7</code></summary>
+
+Can your child sound out and read simple 3-letter words like cat, sit, map, or pot?
+
+- *Nybegynner:* Looks at the word or guesses from a picture without sounding out the letters.
+- *Lærer:* Sounds out each letter slowly, though needs a little help putting the whole word together.
+- *Ekspert:* Reads simple 3-letter words smoothly on their own.
+
+</details>
+
+**Does your child recognize common everyday sight words by look alone—like the, was, said, is, or you?**
+
+- *Beginner:* Doesn't recognize common sight words by sight yet.
+- *Learner:* Recognizes a few very common words (like "the" or "go") in favorite books.
+- *Expert:* Recognizes many common sight words right away without needing to sound them out.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.8</code></summary>
+
+Does your child recognize common everyday sight words by look alone—like the, was, said, is, or you?
+
+- *Nybegynner:* Doesn't recognize common sight words by sight yet.
+- *Lærer:* Recognizes a few very common words (like "the" or "go") in favorite books.
+- *Ekspert:* Recognizes many common sight words right away without needing to sound them out.
+
+</details>
+
+**Out in the real world or at home, does your child recognize familiar printed words—like their own name, STOP, EXIT, or favorite store/food logos?**
+
+- *Beginner:* Doesn't notice or read signs, labels, or their written name yet.
+- *Learner:* Recognizes their own name or 1–2 very familiar signs when pointed out.
+- *Expert:* Reads their own name and several everyday signs or labels on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.9</code></summary>
+
+Out in the real world or at home, does your child recognize familiar printed words—like their own name, STOP, EXIT, or favorite store/food logos?
+
+- *Nybegynner:* Doesn't notice or read signs, labels, or their written name yet.
+- *Lærer:* Recognizes their own name or 1–2 very familiar signs when pointed out.
+- *Ekspert:* Reads their own name and several everyday signs or labels on their own.
+
+</details>
+
+**If your child reads a simple printed word (like "Dog" or "Cup") without a picture next to it, can they find the matching toy or picture?**
+
+- *Beginner:* Picks a random object or needs someone to read the word out loud first.
+- *Learner:* Matches a few very familiar printed words if there are only 2 or 3 choices.
+- *Expert:* Reads the word and picks the exact matching object or picture on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.10</code></summary>
+
+If your child reads a simple printed word (like "Dog" or "Cup") without a picture next to it, can they find the matching toy or picture?
+
+- *Nybegynner:* Picks a random object or needs someone to read the word out loud first.
+- *Lærer:* Matches a few very familiar printed words if there are only 2 or 3 choices.
+- *Ekspert:* Reads the word and picks the exact matching object or picture on their own.
+
+</details>
+
+**If you show your child a simple written instruction—like "Clap hands" or "Jump up"—can they read it silently and do the action?**
+
+- *Beginner:* Looks at the card without understanding what action to do unless spoken out loud.
+- *Learner:* Follows short written cues if they read the words out loud first or get a small hint.
+- *Expert:* Reads simple written directions and follows them right away without help.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.11</code></summary>
+
+If you show your child a simple written instruction—like "Clap hands" or "Jump up"—can they read it silently and do the action?
+
+- *Nybegynner:* Looks at the card without understanding what action to do unless spoken out loud.
+- *Lærer:* Follows short written cues if they read the words out loud first or get a small hint.
+- *Ekspert:* Reads simple written directions and follows them right away without help.
+
+</details>
+
+**After reading a short 3-to-5-word sentence (like "The cat is red"), can your child answer a simple question like "Who is red?"?**
+
+- *Beginner:* Reads words mechanically without understanding the meaning of the sentence.
+- *Learner:* Answers simple questions about what they just read if they look back at the sentence.
+- *Expert:* Understands short sentences and answers "Who" or "What" questions accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.literacy.12</code></summary>
+
+After reading a short 3-to-5-word sentence (like "The cat is red"), can your child answer a simple question like "Who is red?"?
+
+- *Nybegynner:* Reads words mechanically without understanding the meaning of the sentence.
+- *Lærer:* Answers simple questions about what they just read if they look back at the sentence.
+- *Ekspert:* Understands short sentences and answers "Who" or "What" questions accurately on their own.
+
+</details>
+
+### Quantitative Reasoning & Math · `foundational-academics.quantitative-reasoning`
 
 Understanding numbers, quantity, and basic mathematical operations
 
-**Where is your child with numbers and counting?**
+**How well can your child count numbers out loud in order (1, 2, 3...) and tell you what number comes next?**
 
-- *Beginner:* Doesn't yet count or recognise numerals.
-- *Learner:* Counts to 10 and matches numerals 1–10 to quantities.
-- *Expert:* Adds, subtracts small numbers and solves simple word problems.
+- *Beginner:* Says a few random number names without counting in order yet.
+- *Learner:* Counts up to 10 or 15, though sometimes skips numbers or needs to start back at 1 to know what's next.
+- *Expert:* Counts smoothly up to 20 or higher (up to 100) and knows what number comes next if you stop.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.1</code></summary>
 
-Where is your child with numbers and counting?
+How well can your child count numbers out loud in order (1, 2, 3...) and tell you what number comes next?
 
-- *Nybegynner:* Doesn't yet count or recognise numerals.
-- *Lærer:* Counts to 10 and matches numerals 1–10 to quantities.
-- *Ekspert:* Adds, subtracts small numbers and solves simple word problems.
+- *Nybegynner:* Says a few random number names without counting in order yet.
+- *Lærer:* Counts up to 10 or 15, though sometimes skips numbers or needs to start back at 1 to know what's next.
+- *Ekspert:* Counts smoothly up to 20 or higher (up to 100) and knows what number comes next if you stop.
 
 </details>
 
-### Graphomotor Expression · `foundational-academics.graphomotor-expression`
+**When counting real objects (like 5 blocks or grapes), does your child touch or point to one item for each number they say?**
+
+- *Beginner:* Waves their hand over the pile and rattles off numbers without matching them to items.
+- *Learner:* Counts 2 or 3 items accurately, though loses track and double-counts when there are more.
+- *Expert:* Carefully touches or moves each item once while counting so every item gets one number.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.2</code></summary>
+
+When counting real objects (like 5 blocks or grapes), does your child touch or point to one item for each number they say?
+
+- *Nybegynner:* Waves their hand over the pile and rattles off numbers without matching them to items.
+- *Lærer:* Counts 2 or 3 items accurately, though loses track and double-counts when there are more.
+- *Ekspert:* Carefully touches or moves each item once while counting so every item gets one number.
+
+</details>
+
+**Right after your child finishes counting a small group of items (1, 2, 3, 4, 5) and you ask "How many are there?", what do they do?**
+
+- *Beginner:* Says a random number or doesn't understand that counting tells "how many."
+- *Learner:* Starts counting the whole pile all over again from 1 instead of just saying the last number.
+- *Expert:* Answers "5" right away because they know the last number tells the total amount.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.3</code></summary>
+
+Right after your child finishes counting a small group of items (1, 2, 3, 4, 5) and you ask "How many are there?", what do they do?
+
+- *Nybegynner:* Says a random number or doesn't understand that counting tells "how many."
+- *Lærer:* Starts counting the whole pile all over again from 1 instead of just saying the last number.
+- *Ekspert:* Answers "5" right away because they know the last number tells the total amount.
+
+</details>
+
+**When looking at two cups or piles of snacks, can your child tell which one has more, less, or is empty?**
+
+- *Beginner:* Doesn't compare amounts using words like "more," "less," or "empty" yet.
+- *Learner:* Understands "more" (especially for favorite snacks!) and "empty," though "less" is confusing.
+- *Expert:* Easily points out "more," "less," and "empty" across cups, plates, and toy piles.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.4</code></summary>
+
+When looking at two cups or piles of snacks, can your child tell which one has more, less, or is empty?
+
+- *Nybegynner:* Doesn't compare amounts using words like "more," "less," or "empty" yet.
+- *Lærer:* Understands "more" (especially for favorite snacks!) and "empty," though "less" is confusing.
+- *Ekspert:* Easily points out "more," "less," and "empty" across cups, plates, and toy piles.
+
+</details>
+
+**If you give your child 3 similar items of different sizes (like a big, medium, and small spoon or ball), can they line them up in size order?**
+
+- *Beginner:* Lines items up in random order without noticing size differences.
+- *Learner:* Picks out the biggest and smallest, though placing the middle size takes a little help.
+- *Expert:* Arranges items smoothly from smallest to biggest (or biggest to smallest) on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.5</code></summary>
+
+If you give your child 3 similar items of different sizes (like a big, medium, and small spoon or ball), can they line them up in size order?
+
+- *Nybegynner:* Lines items up in random order without noticing size differences.
+- *Lærer:* Picks out the biggest and smallest, though placing the middle size takes a little help.
+- *Ekspert:* Arranges items smoothly from smallest to biggest (or biggest to smallest) on their own.
+
+</details>
+
+**When toys or people are lined up in a row, does your child understand first, middle, and last?**
+
+- *Beginner:* Doesn't understand position words like "first," "middle," or "last" yet.
+- *Learner:* Knows who or what is "first," though "middle" and "last" are still tricky.
+- *Expert:* Correctly points out or places items in the "first," "middle," and "last" spots on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.6</code></summary>
+
+When toys or people are lined up in a row, does your child understand first, middle, and last?
+
+- *Nybegynner:* Doesn't understand position words like "first," "middle," or "last" yet.
+- *Lærer:* Knows who or what is "first," though "middle" and "last" are still tricky.
+- *Ekspert:* Correctly points out or places items in the "first," "middle," and "last" spots on their own.
+
+</details>
+
+**If you put 2 blocks together with 2 more blocks and ask "How many altogether?", can your child find the total?**
+
+- *Beginner:* Doesn't combine two groups to find a total yet.
+- *Learner:* Counts all the items together from 1 if you remind them to count the whole group.
+- *Expert:* Combines small groups of objects and finds the right total on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.7</code></summary>
+
+If you put 2 blocks together with 2 more blocks and ask "How many altogether?", can your child find the total?
+
+- *Nybegynner:* Doesn't combine two groups to find a total yet.
+- *Lærer:* Counts all the items together from 1 if you remind them to count the whole group.
+- *Ekspert:* Combines small groups of objects and finds the right total on their own.
+
+</details>
+
+**If your child has 4 crackers, eats 1, and you ask "How many are left?", can they figure out what remains?**
+
+- *Beginner:* Still says the starting number or doesn't notice that taking away changes the amount.
+- *Learner:* Figures out what is left when prompted to recount the remaining items.
+- *Expert:* Counts or knows how many items are left after some are taken away.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.8</code></summary>
+
+If your child has 4 crackers, eats 1, and you ask "How many are left?", can they figure out what remains?
+
+- *Nybegynner:* Still says the starting number or doesn't notice that taking away changes the amount.
+- *Lærer:* Figures out what is left when prompted to recount the remaining items.
+- *Ekspert:* Counts or knows how many items are left after some are taken away.
+
+</details>
+
+**Does your child recognize everyday math tools—like telling basic time on a clock, knowing coins/bills are money, or using a ruler to measure?**
+
+- *Beginner:* Treats clocks, coins, and rulers just like regular toys without knowing what they measure.
+- *Learner:* Knows coins/money buy things or points to numbers on a clock, though can't read exact amounts yet.
+- *Expert:* Reads basic clock times, recognizes different coins/bills, or uses a ruler to measure length.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.quantitative-reasoning.9</code></summary>
+
+Does your child recognize everyday math tools—like telling basic time on a clock, knowing coins/bills are money, or using a ruler to measure?
+
+- *Nybegynner:* Treats clocks, coins, and rulers just like regular toys without knowing what they measure.
+- *Lærer:* Knows coins/money buy things or points to numbers on a clock, though can't read exact amounts yet.
+- *Ekspert:* Reads basic clock times, recognizes different coins/bills, or uses a ruler to measure length.
+
+</details>
+
+### Graphomotor Expression & Writing · `foundational-academics.graphomotor-expression`
 
 The physical mechanics of producing symbols and the intent of written text
 
-**How does your child hold a pencil and write?**
+**How does your child hold a pencil, crayon, or marker when drawing or coloring?**
 
-- *Beginner:* Scribbles only; uses a fist grip.
-- *Learner:* Traces lines, shapes and some letters with a proper grip.
-- *Expert:* Writes their name and short words/sentences on their own.
+- *Beginner:* Holds the crayon in a full fist (palmar grasp) or presses too hard/lightly to make clear marks.
+- *Learner:* Uses their fingers part of the time, though their grip looks awkward or they switch hands often.
+- *Expert:* Holds it steadily near the tip using their thumb and fingers (a neat tripod/pincer grip).
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.1</code></summary>
 
-How does your child hold a pencil and write?
+How does your child hold a pencil, crayon, or marker when drawing or coloring?
 
-- *Nybegynner:* Scribbles only; uses a fist grip.
-- *Lærer:* Traces lines, shapes and some letters with a proper grip.
-- *Ekspert:* Writes their name and short words/sentences on their own.
+- *Nybegynner:* Holds the crayon in a full fist (palmar grasp) or presses too hard/lightly to make clear marks.
+- *Lærer:* Uses their fingers part of the time, though their grip looks awkward or they switch hands often.
+- *Ekspert:* Holds it steadily near the tip using their thumb and fingers (a neat tripod/pincer grip).
 
 </details>
 
-### Orthographic Construction · `foundational-academics.orthographic-construction`
+**When given a dotted line, curve, or zig-zag to trace on paper, how steadily can your child follow the path?**
+
+- *Beginner:* Scribbles across the page without following the printed line.
+- *Learner:* Follows straight lines fairly well, though curves and sharp corners go off-track.
+- *Expert:* Traces straight lines, curves, and zig-zags smoothly while staying right on the path.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.2</code></summary>
+
+When given a dotted line, curve, or zig-zag to trace on paper, how steadily can your child follow the path?
+
+- *Nybegynner:* Scribbles across the page without following the printed line.
+- *Lærer:* Follows straight lines fairly well, though curves and sharp corners go off-track.
+- *Ekspert:* Traces straight lines, curves, and zig-zags smoothly while staying right on the path.
+
+</details>
+
+**If you draw a simple shape—like a circle, cross (+), or square—and ask your child to copy it, how do they do?**
+
+- *Beginner:* Makes circular scribbles or dots without copying specific shapes yet.
+- *Learner:* Draws a rough circle or straight lines, though closed corners on squares are tough.
+- *Expert:* Copies circles, crosses, and squares clearly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.3</code></summary>
+
+If you draw a simple shape—like a circle, cross (+), or square—and ask your child to copy it, how do they do?
+
+- *Nybegynner:* Makes circular scribbles or dots without copying specific shapes yet.
+- *Lærer:* Draws a rough circle or straight lines, though closed corners on squares are tough.
+- *Ekspert:* Copies circles, crosses, and squares clearly on their own.
+
+</details>
+
+**When writing letters or numbers, does your child form them cleanly and recognizably?**
+
+- *Beginner:* Makes letter-like scribbles or needs dotted lines to trace every letter.
+- *Learner:* Writes several recognizable letters/numbers, though some are backwards or unevenly shaped.
+- *Expert:* Writes most letters and numbers clearly and in the right direction on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.4</code></summary>
+
+When writing letters or numbers, does your child form them cleanly and recognizably?
+
+- *Nybegynner:* Makes letter-like scribbles or needs dotted lines to trace every letter.
+- *Lærer:* Writes several recognizable letters/numbers, though some are backwards or unevenly shaped.
+- *Ekspert:* Writes most letters and numbers clearly and in the right direction on their own.
+
+</details>
+
+**When writing on lined paper, does your child keep their letters and numbers sitting neatly on the line?**
+
+- *Beginner:* Writes randomly all over the page without using the lines.
+- *Learner:* Starts on the line, though letters drift upward or float off the line as they go.
+- *Expert:* Keeps words and numbers neatly on the line within the margins.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.5</code></summary>
+
+When writing on lined paper, does your child keep their letters and numbers sitting neatly on the line?
+
+- *Nybegynner:* Writes randomly all over the page without using the lines.
+- *Lærer:* Starts on the line, though letters drift upward or float off the line as they go.
+- *Ekspert:* Keeps words and numbers neatly on the line within the margins.
+
+</details>
+
+**When writing more than one word, does your child keep letters similar in size and leave spaces between words?**
+
+- *Beginner:* Writes giant and tiny letters mixed together with no spacing.
+- *Learner:* Keeps letters fairly even, though words often run together without spaces.
+- *Expert:* Keeps letter sizes steady and leaves clear finger-spaces between words.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.6</code></summary>
+
+When writing more than one word, does your child keep letters similar in size and leave spaces between words?
+
+- *Nybegynner:* Writes giant and tiny letters mixed together with no spacing.
+- *Lærer:* Keeps letters fairly even, though words often run together without spaces.
+- *Ekspert:* Keeps letter sizes steady and leaves clear finger-spaces between words.
+
+</details>
+
+**If you write a word on a card or piece of paper right next to your child, can they copy it onto their own paper?**
+
+- *Beginner:* Doesn't copy written words from a card or model yet.
+- *Learner:* Copies short 2- or 3-letter words, though sometimes skips or swaps letters in longer words.
+- *Expert:* Looks at the model word and copies all the letters accurately on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.7</code></summary>
+
+If you write a word on a card or piece of paper right next to your child, can they copy it onto their own paper?
+
+- *Nybegynner:* Doesn't copy written words from a card or model yet.
+- *Lærer:* Copies short 2- or 3-letter words, though sometimes skips or swaps letters in longer words.
+- *Ekspert:* Looks at the model word and copies all the letters accurately on their own.
+
+</details>
+
+**Can your child write their own first name from memory without looking at an example?**
+
+- *Beginner:* Needs to trace their name or cannot write their name yet.
+- *Learner:* Writes the first letter or two from memory, or needs a quick peek at their name card to finish.
+- *Expert:* Writes their own name clearly and in the right letter order completely from memory.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.8</code></summary>
+
+Can your child write their own first name from memory without looking at an example?
+
+- *Nybegynner:* Needs to trace their name or cannot write their name yet.
+- *Lærer:* Writes the first letter or two from memory, or needs a quick peek at their name card to finish.
+- *Ekspert:* Writes their own name clearly and in the right letter order completely from memory.
+
+</details>
+
+**If your child looks at a picture (like a dog running), can they write a word or short phrase on their own to describe it?**
+
+- *Beginner:* Doesn't write words on their own to describe pictures yet.
+- *Learner:* Writes a single starting letter or one familiar word if given a small hint.
+- *Expert:* Independently writes a fitting word or short phrase (like "Dog run") to describe a picture.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.graphomotor-expression.9</code></summary>
+
+If your child looks at a picture (like a dog running), can they write a word or short phrase on their own to describe it?
+
+- *Nybegynner:* Doesn't write words on their own to describe pictures yet.
+- *Lærer:* Writes a single starting letter or one familiar word if given a small hint.
+- *Ekspert:* Independently writes a fitting word or short phrase (like "Dog run") to describe a picture.
+
+</details>
+
+### Orthographic Construction & Spelling · `foundational-academics.orthographic-construction`
 
 The internal memory and rules for correct letter sequencing/spelling
 
-**Can your child spell simple words on their own?**
+**When you say a single letter sound out loud—like "/m/" or "/s/"—can your child pick or write the matching letter?**
 
-- *Beginner:* Doesn't yet spell — copies letters without meaning.
-- *Learner:* Spells 3-letter (CVC) words like 'cat', 'sun' with prompts.
-- *Expert:* Spells many common words and short sentences independently.
+- *Beginner:* Picks or writes a random letter without matching the sound you said.
+- *Learner:* Gets a few favorite letter sounds right, though similar sounds (like b/d or e/i) get mixed up.
+- *Expert:* Immediately picks or writes the right letter for most sounds you say.
 
 <details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.1</code></summary>
 
-Can your child spell simple words on their own?
+When you say a single letter sound out loud—like "/m/" or "/s/"—can your child pick or write the matching letter?
 
-- *Nybegynner:* Doesn't yet spell — copies letters without meaning.
-- *Lærer:* Spells 3-letter (CVC) words like 'cat', 'sun' with prompts.
-- *Ekspert:* Spells many common words and short sentences independently.
+- *Nybegynner:* Picks or writes a random letter without matching the sound you said.
+- *Lærer:* Gets a few favorite letter sounds right, though similar sounds (like b/d or e/i) get mixed up.
+- *Ekspert:* Immediately picks or writes the right letter for most sounds you say.
+
+</details>
+
+**If you say a simple 3-letter word out loud—like "Cat" or "Sun"—can your child spell it using letter tiles or a pencil?**
+
+- *Beginner:* Doesn't spell 3-letter words from hearing them yet.
+- *Learner:* Gets the first and last letters right (like writing "C-t" for "Cat"), though misses the middle vowel.
+- *Expert:* Accurately spells simple 3-letter words on their own after hearing them.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.2</code></summary>
+
+If you say a simple 3-letter word out loud—like "Cat" or "Sun"—can your child spell it using letter tiles or a pencil?
+
+- *Nybegynner:* Doesn't spell 3-letter words from hearing them yet.
+- *Lærer:* Gets the first and last letters right (like writing "C-t" for "Cat"), though misses the middle vowel.
+- *Ekspert:* Accurately spells simple 3-letter words on their own after hearing them.
+
+</details>
+
+**When trying to spell a word, can your child break it down sound by sound out loud first (like saying "/b/ - /a/ - /t/" for "Bat")?**
+
+- *Beginner:* Repeats the whole word fast without breaking it into separate sounds.
+- *Learner:* Hears the first sound on their own, though needs your help to hear the middle and ending sounds.
+- *Expert:* Naturally stretches words out into individual sounds before writing or picking letters.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.3</code></summary>
+
+When trying to spell a word, can your child break it down sound by sound out loud first (like saying "/b/ - /a/ - /t/" for "Bat")?
+
+- *Nybegynner:* Repeats the whole word fast without breaking it into separate sounds.
+- *Lærer:* Hears the first sound on their own, though needs your help to hear the middle and ending sounds.
+- *Ekspert:* Naturally stretches words out into individual sounds before writing or picking letters.
+
+</details>
+
+**If you show a picture (like a DOG) and hand your child the scrambled letters G - O - D, can they put the letters in the right order?**
+
+- *Beginner:* Lines up the letter tiles in random order without spelling the word.
+- *Learner:* Puts the first letter in place, though needs a hint or sound clue to order the rest.
+- *Expert:* Unscrambles 3- or 4-letter words smoothly to match the picture on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.4</code></summary>
+
+If you show a picture (like a DOG) and hand your child the scrambled letters G - O - D, can they put the letters in the right order?
+
+- *Nybegynner:* Lines up the letter tiles in random order without spelling the word.
+- *Lærer:* Puts the first letter in place, though needs a hint or sound clue to order the rest.
+- *Ekspert:* Unscrambles 3- or 4-letter words smoothly to match the picture on their own.
+
+</details>
+
+**When shown a familiar word with one missing letter—like D _ G next to a picture of a dog—can your child fill in the missing letter?**
+
+- *Beginner:* Doesn't recognize which letter is missing from the word yet.
+- *Learner:* Fills in missing first or last letters easily, though missing middle vowels are harder.
+- *Expert:* Easily spots and fills in the missing letter for familiar words on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>foundational-academics.orthographic-construction.5</code></summary>
+
+When shown a familiar word with one missing letter—like D _ G next to a picture of a dog—can your child fill in the missing letter?
+
+- *Nybegynner:* Doesn't recognize which letter is missing from the word yet.
+- *Lærer:* Fills in missing first or last letters easily, though missing middle vowels are harder.
+- *Ekspert:* Easily spots and fills in the missing letter for familiar words on their own.
 
 </details>
 
@@ -1235,83 +2307,371 @@ Can your child spell simple words on their own?
 
 Self-care and motor skills for independence across environments.
 
-### Gross Motor Development · `physical-autonomy.gross-motor-development`
+### Independent Dressing & Apparel Management · `physical-autonomy.dressing`
 
 Large body movements, balance, and coordination
 
-**How does your child handle big body movements (running, jumping, climbing, balance)?**
+**When it is time to undress, can your child take off simple, unfastened clothes on their own—like socks, hats, open jackets, or pull-on pants?**
 
-- *Beginner:* Avoids or struggles with big movements; often falls.
-- *Learner:* Runs, jumps, climbs with support or caution.
-- *Expert:* Runs, hops on one foot, climbs and balances confidently.
+- *Beginner:* Needs an adult to take off almost all of their clothes.
+- *Learner:* Pulls off socks or hats easily, though pants or shirts need a little help getting started.
+- *Expert:* Takes off simple clothing items smoothly on their own when asked.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.gross-motor-development.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.1</code></summary>
 
-How does your child handle big body movements (running, jumping, climbing, balance)?
+When it is time to undress, can your child take off simple, unfastened clothes on their own—like socks, hats, open jackets, or pull-on pants?
 
-- *Nybegynner:* Avoids or struggles with big movements; often falls.
-- *Lærer:* Runs, jumps, climbs with support or caution.
-- *Ekspert:* Runs, hops on one foot, climbs and balances confidently.
+- *Nybegynner:* Needs an adult to take off almost all of their clothes.
+- *Lærer:* Pulls off socks or hats easily, though pants or shirts need a little help getting started.
+- *Ekspert:* Takes off simple clothing items smoothly on their own when asked.
 
 </details>
 
-### Fine Motor Development · `physical-autonomy.fine-motor-development`
+**How well can your child put on everyday clothes—like a pull-over shirt, pants, and socks—the right way around?**
+
+- *Beginner:* Needs full hands-on help to get arms, legs, or head through clothes.
+- *Learner:* Puts on pants or shirts with reminders, though clothes often end up backwards or inside-out.
+- *Expert:* Puts on shirts, pants, and socks with the front facing forward on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.2</code></summary>
+
+How well can your child put on everyday clothes—like a pull-over shirt, pants, and socks—the right way around?
+
+- *Nybegynner:* Needs full hands-on help to get arms, legs, or head through clothes.
+- *Lærer:* Puts on pants or shirts with reminders, though clothes often end up backwards or inside-out.
+- *Ekspert:* Puts on shirts, pants, and socks with the front facing forward on their own.
+
+</details>
+
+**When putting on or taking off shoes, how does your child do?**
+
+- *Beginner:* Needs help pushing their feet into shoes or pulling them off.
+- *Learner:* Slips shoes on and off easily, though frequently puts them on the wrong feet.
+- *Expert:* Puts shoes on the right feet and takes them off independently.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.3</code></summary>
+
+When putting on or taking off shoes, how does your child do?
+
+- *Nybegynner:* Needs help pushing their feet into shoes or pulling them off.
+- *Lærer:* Slips shoes on and off easily, though frequently puts them on the wrong feet.
+- *Ekspert:* Puts shoes on the right feet and takes them off independently.
+
+</details>
+
+**How does your child handle zippers (on jackets or backpacks) and snap buttons?**
+
+- *Beginner:* Pulls on zippers without sliding them, or needs help with all zippers and snaps.
+- *Learner:* Zips a jacket up or down once you connect the bottom pin for them.
+- *Expert:* Hooks the bottom of a zipper, zips it up/down, and presses snaps closed on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.4</code></summary>
+
+How does your child handle zippers (on jackets or backpacks) and snap buttons?
+
+- *Nybegynner:* Pulls on zippers without sliding them, or needs help with all zippers and snaps.
+- *Lærer:* Zips a jacket up or down once you connect the bottom pin for them.
+- *Ekspert:* Hooks the bottom of a zipper, zips it up/down, and presses snaps closed on their own.
+
+</details>
+
+**Can your child push medium or large buttons through buttonholes on a shirt or coat?**
+
+- *Beginner:* Doesn't fasten or unfasten buttons yet.
+- *Learner:* Unbuttons easily, though pushing buttons through holes takes a lot of effort or help.
+- *Expert:* Fastens and unfastens medium or large buttons smoothly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.5</code></summary>
+
+Can your child push medium or large buttons through buttonholes on a shirt or coat?
+
+- *Nybegynner:* Doesn't fasten or unfasten buttons yet.
+- *Lærer:* Unbuttons easily, though pushing buttons through holes takes a lot of effort or help.
+- *Ekspert:* Fastens and unfastens medium or large buttons smoothly on their own.
+
+</details>
+
+**Can your child tie shoelaces or hoodie drawstrings into a secure knot or bow?**
+
+- *Beginner:* Doesn't tie knots or shoelaces yet.
+- *Learner:* Starts the first cross-over knot, though making the loops is still tricky.
+- *Expert:* Ties shoelaces or drawstrings into a neat, secure bow on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.dressing.6</code></summary>
+
+Can your child tie shoelaces or hoodie drawstrings into a secure knot or bow?
+
+- *Nybegynner:* Doesn't tie knots or shoelaces yet.
+- *Lærer:* Starts the first cross-over knot, though making the loops is still tricky.
+- *Ekspert:* Ties shoelaces or drawstrings into a neat, secure bow on their own.
+
+</details>
+
+### Nutritional & Mealtime Autonomy · `physical-autonomy.mealtime`
 
 Small muscle control for manipulation and precision tasks
 
-**How does your child use their hands for small tasks (buttons, scissors, threading)?**
+**When drinking from a regular open cup (without a lid or straw), how steady is your child?**
 
-- *Beginner:* Has difficulty with small hand tasks; needs full help.
-- *Learner:* Manages large buttons, scribbles, simple cutting with help.
-- *Expert:* Uses scissors, buttons clothes, threads beads independently.
+- *Beginner:* Uses sippy cups or straws only, or spills right away with an open cup.
+- *Learner:* Drinks well using two hands, though occasional spills happen if the cup is full.
+- *Expert:* Picks up, drinks from, and sets down an open cup cleanly without spilling.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.fine-motor-development.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.1</code></summary>
 
-How does your child use their hands for small tasks (buttons, scissors, threading)?
+When drinking from a regular open cup (without a lid or straw), how steady is your child?
 
-- *Nybegynner:* Has difficulty with small hand tasks; needs full help.
-- *Lærer:* Manages large buttons, scribbles, simple cutting with help.
-- *Ekspert:* Uses scissors, buttons clothes, threads beads independently.
+- *Nybegynner:* Uses sippy cups or straws only, or spills right away with an open cup.
+- *Lærer:* Drinks well using two hands, though occasional spills happen if the cup is full.
+- *Ekspert:* Picks up, drinks from, and sets down an open cup cleanly without spilling.
 
 </details>
 
-### Daily Living & Self-Care · `physical-autonomy.daily-living-self`
+**During meals, how well does your child use a spoon to scoop food (like yogurt or rice) and a fork to poke bite-sized pieces?**
+
+- *Beginner:* Eats mostly with their fingers or needs an adult to feed them.
+- *Learner:* Scoops thicker foods well with a spoon, though slippery foods or forks are still messy.
+- *Expert:* Uses both a spoon and a fork neatly on their own throughout a meal.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.2</code></summary>
+
+During meals, how well does your child use a spoon to scoop food (like yogurt or rice) and a fork to poke bite-sized pieces?
+
+- *Nybegynner:* Eats mostly with their fingers or needs an adult to feed them.
+- *Lærer:* Scoops thicker foods well with a spoon, though slippery foods or forks are still messy.
+- *Ekspert:* Uses both a spoon and a fork neatly on their own throughout a meal.
+
+</details>
+
+**Can your child use a butter knife or fork edge to spread soft toppings (like butter or jam) or cut soft foods (like pancakes or bananas)?**
+
+- *Beginner:* Needs an adult to cut and prepare every bite beforehand.
+- *Learner:* Tries to spread or cut with a little guidance, though presses too hard or forgets to hold the food still.
+- *Expert:* Holds the food steady and spreads or cuts soft items safely on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.3</code></summary>
+
+Can your child use a butter knife or fork edge to spread soft toppings (like butter or jam) or cut soft foods (like pancakes or bananas)?
+
+- *Nybegynner:* Needs an adult to cut and prepare every bite beforehand.
+- *Lærer:* Tries to spread or cut with a little guidance, though presses too hard or forgets to hold the food still.
+- *Ekspert:* Holds the food steady and spreads or cuts soft items safely on their own.
+
+</details>
+
+**Can your child pour water or milk from a small pitcher or carton into their own cup?**
+
+- *Beginner:* Pours too fast, overflows the cup, or doesn't pour drinks yet.
+- *Learner:* Pours well if you hold the cup steady or remind them when to stop.
+- *Expert:* Pours carefully and stops before the cup overflows on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.4</code></summary>
+
+Can your child pour water or milk from a small pitcher or carton into their own cup?
+
+- *Nybegynner:* Pours too fast, overflows the cup, or doesn't pour drinks yet.
+- *Lærer:* Pours well if you hold the cup steady or remind them when to stop.
+- *Ekspert:* Pours carefully and stops before the cup overflows on their own.
+
+</details>
+
+**When given a snack wrapper, yogurt lid, or lunchbox container, can your child open it on their own?**
+
+- *Beginner:* Hands every unopened package straight to an adult or gets frustrated.
+- *Learner:* Opens loose containers or starts tearing bags, though tight seals need help.
+- *Expert:* Opens snack bags, peel-off lids, and lunch containers easily on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.5</code></summary>
+
+When given a snack wrapper, yogurt lid, or lunchbox container, can your child open it on their own?
+
+- *Nybegynner:* Hands every unopened package straight to an adult or gets frustrated.
+- *Lærer:* Opens loose containers or starts tearing bags, though tight seals need help.
+- *Ekspert:* Opens snack bags, peel-off lids, and lunch containers easily on their own.
+
+</details>
+
+**When finished eating, does your child carry their plate or cup to the sink and wipe up small spills?**
+
+- *Beginner:* Walks away from the table leaving everything behind.
+- *Learner:* Carries their cup or plate when reminded, though needs help wiping up messes.
+- *Expert:* Clears their dishes to the sink and wipes their spot cleanly with little or no reminding.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.mealtime.6</code></summary>
+
+When finished eating, does your child carry their plate or cup to the sink and wipe up small spills?
+
+- *Nybegynner:* Walks away from the table leaving everything behind.
+- *Lærer:* Carries their cup or plate when reminded, though needs help wiping up messes.
+- *Ekspert:* Clears their dishes to the sink and wipes their spot cleanly with little or no reminding.
+
+</details>
+
+### Personal Hygiene & Toileting Routines · `physical-autonomy.hygiene-toileting`
 
 Independence in personal hygiene, dressing, and feeding
 
-**How independent is your child with self-care (eating, dressing, toileting, brushing)?**
+**When washing hands, how many steps can your child do on their own (turning on water, using soap, rubbing hands, rinsing, and drying)?**
 
-- *Beginner:* Needs full help with most self-care tasks.
-- *Learner:* Does parts of self-care with reminders or step-by-step help.
-- *Expert:* Eats, dresses, toilets and brushes teeth on their own.
+- *Beginner:* Just puts hands briefly under water or needs hands-on help for every step.
+- *Learner:* Rinses and dries hands well, though needs reminders to use soap or rub long enough.
+- *Expert:* Completes the full handwashing and drying routine thoroughly on their own.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.daily-living-self.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.1</code></summary>
 
-How independent is your child with self-care (eating, dressing, toileting, brushing)?
+When washing hands, how many steps can your child do on their own (turning on water, using soap, rubbing hands, rinsing, and drying)?
 
-- *Nybegynner:* Needs full help with most self-care tasks.
-- *Lærer:* Does parts of self-care with reminders or step-by-step help.
-- *Ekspert:* Eats, dresses, toilets and brushes teeth on their own.
+- *Nybegynner:* Just puts hands briefly under water or needs hands-on help for every step.
+- *Lærer:* Rinses and dries hands well, though needs reminders to use soap or rub long enough.
+- *Ekspert:* Completes the full handwashing and drying routine thoroughly on their own.
 
 </details>
 
-### Safety & Community Awareness · `physical-autonomy.safety-community-awareness`
+**How does your child do with brushing their teeth, wiping their mouth/nose with a tissue, and washing their face?**
+
+- *Beginner:* Chews on the toothbrush, resists face wiping, or needs full adult help.
+- *Learner:* Brushes front teeth or wipes their mouth when handed a tissue, though an adult finishes up.
+- *Expert:* Brushes teeth across all sides and wipes their face or nose cleanly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.2</code></summary>
+
+How does your child do with brushing their teeth, wiping their mouth/nose with a tissue, and washing their face?
+
+- *Nybegynner:* Chews on the toothbrush, resists face wiping, or needs full adult help.
+- *Lærer:* Brushes front teeth or wipes their mouth when handed a tissue, though an adult finishes up.
+- *Ekspert:* Brushes teeth across all sides and wipes their face or nose cleanly on their own.
+
+</details>
+
+**During bath time or getting ready, can your child brush their own hair and wash their body with soap?**
+
+- *Beginner:* Needs an adult to brush their hair and wash their whole body.
+- *Learner:* Brushes the front of their hair or washes their arms/tummy, though misses spots in back.
+- *Expert:* Brushes their hair and washes their body parts thoroughly on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.3</code></summary>
+
+During bath time or getting ready, can your child brush their own hair and wash their body with soap?
+
+- *Nybegynner:* Needs an adult to brush their hair and wash their whole body.
+- *Lærer:* Brushes the front of their hair or washes their arms/tummy, though misses spots in back.
+- *Ekspert:* Brushes their hair and washes their body parts thoroughly on their own.
+
+</details>
+
+**During the day, how reliably does your child stay dry and let you know when they need the bathroom?**
+
+- *Beginner:* Wears diapers/pull-ups full-time or does not signal before going yet.
+- *Learner:* Stays dry when taken on a regular schedule, though may have accidents when busy playing.
+- *Expert:* Stays dry all day and goes to the bathroom—or clearly asks to go—on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.4</code></summary>
+
+During the day, how reliably does your child stay dry and let you know when they need the bathroom?
+
+- *Nybegynner:* Wears diapers/pull-ups full-time or does not signal before going yet.
+- *Lærer:* Stays dry when taken on a regular schedule, though may have accidents when busy playing.
+- *Ekspert:* Stays dry all day and goes to the bathroom—or clearly asks to go—on their own.
+
+</details>
+
+**Once in the bathroom, can your child pull their pants down and use the toilet properly on their own?**
+
+- *Beginner:* Resists sitting on the toilet or needs full physical help at every step.
+- *Learner:* Uses the toilet well once helped onto the seat or reminded to pull clothes down.
+- *Expert:* Pulls pants down, sits or stands properly, and uses the toilet reliably on their own.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.5</code></summary>
+
+Once in the bathroom, can your child pull their pants down and use the toilet properly on their own?
+
+- *Nybegynner:* Resists sitting on the toilet or needs full physical help at every step.
+- *Lærer:* Uses the toilet well once helped onto the seat or reminded to pull clothes down.
+- *Ekspert:* Pulls pants down, sits or stands properly, and uses the toilet reliably on their own.
+
+</details>
+
+**After using the toilet, does your child wipe cleanly, flush, and pull their pants back up before leaving?**
+
+- *Beginner:* Jumps off the toilet right away without wiping, flushing, or pulling pants up.
+- *Learner:* Flushes and pulls pants up, though still needs an adult to help wipe thoroughly.
+- *Expert:* Wipes cleanly, flushes the toilet, and fixes their clothes independently.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.hygiene-toileting.6</code></summary>
+
+After using the toilet, does your child wipe cleanly, flush, and pull their pants back up before leaving?
+
+- *Nybegynner:* Jumps off the toilet right away without wiping, flushing, or pulling pants up.
+- *Lærer:* Flushes and pulls pants up, though still needs an adult to help wipe thoroughly.
+- *Ekspert:* Wipes cleanly, flushes the toilet, and fixes their clothes independently.
+
+</details>
+
+### Neuromotor & Dexterity Foundations · `physical-autonomy.neuromotor-dexterity`
 
 Recognizing dangers and navigating public environments safely
 
-**How aware is your child of safety (roads, strangers, hot things)?**
+**How smoothly does your child run, climb stairs (one foot per step), and jump with both feet off the floor?**
 
-- *Beginner:* Doesn't yet show awareness of danger; needs constant supervision.
-- *Learner:* Stops at the road or avoids hot things when reminded.
-- *Expert:* Follows safety rules independently and can tell you why they matter.
+- *Beginner:* Trips easily when running, crawls up stairs, or cannot jump with both feet off the ground yet.
+- *Learner:* Runs and jumps well, though steps onto stairs one foot at a time or holds the railing tightly.
+- *Expert:* Runs smoothly, walks up/down stairs alternating feet, and jumps with both feet easily.
 
-<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.safety-community-awareness.1</code></summary>
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.neuromotor-dexterity.1</code></summary>
 
-How aware is your child of safety (roads, strangers, hot things)?
+How smoothly does your child run, climb stairs (one foot per step), and jump with both feet off the floor?
 
-- *Nybegynner:* Doesn't yet show awareness of danger; needs constant supervision.
-- *Lærer:* Stops at the road or avoids hot things when reminded.
-- *Ekspert:* Follows safety rules independently and can tell you why they matter.
+- *Nybegynner:* Trips easily when running, crawls up stairs, or cannot jump with both feet off the ground yet.
+- *Lærer:* Runs and jumps well, though steps onto stairs one foot at a time or holds the railing tightly.
+- *Ekspert:* Runs smoothly, walks up/down stairs alternating feet, and jumps with both feet easily.
+
+</details>
+
+**During active play, can your child catch a bounced ball, kick a ball forward, and balance on one foot for a few seconds?**
+
+- *Beginner:* Misses or avoids balls thrown/rolled to them and cannot stand on one foot yet.
+- *Learner:* Kicks a still ball well, though catches by trapping the ball against their chest or wobbles on one foot.
+- *Expert:* Catches a ball with their hands, kicks steadily, and balances on one foot for 3+ seconds.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.neuromotor-dexterity.2</code></summary>
+
+During active play, can your child catch a bounced ball, kick a ball forward, and balance on one foot for a few seconds?
+
+- *Nybegynner:* Misses or avoids balls thrown/rolled to them and cannot stand on one foot yet.
+- *Lærer:* Kicks a still ball well, though catches by trapping the ball against their chest or wobbles on one foot.
+- *Ekspert:* Catches a ball with their hands, kicks steadily, and balances on one foot for 3+ seconds.
+
+</details>
+
+**Can your child use both hands together smoothly—like holding a jar steady with one hand while unscrewing the lid, or threading beads onto a string?**
+
+- *Beginner:* Mostly uses one hand at a time without holding objects steady with the other hand.
+- *Learner:* Uses both hands for larger toys, though small beads or tight lids are tricky.
+- *Expert:* Uses both hands together easily to open lids, string beads, or build snap-together toys.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.neuromotor-dexterity.3</code></summary>
+
+Can your child use both hands together smoothly—like holding a jar steady with one hand while unscrewing the lid, or threading beads onto a string?
+
+- *Nybegynner:* Mostly uses one hand at a time without holding objects steady with the other hand.
+- *Lærer:* Uses both hands for larger toys, though small beads or tight lids are tricky.
+- *Ekspert:* Uses both hands together easily to open lids, string beads, or build snap-together toys.
+
+</details>
+
+**How does your child do when holding child-safe scissors and cutting paper along a line?**
+
+- *Beginner:* Uses two hands to pull scissors open, tears the paper instead, or doesn't use scissors yet.
+- *Learner:* Snips the edges of paper well, though staying on a longer line is still hard.
+- *Expert:* Holds scissors with thumb on top and cuts smoothly along straight or curved lines.
+
+<details><summary>Norsk (draft) · source: skill-mapper · id <code>physical-autonomy.neuromotor-dexterity.4</code></summary>
+
+How does your child do when holding child-safe scissors and cutting paper along a line?
+
+- *Nybegynner:* Uses two hands to pull scissors open, tears the paper instead, or doesn't use scissors yet.
+- *Lærer:* Snips the edges of paper well, though staying on a longer line is still hard.
+- *Ekspert:* Holds scissors with thumb on top and cuts smoothly along straight or curved lines.
 
 </details>
 

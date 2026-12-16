@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Friend counting with hands over eyes (Hide and Seek) -->
+  <g>
+    <rect x="86" y="196" width="14" height="36" rx="6" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="106" y="196" width="14" height="36" rx="6" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="93" cy="234" rx="9" ry="5" fill="#7A5A4A"/>
+    <ellipse cx="113" cy="234" rx="9" ry="5" fill="#7A5A4A"/>
+    <rect x="80" y="148" width="46" height="54" rx="14" fill="#B87B64" stroke="#965E49" stroke-width="2"/>
+    <!-- Arms up covering eyes -->
+    <path d="M84 156 L88 126" stroke="#E5B9A0" stroke-width="9" stroke-linecap="round"/>
+    <path d="M122 156 L118 126" stroke="#E5B9A0" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="103" cy="122" r="21" fill="#E5B9A0" stroke="#965E49" stroke-width="2"/>
+    <path d="M82 120 C82 98 124 98 124 120 C116 108 90 108 82 120 Z" fill="#5A3E32"/>
+    <!-- Hands over eyes -->
+    <rect x="84" y="114" width="14" height="12" rx="5" fill="#E5B9A0" stroke="#965E49" stroke-width="2"/>
+    <rect x="108" y="114" width="14" height="12" rx="5" fill="#E5B9A0" stroke="#965E49" stroke-width="2"/>
+  </g>
+
+  <!-- Counting speech bubble -->
+  <g>
+    <rect x="52" y="38" width="114" height="42" rx="20" fill="#FFFFFF" stroke="#965E49" stroke-width="2"/>
+    <path d="M100 80 L94 93 L112 80" fill="#FFFFFF" stroke="#965E49" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="99" y1="80" x2="113" y2="80" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="109" y="64" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#965E49">"1, 2, 3..."</text>
+  </g>
+
+  <!-- Child hiding quietly behind cozy armchair -->
+  <g>
+    <!-- Child peeking from right side of chair -->
+    <circle cx="294" cy="134" r="20" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M274 132 C274 112 314 112 314 132 C306 120 282 120 274 132 Z" fill="#B88E68"/>
+    <circle cx="288" cy="135" r="2.2" fill="#5A3E32"/>
+    <circle cx="300" cy="135" r="2.2" fill="#5A3E32"/>
+    <path d="M289 143 Q294 147 299 143" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+    <!-- Finger to lips "shh" -->
+    <rect x="278" y="156" width="38" height="48" rx="12" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="282" y="200" width="12" height="32" rx="5" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="300" y="200" width="12" height="32" rx="5" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+
+    <!-- Cozy Armchair in foreground -->
+    <rect x="218" y="138" width="68" height="76" rx="16" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+    <rect x="212" y="176" width="80" height="38" rx="10" fill="#B87B64" stroke="#965E49" stroke-width="2"/>
+    <rect x="224" y="214" width="10" height="18" rx="3" fill="#7A5A4A"/>
+    <rect x="270" y="214" width="10" height="18" rx="3" fill="#7A5A4A"/>
+  </g>
+</svg>

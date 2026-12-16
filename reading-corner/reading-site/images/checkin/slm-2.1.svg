@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Table -->
+  <rect x="86" y="170" width="228" height="10" rx="4" fill="#DFC3A8" stroke="#B89678" stroke-width="1.5"/>
+  <rect x="98" y="180" width="8" height="48" rx="2" fill="#C9A88C"/>
+  <rect x="294" y="180" width="8" height="48" rx="2" fill="#C9A88C"/>
+
+  <!-- Cup of juice on table -->
+  <path d="M206 142 H228 L225 170 H209 Z" fill="#E6B25E" stroke="#B87B64" stroke-width="1.5"/>
+  <line x1="218" y1="128" x2="216" y2="144" stroke="#8FA695" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Speech bubble: "I want juice" -->
+  <rect x="100" y="64" width="106" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="122,98 114,108 130,98" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="153" y="86" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">I want juice</text>
+
+  <!-- Child on left using carrier phrase -->
+  <g>
+    <rect x="66" y="146" width="8" height="82" rx="3" fill="#8FA695"/>
+    <rect x="66" y="186" width="38" height="7" rx="3" fill="#6D8A76"/>
+    <path d="M80 148 C76 164, 78 184, 88 190 L110 188 C112 172, 108 154, 100 146 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M104 156 L186 156" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="92" cy="126" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M78 122 C80 108, 98 106, 106 116 C108 122, 106 128, 102 128 C96 118, 86 118, 78 122 Z" fill="#B88E68"/>
+    <circle cx="99" cy="125" r="1.5" fill="#4E382E"/>
+    <path d="M96 132 Q100 135 103 132" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

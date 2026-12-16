@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M64 220 L336 220 L364 276 L36 276 Z" fill="#C88972"/>
+
+  <!-- Speech bubble: "Running!" -->
+  <rect x="92" y="88" width="84" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="108,122 100,132 116,122" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="134" y="110" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Running!</text>
+
+  <!-- Child on left describing action happening right now -->
+  <g>
+    <path d="M106 202 C98 214, 100 236, 110 242 L134 242 C138 228, 134 208, 124 200 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M106 236 L86 244 C82 246, 84 252, 90 250 L114 242 Z" fill="#F0CBB5"/>
+    <circle cx="116" cy="180" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M102 176 C104 162, 122 160, 130 170 C132 176, 130 182, 126 182 C120 172, 110 172, 102 176 Z" fill="#B88E68"/>
+    <circle cx="123" cy="179" r="1.6" fill="#4E382E"/>
+    <path d="M120 186 Q124 189 127 186" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Peer running on right with motion lines -->
+  <g>
+    <circle cx="280" cy="130" r="14" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M268 126 C270 114, 290 114, 292 126 Z" fill="#7A5A4A"/>
+    <path d="M276 146 L268 184 L248 206 M276 164 L298 186 L288 212 M274 152 L296 148 M274 152 L254 162" stroke="#B87B64" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M236 148 L250 148 M232 162 L246 162" stroke="#FAF8F5" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

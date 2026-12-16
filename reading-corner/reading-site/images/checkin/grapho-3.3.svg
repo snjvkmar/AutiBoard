@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Picture Card of a Dog -->
+  <g>
+    <rect x="64" y="64" width="112" height="106" rx="10" fill="#FFFFFF" stroke="#965E49" stroke-width="2.5"/>
+    <!-- Simple Dog -->
+    <ellipse cx="120" cy="126" rx="24" ry="15" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+    <circle cx="140" cy="108" r="13" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+    <ellipse cx="134" cy="108" rx="4" ry="7" fill="#965E49"/>
+    <circle cx="144" cy="106" r="2" fill="#5A3E32"/>
+    <line x1="104" y1="140" x2="98" y2="152" stroke="#965E49" stroke-width="3" stroke-linecap="round"/>
+    <line x1="134" y1="140" x2="142" y2="152" stroke="#965E49" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Arrow to Writing Paper -->
+  <path d="M182 118 L210 118" stroke="#6D8A76" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <path d="M204 113 L212 118 L204 123" stroke="#6D8A76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Child's Paper with "Dog run" written -->
+  <rect x="218" y="64" width="128" height="154" rx="10" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <line x1="234" y1="138" x2="330" y2="138" stroke="#DCE6EB" stroke-width="2"/>
+  <text x="282" y="132" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#3B6754">Dog run</text>
+</svg>

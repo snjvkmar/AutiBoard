@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M64 220 L336 220 L364 276 L36 276 Z" fill="#C88972"/>
+
+  <!-- Speech bubble: "Big red ball" -->
+  <rect x="132" y="84" width="106" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="154,118 146,128 162,118" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="185" y="106" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Big red ball</text>
+
+  <!-- Child pointing to the big red ball -->
+  <g>
+    <path d="M116 202 C108 214, 110 236, 120 242 L144 242 C148 228, 144 208, 134 200 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M116 236 L96 244 C92 246, 94 252, 100 250 L124 242 Z" fill="#F0CBB5"/>
+    <path d="M140 212 L192 226" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="126" cy="180" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M112 176 C114 162, 132 160, 140 170 C142 176, 140 182, 136 182 C130 172, 120 172, 112 176 Z" fill="#B88E68"/>
+    <circle cx="133" cy="179" r="1.6" fill="#4E382E"/>
+    <path d="M130 186 Q134 189 137 186" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Big red/terracotta ball -->
+  <circle cx="246" cy="226" r="32" fill="#C8533B" stroke="#89331D" stroke-width="2"/>
+  <path d="M226 210 Q246 226 266 242" stroke="#F9DCD5" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

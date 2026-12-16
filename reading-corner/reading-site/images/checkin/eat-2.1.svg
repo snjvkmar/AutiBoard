@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Table -->
+  <rect x="64" y="182" width="272" height="14" rx="5" fill="#D5B293" stroke="#965E49" stroke-width="2"/>
+  <rect x="82" y="196" width="12" height="38" rx="3" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+  <rect x="306" y="196" width="12" height="38" rx="3" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+
+  <!-- Cup on Table -->
+  <path d="M214 134 L258 134 L252 182 L220 182 Z" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <!-- Water inside cup -->
+  <path d="M218 156 L254 156 L251 180 L221 180 Z" fill="#DCE6EB"/>
+
+  <!-- Small Pitcher pouring water steadily -->
+  <g transform="rotate(35 162 96)">
+    <path d="M138 72 L182 72 L188 122 L134 122 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <path d="M134 84 C122 84 122 110 134 110" stroke="#6D8A76" stroke-width="4" fill="none"/>
+  </g>
+  <!-- Water stream -->
+  <path d="M196 106 Q226 116 234 154" stroke="#6D8A76" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

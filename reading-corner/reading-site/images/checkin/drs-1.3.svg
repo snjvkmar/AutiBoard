@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Left & Right Shoes side by side on floor mat -->
+  <rect x="74" y="210" width="252" height="28" rx="8" fill="#E3C0B2" opacity="0.6" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Left Shoe -->
+  <g>
+    <path d="M108 164 L142 164 L154 202 C158 214 148 220 132 220 L106 220 C98 220 96 212 100 202 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="2.5"/>
+    <rect x="98" y="214" width="58" height="8" rx="4" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+    <text x="126" y="148" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#3B6754">L</text>
+  </g>
+
+  <!-- Right Shoe -->
+  <g>
+    <path d="M258 164 L292 164 L300 202 C304 212 302 220 294 220 L268 220 C252 220 242 214 246 202 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="2.5"/>
+    <rect x="244" y="214" width="58" height="8" rx="4" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+    <text x="274" y="148" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#3B6754">R</text>
+  </g>
+
+  <!-- Gentle Checkmark between them -->
+  <circle cx="200" cy="186" r="15" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  <path d="M193 186 L198 191 L208 181" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

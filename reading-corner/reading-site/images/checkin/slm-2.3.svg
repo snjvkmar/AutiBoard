@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M64 220 L336 220 L364 276 L36 276 Z" fill="#C88972"/>
+
+  <!-- Speech bubble: "Dog eat food" -->
+  <rect x="92" y="84" width="112" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="114,118 106,128 122,118" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="148" y="106" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Dog eat food</text>
+
+  <!-- Child watching dog eat -->
+  <g>
+    <path d="M106 202 C98 214, 100 236, 110 242 L134 242 C138 228, 134 208, 124 200 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M106 236 L86 244 C82 246, 84 252, 90 250 L114 242 Z" fill="#F0CBB5"/>
+    <circle cx="116" cy="180" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M102 176 C104 162, 122 160, 130 170 C132 176, 130 182, 126 182 C120 172, 110 172, 102 176 Z" fill="#B88E68"/>
+    <circle cx="123" cy="179" r="1.6" fill="#4E382E"/>
+    <path d="M120 186 Q124 189 127 186" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Friendly dog eating from a food bowl -->
+  <g>
+    <path d="M214 236 H244 C242 248, 216 248, 214 236 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <ellipse cx="272" cy="222" rx="22" ry="14" fill="#B87B64"/>
+    <circle cx="248" cy="214" r="12" fill="#B87B64"/>
+    <ellipse cx="244" cy="216" rx="4" ry="7" fill="#89331D"/>
+    <rect x="256" y="232" width="6" height="14" rx="2" fill="#965E49"/>
+    <rect x="282" y="232" width="6" height="14" rx="2" fill="#965E49"/>
+  </g>
+</svg>

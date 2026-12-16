@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Chair 1: Wooden Dining Chair -->
+  <g>
+    <rect x="66" y="132" width="44" height="46" rx="4" fill="#D5B293" stroke="#965E49" stroke-width="2"/>
+    <rect x="62" y="178" width="52" height="10" rx="3" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+    <rect x="66" y="188" width="8" height="38" rx="2" fill="#965E49"/>
+    <rect x="102" y="188" width="8" height="38" rx="2" fill="#965E49"/>
+  </g>
+
+  <!-- Chair 2: Cozy Beanbag -->
+  <g>
+    <path d="M158 220 C154 186 176 164 200 164 C224 164 246 186 242 220 C242 228 158 228 158 220 Z" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+    <path d="M174 188 Q200 198 226 188" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Chair 3: Park Bench / Stool -->
+  <g>
+    <rect x="274" y="156" width="76" height="22" rx="4" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="270" y="182" width="84" height="10" rx="3" fill="#6D8A76" stroke="#3B6754" stroke-width="2"/>
+    <rect x="280" y="192" width="8" height="34" rx="2" fill="#5A3E32"/>
+    <rect x="336" y="192" width="8" height="34" rx="2" fill="#5A3E32"/>
+  </g>
+
+  <!-- Unifying "Chair" label & connectors -->
+  <rect x="148" y="42" width="104" height="42" rx="21" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <text x="200" y="68" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#3B6754">"Chair"</text>
+
+  <line x1="172" y1="84" x2="92" y2="122" stroke="#6D8A76" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="200" y1="84" x2="200" y2="152" stroke="#6D8A76" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="228" y1="84" x2="312" y2="146" stroke="#6D8A76" stroke-width="2" stroke-dasharray="4 4"/>
+</svg>

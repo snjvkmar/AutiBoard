@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+  <ellipse cx="200" cy="242" rx="135" ry="26" fill="#E3C0B2" opacity="0.5"/>
+
+  <!-- Musical notes -->
+  <g stroke="#C88972" stroke-width="2" fill="#C88972">
+    <circle cx="195" cy="48" r="3.5"/>
+    <line x1="198.5" y1="48" x2="198.5" y2="33" stroke-width="2"/>
+    <path d="M198.5 33 L208 30 L208 35 L198.5 38 Z"/>
+  </g>
+
+  <!-- Adult on left singing/pausing -->
+  <g>
+    <rect x="82" y="182" width="18" height="46" rx="8" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="106" y="182" width="18" height="46" rx="8" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="91" cy="230" rx="11" ry="6" fill="#7A5A4A"/>
+    <ellipse cx="115" cy="230" rx="11" ry="6" fill="#7A5A4A"/>
+    <rect x="74" y="122" width="58" height="66" rx="18" fill="#B87B64" stroke="#965E49" stroke-width="2"/>
+    <path d="M130 134 C146 142 150 156 140 166" stroke="#B87B64" stroke-width="14" stroke-linecap="round"/>
+    <path d="M130 134 C146 142 150 156 140 166" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="139" cy="168" r="7" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <circle cx="103" cy="94" r="24" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M79 92 C79 72 127 72 127 92 C119 80 88 80 79 92 Z" fill="#7A5A4A"/>
+    <circle cx="82" cy="86" r="10" fill="#7A5A4A"/>
+    <circle cx="98" cy="94" r="2.2" fill="#5A3E32"/>
+    <circle cx="112" cy="94" r="2.2" fill="#5A3E32"/>
+    <path d="M99 103 Q105 108 111 103" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Child on right filling in the word -->
+  <g>
+    <rect x="258" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="278" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="265" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <ellipse cx="285" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <rect x="252" y="148" width="46" height="54" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+    <rect x="254" y="164" width="42" height="38" rx="10" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <path d="M252 158 C238 150 234 138 238 128" stroke="#F0CBB5" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="238" cy="126" r="5" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M298 158 C310 166 310 180 304 186" stroke="#F0CBB5" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="304" cy="187" r="5" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <circle cx="275" cy="122" r="22" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M253 120 C253 98 297 98 297 120 C289 108 261 108 253 120 Z" fill="#B88E68"/>
+    <circle cx="268" cy="122" r="2.2" fill="#5A3E32"/>
+    <circle cx="282" cy="122" r="2.2" fill="#5A3E32"/>
+    <path d="M269 131 Q275 137 281 131" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Adult Speech Bubble -->
+  <g>
+    <rect x="34" y="28" width="152" height="42" rx="20" fill="#FFFFFF" stroke="#965E49" stroke-width="2"/>
+    <path d="M96 70 L90 83 L108 70" fill="#FFFFFF" stroke="#965E49" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="95" y1="70" x2="109" y2="70" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="110" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#965E49">"Twinkle, twinkle..."</text>
+  </g>
+
+  <!-- Child Speech Bubble -->
+  <g>
+    <rect x="232" y="42" width="112" height="44" rx="22" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+    <path d="M276 86 L270 98 L288 86" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="275" y1="86" x2="289" y2="86" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="288" y="69" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#3B6754">"Star!"</text>
+  </g>
+</svg>

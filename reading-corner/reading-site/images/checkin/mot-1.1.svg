@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Wooden Stairs on Right -->
+  <g>
+    <rect x="216" y="196" width="136" height="38" rx="4" fill="#D5B293" stroke="#965E49" stroke-width="2"/>
+    <rect x="256" y="164" width="96" height="32" rx="4" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+    <rect x="296" y="132" width="56" height="32" rx="4" fill="#D5B293" stroke="#965E49" stroke-width="2"/>
+  </g>
+
+  <!-- Child stepping smoothly up stairs -->
+  <g>
+    <!-- Back leg on step 1 -->
+    <path d="M210 166 L226 194" stroke="#8FA695" stroke-width="14" stroke-linecap="round"/>
+    <!-- Front leg stepping onto step 2 -->
+    <path d="M226 156 L266 160" stroke="#8FA695" stroke-width="14" stroke-linecap="round"/>
+    <rect x="196" y="112" width="44" height="52" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+    <rect x="198" y="128" width="40" height="36" rx="10" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <circle cx="218" cy="86" r="21" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M197 84 C197 64 239 64 239 84 C231 72 205 72 197 84 Z" fill="#B88E68"/>
+    <circle cx="222" cy="86" r="2.2" fill="#5A3E32"/>
+    <circle cx="233" cy="86" r="2.2" fill="#5A3E32"/>
+    <path d="M220 95 Q226 99 232 95" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M64 220 L336 220 L364 276 L36 276 Z" fill="#C88972"/>
+
+  <!-- Adult speech bubble: "Ah" -->
+  <rect x="136" y="76" width="52" height="34" rx="12" fill="#FFFFFF" stroke="#B87B64" stroke-width="2"/>
+  <polygon points="148,110 140,120 156,110" fill="#FFFFFF" stroke="#B87B64" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="162" y="98" text-anchor="middle" fill="#A84A32" font-family="sans-serif" font-size="16" font-weight="bold">Ah</text>
+
+  <!-- Child echo speech bubble: "Ah" -->
+  <rect x="216" y="106" width="52" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="254,140 262,150 246,140" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="242" y="128" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="16" font-weight="bold">Ah</text>
+
+  <!-- Adult on left -->
+  <g>
+    <path d="M114 212 C114 212, 144 214, 150 226 C154 234, 132 240, 112 236 Z" fill="#8F9E8F" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M98 164 C96 186, 98 208, 114 216 L136 214 C140 196, 136 172, 126 162 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <circle cx="114" cy="140" r="17" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M96 142 C94 124, 110 116, 124 122 C132 126, 134 134, 130 138 C122 130, 108 132, 100 146 Z" fill="#7A5A4A"/>
+    <circle cx="121" cy="139" r="1.6" fill="#4E382E"/>
+    <ellipse cx="124" cy="147" rx="3.5" ry="2.5" fill="#A84A32"/>
+  </g>
+
+  <!-- Child on right echoing the sound -->
+  <g>
+    <path d="M258 202 C250 214, 252 236, 262 242 L286 242 C290 228, 286 208, 276 200 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M258 236 L238 244 C234 246, 236 252, 242 250 L266 242 Z" fill="#F0CBB5"/>
+    <circle cx="268" cy="180" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M254 176 C256 162, 274 160, 282 170 C284 176, 282 182, 278 182 C272 172, 262 172, 254 176 Z" fill="#B88E68"/>
+    <circle cx="261" cy="179" r="1.6" fill="#4E382E"/>
+    <ellipse cx="260" cy="186" rx="3" ry="2.2" fill="#A84A32"/>
+  </g>
+</svg>

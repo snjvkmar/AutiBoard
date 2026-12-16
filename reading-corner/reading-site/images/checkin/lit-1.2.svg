@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Desk -->
+  <rect x="52" y="180" width="296" height="14" rx="5" fill="#D5B293" stroke="#965E49" stroke-width="2"/>
+  <rect x="70" y="194" width="12" height="40" rx="3" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+  <rect x="318" y="194" width="12" height="40" rx="3" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+
+  <!-- Uppercase Cards (Top Row) -->
+  <rect x="92" y="54" width="58" height="58" rx="10" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <text x="121" y="93" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#3B6754">A</text>
+
+  <rect x="250" y="54" width="58" height="58" rx="10" fill="#FFFFFF" stroke="#965E49" stroke-width="2.5"/>
+  <text x="279" y="93" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#965E49">B</text>
+
+  <!-- Lowercase Cards (Bottom Row on Desk) -->
+  <rect x="92" y="142" width="58" height="52" rx="10" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <text x="121" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#3B6754">a</text>
+
+  <rect x="250" y="142" width="58" height="52" rx="10" fill="#FFFFFF" stroke="#965E49" stroke-width="2.5"/>
+  <text x="279" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#965E49">b</text>
+
+  <!-- Matching Connectors -->
+  <line x1="121" y1="112" x2="121" y2="142" stroke="#6D8A76" stroke-width="3" stroke-dasharray="4 3"/>
+  <line x1="279" y1="112" x2="279" y2="142" stroke="#C88972" stroke-width="3" stroke-dasharray="4 3"/>
+  <circle cx="200" cy="126" r="14" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  <path d="M194 126 L198 130 L206 122" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

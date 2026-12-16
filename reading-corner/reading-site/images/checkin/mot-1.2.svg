@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Child balancing steadily on one foot & kicking/catching ball -->
+  <g>
+    <!-- Standing leg -->
+    <rect x="156" y="196" width="14" height="38" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="163" cy="236" rx="9" ry="5" fill="#C88972"/>
+    <!-- Lifted leg kicking -->
+    <path d="M174 196 L208 214" stroke="#8FA695" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="212" cy="216" rx="9" ry="5" fill="#C88972"/>
+
+    <rect x="144" y="146" width="46" height="54" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+    <rect x="146" y="162" width="42" height="38" rx="10" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <!-- Balance arms out -->
+    <path d="M144 156 L112 146" stroke="#F0CBB5" stroke-width="9" stroke-linecap="round"/>
+    <path d="M190 156 L222 146" stroke="#F0CBB5" stroke-width="9" stroke-linecap="round"/>
+
+    <circle cx="167" cy="120" r="22" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M145 118 C145 96 189 96 189 118 C181 106 153 106 145 118 Z" fill="#B88E68"/>
+    <circle cx="162" cy="120" r="2.2" fill="#5A3E32"/>
+    <circle cx="176" cy="120" r="2.2" fill="#5A3E32"/>
+    <path d="M163 129 Q169 135 175 129" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Terracotta Ball -->
+  <circle cx="258" cy="210" r="18" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+  <path d="M244 202 Q258 210 272 202" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round"/>
+</svg>

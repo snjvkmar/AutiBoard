@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Swing ropes & seat -->
+  <line x1="208" y1="0" x2="208" y2="178" stroke="#B88E68" stroke-width="3"/>
+  <line x1="252" y1="0" x2="252" y2="178" stroke="#B88E68" stroke-width="3"/>
+  <rect x="200" y="176" width="60" height="8" rx="4" fill="#D47A5E" stroke="#A84A32" stroke-width="1.5"/>
+
+  <!-- Speech bubble: "Push!" -->
+  <rect x="132" y="70" width="64" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="184,104 192,114 176,104" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="164" y="92" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Push!</text>
+
+  <!-- Child on swing looking back happily -->
+  <g>
+    <path d="M216 142 C210 156, 212 174, 222 178 L244 178 C248 164, 244 146, 236 140 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M214 176 L194 188" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="228" cy="122" r="14.5" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M214 118 C216 104, 234 102, 242 112 C244 118, 242 124, 238 124 C232 114, 222 114, 214 118 Z" fill="#B88E68"/>
+    <circle cx="234" cy="121" r="1.5" fill="#4E382E"/>
+    <path d="M232 128 Q236 131 239 128" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Adult standing behind swing ready to push -->
+  <g>
+    <path d="M294 184 L286 236 L298 238 L308 186 Z" fill="#8F9E8F" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M308 184 L320 234 L332 230 L318 182 Z" fill="#7D8E7D" stroke="#6E7C6E" stroke-width="1.5"/>
+    <path d="M290 126 C288 152, 290 180, 294 188 L322 186 C324 162, 322 138, 312 124 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M292 142 L258 154" stroke="#B87B64" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="304" cy="104" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M288 102 C290 84, 308 82, 320 92 C326 98, 324 106, 320 108 C314 98, 300 96, 288 102 Z" fill="#7A5A4A"/>
+    <circle cx="297" cy="103" r="1.6" fill="#4E382E"/>
+    <path d="M294 110 Q298 113 301 110" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

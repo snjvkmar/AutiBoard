@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Small Side Table with Cup -->
+  <g>
+    <rect x="242" y="172" width="94" height="12" rx="4" fill="#D5B293" stroke="#965E49" stroke-width="2"/>
+    <rect x="254" y="184" width="10" height="48" rx="3" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+    <rect x="314" y="184" width="10" height="48" rx="3" fill="#C49A78" stroke="#965E49" stroke-width="2"/>
+    <!-- Cup of broccoli/drink -->
+    <path d="M276 144 L302 144 L298 172 L280 172 Z" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+    <ellipse cx="289" cy="144" rx="13" ry="4" fill="#E3C0B2" stroke="#965E49" stroke-width="2"/>
+  </g>
+
+  <!-- Child calmly raising hand to decline -->
+  <g>
+    <!-- Legs -->
+    <rect x="114" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="134" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="121" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <ellipse cx="141" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <!-- Body -->
+    <rect x="108" y="148" width="46" height="54" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+    <rect x="110" y="164" width="42" height="38" rx="10" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <!-- Raised open palm ("no thank you" gesture) -->
+    <path d="M154 160 C174 156 184 146 190 134" stroke="#F0CBB5" stroke-width="10" stroke-linecap="round"/>
+    <path d="M154 160 C174 156 184 146 190 134" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+    <rect x="184" y="122" width="14" height="16" rx="6" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <!-- Left arm -->
+    <path d="M108 158 C96 168 96 180 102 186" stroke="#F0CBB5" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="102" cy="187" r="5" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <!-- Head -->
+    <circle cx="131" cy="122" r="22" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M109 120 C109 98 153 98 153 120 C145 108 117 108 109 120 Z" fill="#B88E68"/>
+    <circle cx="124" cy="122" r="2.2" fill="#5A3E32"/>
+    <circle cx="139" cy="122" r="2.2" fill="#5A3E32"/>
+    <line x1="126" y1="132" x2="136" y2="132" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Speech Bubble -->
+  <g>
+    <rect x="76" y="36" width="166" height="46" rx="22" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+    <path d="M132 82 L126 95 L144 82" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="131" y1="82" x2="145" y2="82" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="159" y="64" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#3B6754">"I don't want"</text>
+  </g>
+</svg>

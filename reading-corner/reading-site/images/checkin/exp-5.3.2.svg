@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="200" width="400" height="100" fill="#EFE6DC"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <rect x="44" y="88" width="312" height="142" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Speech bubble: "Big!" -->
+  <rect x="108" y="34" width="66" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="134,68 142,78 150,68" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="141" y="56" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Big!</text>
+
+  <!-- Big ball on left -->
+  <circle cx="142" cy="158" r="42" fill="#D47A5E" stroke="#A84A32" stroke-width="2"/>
+
+  <!-- Little ball on right -->
+  <circle cx="276" cy="182" r="18" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+
+  <!-- Child's hand pointing to the Big ball -->
+  <path d="M168 264 L148 192" stroke="#F0CBB5" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="147" cy="188" r="7" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+</svg>

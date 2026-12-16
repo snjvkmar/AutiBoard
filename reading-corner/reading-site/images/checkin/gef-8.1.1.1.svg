@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Wall Hook Strip & Backpack/Coat -->
+  <g>
+    <rect x="206" y="88" width="132" height="14" rx="5" fill="#D5B293" stroke="#965E49" stroke-width="2"/>
+    <!-- Hook 1 with Coat -->
+    <circle cx="236" cy="95" r="4" fill="#7A5A4A"/>
+    <path d="M222 102 L250 102 L256 154 L216 154 Z" fill="#C88972" stroke="#965E49" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Hook 2 empty for backpack -->
+    <circle cx="306" cy="95" r="4" fill="#7A5A4A"/>
+  </g>
+
+  <!-- Neat Shoe Mat & Shoes -->
+  <g>
+    <rect x="218" y="218" width="106" height="22" rx="6" fill="#E3C0B2" stroke="#965E49" stroke-width="2"/>
+    <ellipse cx="252" cy="222" rx="11" ry="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="288" cy="222" rx="11" ry="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  </g>
+
+  <!-- Child hanging up backpack -->
+  <g>
+    <rect x="118" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="138" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="125" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <ellipse cx="145" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <rect x="112" y="148" width="46" height="54" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+    <rect x="114" y="164" width="42" height="38" rx="10" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <!-- Arm reaching up to hang backpack -->
+    <path d="M156 156 L284 114" stroke="#F0CBB5" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="288" cy="112" r="5" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <!-- Backpack being hung -->
+    <rect x="284" y="114" width="38" height="44" rx="10" fill="#E3B26F" stroke="#965E49" stroke-width="2"/>
+    <rect x="292" y="132" width="22" height="16" rx="4" fill="#C88972" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M296 114 Q306 100 312 114" stroke="#965E49" stroke-width="3" stroke-linecap="round"/>
+    <!-- Head -->
+    <circle cx="135" cy="122" r="22" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M113 120 C113 98 157 98 157 120 C149 108 121 108 113 120 Z" fill="#B88E68"/>
+    <circle cx="138" cy="122" r="2.2" fill="#5A3E32"/>
+    <circle cx="150" cy="122" r="2.2" fill="#5A3E32"/>
+    <path d="M136 131 Q142 136 148 131" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtle Checkmark Badge -->
+  <circle cx="342" cy="54" r="16" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  <path d="M335 54 L340 59 L350 49" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

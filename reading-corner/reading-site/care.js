@@ -23,7 +23,8 @@
 
   /* every activity the plan can use: home tiles + do-together cards */
   function activities(stories, together) {
-    var out = (stories || []).map(function (s) {
+    var HIDE = { "norsk-vocab": 1 };   // still in Kid zone, but not offered as a grown-up activity or in plans
+    var out = (stories || []).filter(function (s) { return !HIDE[s.id]; }).map(function (s) {
       return { id: s.id, title: s.title, goal: s.goal || s.title, skills: s.skills || [], link: s.link || "", cover: s.cover, coverImg: s.coverImg, kind: "app" };
     });
     ((together && together.cards) || []).forEach(function (c) {
@@ -170,27 +171,43 @@
 
   /* ---------- spider chart ---------- */
   var NS = "http://www.w3.org/2000/svg";
+  // one colour per pillar, in framework order
+  // warm pillar palette, from the Strengths map reference design
+  var PILLAR_COLORS = ["#8B3A1F", "#CF5B35", "#D9912A", "#6E9A4B", "#3F6B55", "#075E5A", "#2F6C8E", "#4C5D9A", "#74518E", "#A14466"];
+  function pillarColor(i) { return PILLAR_COLORS[i % PILLAR_COLORS.length]; }
   function spider(svg, rows, opts) {
     opts = opts || {};
     var w = svg.clientWidth || 320, mini = w < 300;
     var pad = mini ? w * 0.25 : Math.min(120, w * 0.27);
-    var h = Math.min(w * 0.86, 560);
-    var r = Math.min(w / 2 - pad, h / 2 - (mini ? 22 : 34)), cx = w / 2, cy = h / 2, n = rows.length;
+    var h = opts.dotsOnly ? w * 0.84 : Math.min(w * 0.86, 560);
+    var r = opts.dotsOnly ? w * 0.29 : Math.min(w / 2 - pad, h / 2 - (mini ? 22 : 34)), cx = w / 2, cy = h / 2, n = rows.length;
     svg.setAttribute("viewBox", "0 0 " + w + " " + h); svg.setAttribute("height", h);
     function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r * v / 3, cy + Math.sin(a) * r * v / 3]; }
     function poly(vals) { return vals.map(function (v, i) { return pt(i, v || 0).join(","); }).join(" "); }
     var o = "";
-    for (var k = 1; k <= 3; k++) o += '<polygon points="' + poly(rows.map(function () { return k; })) + '" fill="none" stroke="var(--line)" stroke-width="1"/>';
-    rows.forEach(function (row, i) { var p = pt(i, 3); o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="var(--line)"/>'; });
+    var gridC = opts.dotsOnly ? "#DCC3BC" : "var(--line)", spokeC = opts.dotsOnly ? "#E9E5E3" : "var(--line)";
+    for (var k = 1; k <= 3; k++) o += '<polygon points="' + poly(rows.map(function () { return k; })) + '" fill="none" stroke="' + gridC + '" stroke-width="1.2"/>';
+    rows.forEach(function (row, i) { var p = pt(i, 3); o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="' + spokeC + '"/>'; });
     if (!mini) [1, 2, 3].forEach(function (k) {
-      var p = pt(0, k); o += '<text x="' + (p[0] + 6) + '" y="' + (p[1] + 4) + '" class="sp-ring">' + esc(WORDS[k][window.LANG === "no" ? 1 : 0]) + "</text>";
+      var p = pt(0, k);
+      if (opts.dotsOnly) o += '<text x="' + (p[0] + w * 0.013) + '" y="' + (p[1] + w * 0.026) + '" class="sp-ring" style="font-size:' + Math.max(11, Math.round(w * 0.021)) + 'px">' + esc(WORDS[k][window.LANG === "no" ? 1 : 0]) + "</text>";
+      else o += '<text x="' + (p[0] + 6) + '" y="' + (p[1] + 4) + '" class="sp-ring">' + esc(WORDS[k][window.LANG === "no" ? 1 : 0]) + "</text>";
     });
     if (rows.some(function (x) { return x.prev !== null; }))
       o += '<polygon points="' + poly(rows.map(function (x) { return x.prev; })) + '" fill="none" stroke="var(--ink-soft)" stroke-width="2" stroke-dasharray="5 4"/>';
     if (rows.some(function (x) { return x.now !== null; })) {
-      o += '<polygon points="' + poly(rows.map(function (x) { return x.now; })) + '" fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>';
-      rows.forEach(function (x, i) { if (x.now === null) return; var p = pt(i, x.now); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 3 : 5) + '" fill="var(--accent)"' + (x.faded ? ' fill-opacity=".4"' : "") + "/>"; });
+      var shapeC = opts.dotsOnly ? "#8B3A1F" : "var(--accent)";
+      o += '<polygon points="' + poly(rows.map(function (x) { return x.now; })) + '" fill="' + shapeC + '" fill-opacity=".18" stroke="' + shapeC + '" stroke-width="2.5" stroke-linejoin="round"/>';
+      rows.forEach(function (x, i) { if (x.now === null) return; var p = pt(i, x.now); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 3 : 6) + '" fill="' + pillarColor(i) + '" stroke="#fff" stroke-width="2"' + (x.faded ? ' fill-opacity=".4"' : "") + "/>"; });
     }
+    if (opts.dotsOnly) {
+      rows.forEach(function (x, i) { var p = pt(i, 3.33); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + Math.max(6, w * 0.012) + '" fill="' + pillarColor(i) + '"><title>' + esc(tx(x.dim.title)) + "</title></circle>"; });
+      o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + Math.max(5, w * 0.011) + '" fill="#DCC3BC"/>';
+      svg.innerHTML = o; svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", L("Spider chart: ", "Edderkoppdiagram: ") + rows.map(function (x) { return tx(x.dim.title) + " " + word(x.now); }).join(", "));
+      return;
+    }
+    rows.forEach(function (x, i) { var p = pt(i, 3); o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (mini ? 2.5 : 4) + '" fill="' + pillarColor(i) + '"/>'; });
     rows.forEach(function (x, i) {
       var a = -Math.PI / 2 + i * 2 * Math.PI / n, c = Math.cos(a), s = Math.sin(a), off = mini ? 8 : 16;
       var X = cx + c * (r + off), Y = cy + s * (r + off);
@@ -201,17 +218,18 @@
       else if (x.faded) lines.push(L("few answers", "få svar"));
       var lh = mini ? 12 : 16;
       var y0 = Y + (s > 0.3 ? 10 : s < -0.3 ? -(lines.length - 1) * lh - 2 : 4 - (lines.length - 1) * lh / 2);
-      o += '<text class="sp-label' + (mini ? " mini" : "") + (x.now === null || x.faded ? " dim" : "") + '" text-anchor="' + anc + '" x="' + X + '" y="' + y0 + '">' +
-        lines.map(function (l, j) { return '<tspan x="' + X + '" dy="' + (j ? lh : 0) + '">' + esc(l) + "</tspan>"; }).join("") + "</text>";
+      var nl = lines.length - (x.now === null || x.faded ? 1 : 0);
+      o += '<text class="sp-label' + (mini ? " mini" : "") + '" text-anchor="' + anc + '" x="' + X + '" y="' + y0 + '">' +
+        lines.map(function (l, j) { return '<tspan x="' + X + '" dy="' + (j ? lh : 0) + '"' + (j < nl ? ' fill="' + pillarColor(i) + '" font-weight="700"' : ' class="sp-note"') + '>' + esc(l) + "</tspan>"; }).join("") + "</text>";
     });
     svg.innerHTML = o;
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", L("Spider chart: ", "Edderkoppdiagram: ") + rows.map(function (x) { return tx(x.dim.title) + " " + word(x.now); }).join(", "));
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function spiderLive(svg, rows) {
-    spider(svg, rows);
-    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { spider(svg, rows); }); ro.observe(svg); }
+  function spiderLive(svg, rows, opts) {
+    spider(svg, rows, opts);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { spider(svg, rows, opts); }); ro.observe(svg); }
   }
 
   /* ---------- practice notes: saved now, or queued until online ---------- */
@@ -236,6 +254,6 @@
     api: api, load: load, dimScores: dimScores, skillHistory: skillHistory, latestSkill: latestSkill, skillScore: skillScore,
     word: word, step: step, norm: norm, qMax: qMax, suggest: suggest, candidates: candidates, todayItems: todayItems, actById: actById,
     lastCheckin: lastCheckin, nextCheckin: nextCheckin, completed: completed, practiceCounts: practiceCounts,
-    fmtDate: fmtDate, spider: spiderLive, addPractice: addPractice, esc: esc, DAY: DAY,
+    fmtDate: fmtDate, spider: spiderLive, pillarColor: pillarColor, addPractice: addPractice, esc: esc, DAY: DAY,
   };
 })();

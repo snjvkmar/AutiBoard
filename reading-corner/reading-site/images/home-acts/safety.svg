@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Background -->
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EAE4DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#D5C8BA" stroke-width="1.5"/>
+
+  <!-- Crosswalk stripes on ground -->
+  <rect x="210" y="230" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1"/>
+  <rect x="268" y="230" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1"/>
+  <rect x="326" y="230" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1"/>
+
+  <!-- Friendly Stop / Safety Sign -->
+  <rect x="296" y="114" width="8" height="96" rx="3" fill="#89726C"/>
+  <polygon points="282,62 318,62 336,80 336,106 318,124 282,124 264,106 264,80" fill="#C8533B" stroke="#89331D" stroke-width="2"/>
+  <!-- Clear white hand / stop icon inside octagon -->
+  <rect x="288" y="84" width="24" height="22" rx="6" fill="#FFFFFF"/>
+  <line x1="292" y1="74" x2="292" y2="86" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <line x1="298" y1="71" x2="298" y2="86" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <line x1="304" y1="72" x2="304" y2="86" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <line x1="310" y1="76" x2="310" y2="86" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Parent kneeling/standing beside child, gently holding hand & pointing to Stop sign -->
+  <g>
+    <!-- Parent -->
+    <path d="M98 158 C94 182, 96 206, 108 214 L132 214 C136 196, 132 170, 120 156 Z" fill="#7D9BAE" stroke="#5F7E91" stroke-width="1.5"/>
+    <path d="M106 214 L104 246" stroke="#56423D" stroke-width="8" stroke-linecap="round"/>
+    <path d="M124 214 L128 246" stroke="#56423D" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="114" cy="134" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M98 132 C100 116, 122 114, 128 128 C122 122, 106 122, 98 132 Z" fill="#7A5A4A"/>
+    <circle cx="120" cy="133" r="1.5" fill="#4E382E"/>
+    <path d="M118 140 Q122 142 125 140" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Parent arm holding child's hand -->
+    <path d="M128 172 Q144 190 154 196" stroke="#7D9BAE" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="154" cy="196" r="4.5" fill="#F0CBB5"/>
+
+    <!-- Child looking toward the stop sign -->
+    <path d="M164 184 C160 200, 162 218, 170 224 L188 224 C190 210, 188 192, 180 184 Z" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+    <path d="M170 224 L168 246" stroke="#6D8A76" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M182 224 L184 246" stroke="#6D8A76" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="174" cy="166" r="13.5" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M161 164 C163 152, 181 150, 187 162 C181 156, 168 156, 161 164 Z" fill="#B88E68"/>
+    <circle cx="179" cy="165" r="1.4" fill="#4E382E"/>
+    <path d="M177 171 Q180 173 182 171" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

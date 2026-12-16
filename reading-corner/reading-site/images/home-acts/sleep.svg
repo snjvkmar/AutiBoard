@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Calm dusk bedroom background -->
+  <rect width="400" height="300" rx="16" fill="#F4F1EC"/>
+  <rect y="216" width="400" height="84" fill="#E7DED4"/>
+  <line x1="0" y1="216" x2="400" y2="216" stroke="#D5C8BA" stroke-width="1.5"/>
+
+  <!-- Night window with crescent moon & stars -->
+  <rect x="44" y="28" width="94" height="110" rx="8" fill="#3B4D6B" stroke="#DCC0BA" stroke-width="2.5"/>
+  <line x1="91" y1="28" x2="91" y2="138" stroke="#DCC0BA" stroke-width="2"/>
+  <line x1="44" y1="83" x2="138" y2="83" stroke="#DCC0BA" stroke-width="2"/>
+  <!-- Crescent moon -->
+  <path d="M72 48 C62 50, 58 62, 64 70 C70 77, 81 76, 85 69 C77 71, 70 65, 70 57 C70 53, 71 50, 72 48 Z" fill="#F6DFB5"/>
+  <circle cx="112" cy="54" r="2.2" fill="#F6DFB5"/>
+  <circle cx="122" cy="68" r="1.8" fill="#F6DFB5"/>
+  <circle cx="64" cy="108" r="2" fill="#F6DFB5"/>
+
+  <!-- Bed frame & headboard -->
+  <rect x="136" y="138" width="218" height="96" rx="10" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+  <!-- Pillow -->
+  <rect x="150" y="156" width="54" height="28" rx="10" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1.5"/>
+
+  <!-- Child tucked peacefully in bed -->
+  <g>
+    <circle cx="182" cy="168" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M167 166 C169 152, 191 150, 197 162 C191 157, 175 157, 167 166 Z" fill="#7A5A4A"/>
+    <!-- Closed peaceful eyes -->
+    <path d="M175 169 Q178 171 180 169" stroke="#4E382E" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M185 169 Q188 171 190 169" stroke="#4E382E" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M180 175 Q183 177 186 175" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Soft sage duvet blanket -->
+  <path d="M150 182 L344 182 L344 226 C344 232, 338 236, 332 236 L150 236 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+  <path d="M150 182 L344 182 L344 196 L150 196 Z" fill="#BDEDD5" stroke="#6D8A76" stroke-width="1.5"/>
+
+  <!-- Warm bedside table & glowing lamp -->
+  <rect x="48" y="176" width="64" height="60" rx="6" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
+  <rect x="76" y="152" width="8" height="24" fill="#965E49"/>
+  <path d="M62 152 L98 152 L90 128 L70 128 Z" fill="#F6DFB5" stroke="#D48A29" stroke-width="1.5"/>
+  <circle cx="80" cy="144" r="24" fill="#F6DFB5" fill-opacity="0.22"/>
+</svg>

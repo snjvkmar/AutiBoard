@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Easel with painting -->
+  <path d="M236 92 L212 240 M276 92 L300 240" stroke="#B88E68" stroke-width="6" stroke-linecap="round"/>
+  <rect x="218" y="88" width="76" height="92" rx="6" fill="#FFFFFF" stroke="#C7B2A3" stroke-width="2"/>
+  <!-- Cheerful painted sun & hill on easel -->
+  <circle cx="242" cy="116" r="12" fill="#E6C59E"/>
+  <path d="M224 166 Q256 140 288 166 Z" fill="#8FA695"/>
+
+  <!-- Speech bubble: "I painting" -->
+  <rect x="82" y="76" width="96" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="122,110 114,120 130,110" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="130" y="98" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">I painting</text>
+
+  <!-- Child holding paintbrush and reporting activity -->
+  <g>
+    <rect x="114" y="196" width="11" height="42" rx="5" fill="#F0CBB5"/>
+    <rect x="132" y="196" width="11" height="42" rx="5" fill="#E3B9A0"/>
+    <path d="M110 150 C106 168, 108 190, 114 198 L144 198 C148 184, 146 162, 140 150 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M140 160 L198 144" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <!-- Paintbrush -->
+    <line x1="196" y1="144" x2="220" y2="138" stroke="#A84A32" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="126" cy="128" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M112 124 C114 110, 132 108, 140 118 C142 124, 140 130, 136 130 C130 120, 120 120, 112 124 Z" fill="#B88E68"/>
+    <circle cx="133" cy="127" r="1.5" fill="#4E382E"/>
+    <path d="M130 134 Q134 137 137 134" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

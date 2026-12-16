@@ -113,7 +113,18 @@ async function api(req, env, url) {
       await env.DB.prepare("UPDATE checkins SET completed_at = ? WHERE id = ? AND completed_at IS NULL").bind(now(), ci[1]).run();
       return json(await getCare(env, ctx));
     }
-    if (!ci[2] && m === "PUT") return json(await saveAnswers(env, ctx, row, await body(req)));
+    if (!ci[2] && m === "PUT") {
+      const b = await body(req);
+      // { addDims: [...] } adds areas to an unfinished check-in, keeping the answers already saved
+      if (Array.isArray(b.addDims)) {
+        if (row.completed_at) fail(400, "check-in is finished");
+        const have = JSON.parse(row.dims || "[]");
+        const dims = have.concat(b.addDims.filter((d) => typeof d === "string" && DIM.test(d) && have.indexOf(d) < 0)).slice(0, 12);
+        await env.DB.prepare("UPDATE checkins SET dims = ? WHERE id = ?").bind(JSON.stringify(dims), ci[1]).run();
+        return json({ ok: true, dims });
+      }
+      return json(await saveAnswers(env, ctx, row, b));
+    }
     if (!ci[2] && m === "DELETE") {
       await env.DB.batch([
         env.DB.prepare("DELETE FROM checkin_answers WHERE checkin_id = ?").bind(ci[1]),

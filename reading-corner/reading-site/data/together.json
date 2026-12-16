@@ -6,7 +6,7 @@
       "minutes": 5,
       "skills": [
         "social-intelligence.collaborative-play-leisure",
-        "physical-autonomy.gross-motor-development"
+        "physical-autonomy.neuromotor-dexterity"
       ],
       "title": {
         "en": "Ball rolling",
@@ -36,7 +36,7 @@
       "emoji": "🛋️",
       "minutes": 10,
       "skills": [
-        "physical-autonomy.gross-motor-development",
+        "physical-autonomy.neuromotor-dexterity",
         "auditory-comprehension.complex-syntactic-following"
       ],
       "title": {
@@ -67,7 +67,7 @@
       "emoji": "🟠",
       "minutes": 10,
       "skills": [
-        "physical-autonomy.fine-motor-development"
+        "physical-autonomy.neuromotor-dexterity"
       ],
       "title": {
         "en": "Playdough pinch and roll",
@@ -97,7 +97,7 @@
       "emoji": "🥢",
       "minutes": 5,
       "skills": [
-        "physical-autonomy.fine-motor-development",
+        "physical-autonomy.neuromotor-dexterity",
         "visual-spatial.identity-feature-matching"
       ],
       "title": {
@@ -128,7 +128,7 @@
       "emoji": "🐻",
       "minutes": 5,
       "skills": [
-        "physical-autonomy.gross-motor-development",
+        "physical-autonomy.neuromotor-dexterity",
         "observational-learning.gross-fine-motor"
       ],
       "title": {
@@ -159,7 +159,7 @@
       "emoji": "🧼",
       "minutes": 3,
       "skills": [
-        "physical-autonomy.daily-living-self"
+        "physical-autonomy.hygiene-toileting"
       ],
       "title": {
         "en": "Washing hands",
@@ -281,7 +281,7 @@
       "emoji": "🧥",
       "minutes": 5,
       "skills": [
-        "physical-autonomy.daily-living-self"
+        "physical-autonomy.dressing"
       ],
       "title": {
         "en": "Putting on a jacket",

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Step 1: Clap hands -->
+  <g>
+    <circle cx="114" cy="70" r="14" fill="#8FA695"/>
+    <text x="114" y="75" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">1</text>
+    <rect x="96" y="196" width="11" height="40" rx="5" fill="#F0CBB5"/>
+    <rect x="116" y="196" width="11" height="40" rx="5" fill="#E3B9A0"/>
+    <path d="M92 150 C88 168, 90 190, 96 198 L126 198 C130 184, 128 162, 122 150 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M94 158 L112 166" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <path d="M122 158 L108 166" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="108" cy="128" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M94 124 C96 110, 114 108, 122 118 C124 124, 122 130, 118 130 C112 120, 102 120, 94 124 Z" fill="#B88E68"/>
+    <circle cx="104" cy="127" r="1.5" fill="#4E382E"/>
+    <circle cx="113" cy="127" r="1.5" fill="#4E382E"/>
+  </g>
+
+  <!-- Sequence connector arrow -->
+  <path d="M174 156 L224 156" stroke="#6D8A76" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <polygon points="228,156 220,151 220,161" fill="#6D8A76"/>
+
+  <!-- Step 2: Touch nose -->
+  <g>
+    <circle cx="286" cy="70" r="14" fill="#D47A5E"/>
+    <text x="286" y="75" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">2</text>
+    <rect x="268" y="196" width="11" height="40" rx="5" fill="#F0CBB5"/>
+    <rect x="288" y="196" width="11" height="40" rx="5" fill="#E3B9A0"/>
+    <path d="M264 150 C260 168, 262 190, 268 198 L298 198 C302 184, 300 162, 294 150 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <!-- Finger touching nose -->
+    <path d="M292 158 L282 132" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="280" cy="128" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M266 124 C268 110, 286 108, 294 118 C296 124, 294 130, 290 130 C284 120, 274 120, 266 124 Z" fill="#B88E68"/>
+    <circle cx="276" cy="126" r="1.5" fill="#4E382E"/>
+    <circle cx="285" cy="126" r="1.5" fill="#4E382E"/>
+  </g>
+</svg>

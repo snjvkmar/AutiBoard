@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- 3-Step Post-Toileting Hygiene Cards -->
+  <!-- Step 1: Tissue Roll -->
+  <g>
+    <rect x="52" y="102" width="84" height="84" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="74" y="122" width="40" height="38" rx="6" fill="#FAF8F5" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="94" cy="122" rx="20" ry="6" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+    <path d="M114 142 L114 166 L98 166" stroke="#6D8A76" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Step 2: Flush Handle -->
+  <g>
+    <rect x="158" y="102" width="84" height="84" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="178" y="124" width="44" height="40" rx="6" fill="#DCE6EB" stroke="#6D8A76" stroke-width="2"/>
+    <line x1="184" y1="136" x2="204" y2="142" stroke="#C88972" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Step 3: Pants Pulled Up -->
+  <g>
+    <rect x="264" y="102" width="84" height="84" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+    <path d="M286 122 L326 122 L330 166 L310 166 L306 144 L302 166 L282 166 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sequence Arrows -->
+  <path d="M140 144 L154 144 M246 144 L260 144" stroke="#C88972" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

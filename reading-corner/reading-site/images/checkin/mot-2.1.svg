@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Jar held steady by one hand while the other unscrews lid -->
+  <rect x="164" y="132" width="72" height="86" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2.5"/>
+  <!-- Lid being twisted -->
+  <rect x="160" y="114" width="80" height="18" rx="5" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+
+  <!-- Left hand holding jar steady -->
+  <path d="M96 176 L160 176" stroke="#F0CBB5" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="162" cy="176" r="8" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+
+  <!-- Right hand twisting lid -->
+  <path d="M294 118 L244 122" stroke="#F0CBB5" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="242" cy="122" r="8" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+
+  <!-- Twist arrow -->
+  <path d="M174 96 Q200 84 226 96" stroke="#6D8A76" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M220 90 L228 97 L218 100" stroke="#6D8A76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

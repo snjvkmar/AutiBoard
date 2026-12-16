@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Window showing a truck outside with sound lines -->
+  <rect x="200" y="34" width="156" height="126" rx="8" fill="#E7EFEA" stroke="#C7B2A3" stroke-width="3"/>
+  <!-- Truck outside window -->
+  <rect x="224" y="102" width="68" height="36" rx="4" fill="#D47A5E"/>
+  <path d="M292 112 H316 L324 126 V138 H292 Z" fill="#8FA695"/>
+  <circle cx="242" cy="138" r="8" fill="#4E382E"/>
+  <circle cx="306" cy="138" r="8" fill="#4E382E"/>
+  <!-- Sound waves from truck -->
+  <path d="M214 96 Q208 104 214 112 M206 90 Q198 104 206 118" stroke="#A84A32" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Speech bubble: "Loud truck!" -->
+  <rect x="74" y="74" width="104" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="104,108 96,118 112,108" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="126" y="96" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">Loud truck!</text>
+
+  <!-- Child looking toward window and commenting spontaneously -->
+  <g>
+    <rect x="94" y="196" width="11" height="42" rx="5" fill="#F0CBB5"/>
+    <rect x="112" y="196" width="11" height="42" rx="5" fill="#E3B9A0"/>
+    <path d="M90 150 C86 168, 88 190, 94 198 L124 198 C128 184, 126 162, 120 150 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M120 158 L164 134" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="106" cy="128" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M92 124 C94 110, 112 108, 120 118 C122 124, 120 130, 116 130 C110 120, 100 120, 92 124 Z" fill="#B88E68"/>
+    <circle cx="113" cy="127" r="1.5" fill="#4E382E"/>
+    <ellipse cx="114" cy="134" rx="3" ry="2.2" fill="#A84A32"/>
+  </g>
+</svg>

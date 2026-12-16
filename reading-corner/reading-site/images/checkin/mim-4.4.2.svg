@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <!-- Group snack / learning table -->
+  <rect x="64" y="168" width="272" height="10" rx="4" fill="#DFC3A8" stroke="#B89678" stroke-width="1.5"/>
+  <rect x="78" y="178" width="8" height="48" rx="2" fill="#C9A88C"/>
+  <rect x="314" y="178" width="8" height="48" rx="2" fill="#C9A88C"/>
+
+  <!-- Snack cups on table -->
+  <rect x="112" y="152" width="14" height="16" rx="3" fill="#D47A5E"/>
+  <rect x="194" y="152" width="14" height="16" rx="3" fill="#8FA695"/>
+  <rect x="276" y="152" width="14" height="16" rx="3" fill="#E6C59E"/>
+
+  <!-- Peer 1 seated on left -->
+  <g>
+    <circle cx="118" cy="126" r="13" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M106 122 C108 110, 128 110, 130 122 Z" fill="#7A5A4A"/>
+    <path d="M104 142 H132 L134 168 H102 Z" fill="#E6C59E"/>
+  </g>
+
+  <!-- Peer 2 seated in middle -->
+  <g>
+    <circle cx="200" cy="126" r="13" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M188 122 C190 110, 210 110, 212 122 Z" fill="#5F4336"/>
+    <path d="M186 142 H214 L216 168 H184 Z" fill="#7D9BAE"/>
+  </g>
+
+  <!-- Child naturally sitting down on right to join peers -->
+  <g>
+    <rect x="294" y="144" width="8" height="82" rx="3" fill="#8FA695"/>
+    <rect x="266" y="186" width="36" height="7" rx="3" fill="#6D8A76"/>
+    <path d="M268 144 C264 160, 266 180, 276 186 L296 184 C298 168, 294 150, 286 142 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <circle cx="282" cy="124" r="14" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M268 120 C270 106, 288 104, 296 114 C298 120, 296 126, 292 126 C286 116, 276 116, 268 120 Z" fill="#B88E68"/>
+    <circle cx="276" cy="123" r="1.5" fill="#4E382E"/>
+    <path d="M274 129 Q278 132 281 129" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="mode-grown">
-<div class="grown page">
+<div class="grown page g-full">
   <header class="g-top">
     <a class="g-back" href="./" id="back"></a>
     <h1 id="title"></h1>
@@ -46,8 +46,12 @@
       var open = (d.care.checkins || []).filter(function (c) { return !c.completedAt; })[0];
       // an unfinished check-in whose areas are no longer in the framework (questions were replaced) is dropped
       if (open && !open.dims.some(function (id) { return D.dims[id]; })) return Care.api("checkins/" + open.id, { method: "DELETE" }).then(chooseView).catch(oops);
-      if (open) return resumeView(open);
-      chooseView();
+      var want = new URLSearchParams(location.search).get("dim");
+      // every check-in covers all 10 pillars: an unfinished one that has fewer gets the rest added (answers kept)
+      var go = function (o) { if (want && D.dims[want]) return jumpTo(want, o); if (o) return resumeView(o); chooseView(); };
+      if (open && allDims().some(function (id) { return open.dims.indexOf(id) < 0; }))
+        return Care.api("checkins/" + open.id, { method: "PUT", json: { addDims: allDims() } }).then(function (r) { open.dims = r.dims; go(open); }).catch(oops);
+      go(open);
     }).catch(function (e) { clear(L("Check-in", "Kartlegging")); oops(e); });
   }
 
@@ -64,34 +68,35 @@
   }
 
   /* ---------- 1. choose areas ---------- */
+  function allDims() { return D.fw.dimensions.map(function (d) { return d.id; }); }
   function chooseView() {
     var first = !Care.lastCheckin(D);
     clear(first ? L("Your first check-in", "Den første kartleggingen") : L("Check-in", "Kartlegging"));
+    var n = 0; D.fw.dimensions.forEach(function (d) { d.skills.forEach(function (s) { n += s.questions.length; }); });
     var c = el("div", "g-card");
-    c.appendChild(el("p", "", first
-      ? L("Which areas matter most to you right now? Choose 2 or 3 to start. Each takes about 5 minutes, and you can pause at any time.",
-          "Hvilke områder er viktigst for dere nå? Velg 2 eller 3 til å begynne med. Hvert tar omtrent 5 minutter, og du kan ta pause når som helst.")
-      : L("Choose the areas to check this time. The ones in your plan are ticked.", "Velg områdene du vil kartlegge denne gangen. Områdene i planen er krysset av.")));
-    var planDims = {};
-    ((D.care.plan && D.care.plan.focus) || []).forEach(function (f) { if (D.skills[f.skill]) planDims[D.skills[f.skill].dim.id] = 1; });
-    var list = el("div", "g-choices");
-    D.fw.dimensions.forEach(function (dim) {
-      var lab = el("label", "g-choice"), cb = el("input"); cb.type = "checkbox"; cb.value = dim.id; cb.checked = !!planDims[dim.id];
-      var t = el("span"); t.appendChild(el("b", "", tx(dim.title))); t.appendChild(el("span", "g-muted", tx(dim.description)));
-      lab.appendChild(cb); lab.appendChild(t); list.appendChild(lab);
-    });
-    c.appendChild(list);
+    c.appendChild(el("p", "", L("The check-in goes through all " + n + " questions across the " + D.fw.dimensions.length + " pillars. You can skip any question, and pause at any time: your answers are saved as you go.",
+      "Kartleggingen går gjennom alle " + n + " spørsmålene i de " + D.fw.dimensions.length + " områdene. Du kan hoppe over spørsmål og ta pause når som helst: svarene lagres underveis.")));
     var row = el("div", "g-row");
-    row.appendChild(btn(L("Choose all", "Velg alle"), "plain", function () { list.querySelectorAll("input").forEach(function (x) { x.checked = true; }); }));
     row.appendChild(btn(L("Start", "Start"), "", function () {
-      var dims = [].slice.call(list.querySelectorAll("input:checked")).map(function (x) { return x.value; });
-      if (!dims.length) { list.querySelector("input").focus(); return; }
+      var dims = allDims();
       Care.api("checkins", { json: { dims: dims, version: D.fw.version } }).then(function (r) {
         CI = { id: r.id, dims: dims, answers: {} }; buildQs(); at = 0; question();
       }).catch(oops);
     }));
     c.appendChild(row);
     view.appendChild(c);
+  }
+  /* from the Progress page arrow: straight to the first question of one area.
+     An unfinished check-in keeps its answers: the area is added to it if it is not there yet. */
+  function jumpTo(dimId, open) {
+    function go() { buildQs(); at = Math.max(0, QS.findIndex(function (q) { return q.dim.id === dimId; })); question(); }
+    if (open && open.dims.indexOf(dimId) >= 0) { CI = open; return go(); }
+    if (open) return Care.api("checkins/" + open.id, { method: "PUT", json: { addDims: [dimId] } }).then(function (r) {
+      CI = open; CI.dims = r.dims; go();
+    }).catch(function (e) { clear(L("Check-in", "Kartlegging")); oops(e); });
+    Care.api("checkins", { json: { dims: allDims(), version: D.fw.version } }).then(function (r) {
+      CI = { id: r.id, dims: allDims(), answers: {} }; go();
+    }).catch(function (e) { clear(L("Check-in", "Kartlegging")); oops(e); });
   }
   function resumeView(open) {
     clear(L("Check-in", "Kartlegging"));

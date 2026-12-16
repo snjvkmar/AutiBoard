@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M64 220 L336 220 L364 276 L36 276 Z" fill="#C88972"/>
+
+  <!-- Thought/Memory bubble showing earlier jump -->
+  <circle cx="152" cy="144" r="4" fill="#FFFFFF" stroke="#C7B2A3" stroke-width="1.5"/>
+  <circle cx="140" cy="130" r="6" fill="#FFFFFF" stroke="#C7B2A3" stroke-width="1.5"/>
+  <rect x="64" y="54" width="94" height="64" rx="18" fill="#FFFFFF" stroke="#C7B2A3" stroke-width="2"/>
+  <circle cx="111" cy="74" r="8" fill="#F0CBB5" stroke="#965E49" stroke-width="1.2"/>
+  <path d="M104 84 H118 L116 100 H106 Z" fill="#8FA695"/>
+  <path d="M98 106 Q111 112 124 106" stroke="#B87B64" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Speech bubble: "I jumped!" -->
+  <rect x="208" y="88" width="90" height="34" rx="12" fill="#FFFFFF" stroke="#6D8A76" stroke-width="2"/>
+  <polygon points="224,122 216,132 232,122" fill="#FFFFFF" stroke="#6D8A76" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="253" y="110" text-anchor="middle" fill="#3B6754" font-family="sans-serif" font-size="14" font-weight="bold">I jumped!</text>
+
+  <!-- Child talking about the past event -->
+  <g>
+    <path d="M196 202 C188 214, 190 236, 200 242 L224 242 C228 228, 224 208, 214 200 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <path d="M196 236 L176 244 C172 246, 174 252, 180 250 L204 242 Z" fill="#F0CBB5"/>
+    <circle cx="206" cy="180" r="15" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M192 176 C194 162, 212 160, 220 170 C222 176, 220 182, 216 182 C210 172, 200 172, 192 176 Z" fill="#B88E68"/>
+    <circle cx="213" cy="179" r="1.6" fill="#4E382E"/>
+    <path d="M210 186 Q214 189 217 186" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

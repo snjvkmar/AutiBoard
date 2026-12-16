@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="1.5"/>
+
+  <path d="M64 220 L336 220 L364 276 L36 276 Z" fill="#C88972"/>
+
+  <!-- Adult standing on left with hands on head pose -->
+  <g>
+    <rect x="106" y="182" width="13" height="58" rx="6" fill="#8F9E8F"/>
+    <rect x="125" y="182" width="13" height="58" rx="6" fill="#7D8E7D"/>
+    <path d="M102 124 C100 148, 102 178, 106 186 L138 186 C142 176, 144 148, 140 124 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+    <!-- Arms curved up to top of head -->
+    <path d="M104 130 C84 118, 92 84, 114 82" stroke="#B87B64" stroke-width="9" stroke-linecap="round"/>
+    <path d="M138 130 C158 118, 150 84, 128 82" stroke="#B87B64" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="121" cy="104" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M105 102 C106 86, 136 86, 137 102 Z" fill="#7A5A4A"/>
+    <circle cx="116" cy="103" r="1.5" fill="#4E382E"/>
+    <circle cx="126" cy="103" r="1.5" fill="#4E382E"/>
+    <path d="M117 110 Q121 113 125 110" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Child standing on right holding the same hands-on-head pose -->
+  <g>
+    <rect x="256" y="198" width="11" height="42" rx="5" fill="#F0CBB5"/>
+    <rect x="274" y="198" width="11" height="42" rx="5" fill="#E3B9A0"/>
+    <path d="M252 152 C248 168, 250 190, 256 198 L286 198 C290 184, 288 164, 282 152 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
+    <!-- Arms curved up to top of head -->
+    <path d="M254 156 C238 144, 244 114, 264 114" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <path d="M280 156 C296 144, 290 114, 272 114" stroke="#F0CBB5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="268" cy="132" r="14.5" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+    <path d="M254 128 C256 116, 280 116, 282 128 Z" fill="#B88E68"/>
+    <circle cx="263" cy="131" r="1.5" fill="#4E382E"/>
+    <circle cx="273" cy="131" r="1.5" fill="#4E382E"/>
+    <path d="M264 138 Q268 141 272 138" stroke="#965E49" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

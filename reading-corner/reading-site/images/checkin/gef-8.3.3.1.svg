@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#FAF8F5"/>
+  <rect y="205" width="400" height="95" fill="#EFE6DC"/>
+  <line x1="0" y1="205" x2="400" y2="205" stroke="#DFD3C6" stroke-width="2"/>
+
+  <!-- Classroom Door on Right -->
+  <g>
+    <rect x="316" y="64" width="52" height="141" rx="4" fill="#DCE6EB" stroke="#965E49" stroke-width="2.5"/>
+    <circle cx="326" cy="136" r="3" fill="#7A5A4A"/>
+  </g>
+
+  <!-- Peer 1 & Peer 2 lining up -->
+  <g>
+    <rect x="242" y="196" width="14" height="36" rx="6" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="262" y="196" width="14" height="36" rx="6" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="249" cy="234" rx="9" ry="5" fill="#7A5A4A"/>
+    <ellipse cx="269" cy="234" rx="9" ry="5" fill="#7A5A4A"/>
+    <rect x="236" y="148" width="46" height="54" rx="14" fill="#E3B26F" stroke="#965E49" stroke-width="2"/>
+    <circle cx="259" cy="122" r="21" fill="#E5B9A0" stroke="#965E49" stroke-width="2"/>
+    <path d="M238 120 C238 98 280 98 280 120 C272 108 246 108 238 120 Z" fill="#5A3E32"/>
+    <circle cx="262" cy="122" r="2" fill="#5A3E32"/>
+    <circle cx="272" cy="122" r="2" fill="#5A3E32"/>
+  </g>
+
+  <g>
+    <rect x="172" y="196" width="14" height="36" rx="6" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="192" y="196" width="14" height="36" rx="6" fill="#8F9E8F" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="179" cy="234" rx="9" ry="5" fill="#7A5A4A"/>
+    <ellipse cx="199" cy="234" rx="9" ry="5" fill="#7A5A4A"/>
+    <rect x="166" y="148" width="46" height="54" rx="14" fill="#C88972" stroke="#965E49" stroke-width="2"/>
+    <circle cx="189" cy="122" r="21" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M168 120 C168 98 210 98 210 120 C202 108 176 108 168 120 Z" fill="#7A5A4A"/>
+    <circle cx="192" cy="122" r="2" fill="#5A3E32"/>
+    <circle cx="202" cy="122" r="2" fill="#5A3E32"/>
+  </g>
+
+  <!-- Our child stepping into line behind peers on their own -->
+  <g>
+    <rect x="78" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <rect x="98" y="196" width="14" height="36" rx="6" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <ellipse cx="85" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <ellipse cx="105" cy="234" rx="9" ry="5" fill="#C88972"/>
+    <rect x="72" y="148" width="46" height="54" rx="14" fill="#FFFFFF" stroke="#DFD3C6" stroke-width="2"/>
+    <rect x="74" y="164" width="42" height="38" rx="10" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+    <circle cx="95" cy="122" r="21" fill="#F0CBB5" stroke="#965E49" stroke-width="2"/>
+    <path d="M74 120 C74 98 116 98 116 120 C108 108 82 108 74 120 Z" fill="#B88E68"/>
+    <circle cx="98" cy="122" r="2.2" fill="#5A3E32"/>
+    <circle cx="109" cy="122" r="2.2" fill="#5A3E32"/>
+    <path d="M96 131 Q102 135 108 131" stroke="#965E49" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Step-in arrow showing copying peers -->
+  <path d="M126 178 L156 178" stroke="#6D8A76" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <path d="M150 173 L158 178 L150 183" stroke="#6D8A76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
