@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="400" height="300" fill="none">
+  <rect width="200" height="150" rx="10" fill="#F4F1EC"/>
+  <rect y="114" width="200" height="36" fill="#E7DED4"/>
+  <!-- Cozy pajama top & pants -->
+  <path d="M56 46 L76 34 L94 34 L114 46 L106 60 L98 56 L98 92 L72 92 L72 56 L64 60 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  <circle cx="85" cy="54" r="3" fill="#F6DFB5"/>
+  <circle cx="85" cy="66" r="3" fill="#F6DFB5"/>
+  <!-- Pajama bottoms -->
+  <path d="M122 52 L152 52 L156 106 L142 106 L137 74 L132 106 L118 106 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="2"/>
+  <circle cx="130" cy="70" r="2.5" fill="#F6DFB5"/>
+  <circle cx="145" cy="84" r="2.5" fill="#F6DFB5"/>
+</svg>

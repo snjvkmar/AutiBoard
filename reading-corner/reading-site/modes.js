@@ -266,6 +266,8 @@
     ["progress", L("Progress", "Fremgang"), L("Check-ins and how things are going", "Kartlegging og hvordan det går")],
     ["activities", L("Activities", "Aktiviteter"), L("Everything your child can do here", "Alt barnet kan gjøre her")],
     ["family", L("Settings", "Innstillinger")],
+    ["sleep", L("Sleep & Bedtime Wind-Down", "Søvn og leggetid")],
+    ["everyday", L("Activity", "Aktivitet")],
   ];
   $("gHome").addEventListener("click", function (e) { e.preventDefault(); showTab("today"); });
   $("gHome").setAttribute("aria-label", L("AutiBoard, home", "AutiBoard, hjem"));
@@ -273,7 +275,10 @@
   $("gKid").setAttribute("aria-label", L("Kid zone", "Barnesonen")); $("gKid").title = L("Kid zone", "Barnesonen");
   $("gKid").addEventListener("click", function () { goChild(); });
   $("gBack").setAttribute("aria-label", L("Back to home", "Tilbake til hjem"));
-  $("gBack").addEventListener("click", function () { showTab("today"); });
+  $("gBack").addEventListener("click", function () {
+    if (CUR === "everyday" && EVERY_CUR && EVERY_CUR[4]) { openEveryday(EVERY_CUR[4]); return; }   // a routine goes back to its page
+    showTab("today");
+  });
   $("gActs").setAttribute("aria-label", L("More activities", "Flere aktiviteter")); $("gActs").title = L("More activities", "Flere aktiviteter");
   $("gActs").addEventListener("click", function () { showTab("activities"); });
   // the gear opens settings; on the settings page it turns into a close (X) that goes back to the page before
@@ -282,6 +287,8 @@
   $("gSettings").addEventListener("click", function () {
     if (CUR === "family") { showTab(PREV); return; }
     if (CUR === "progress") { showTab("today"); return; }
+    if (CUR === "sleep") { if (SLEEP_SETTINGS) SLEEP_SETTINGS(); return; }   // this page's own grown-up settings
+    if (CUR === "everyday") { everydaySettings(); return; }
     PREV = CUR; SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {}
     renderFamily(); showTab("family");
   });
@@ -308,12 +315,14 @@
   var CUR = "today";
   function showTab(name) {
     if (!TABS.some(function (t) { return t[0] === name; })) name = "today";
+    if (name === "everyday" && !EVERY_CUR) name = "today";
     CUR = name;
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
     $("homeCards").hidden = true;   // home now shows the activities and progress directly (homeLayout)
     // on settings and on Progress the gear becomes a close (X)
-    $("gSettings").innerHTML = name === "family" || name === "progress" ? CLOSE : GEAR;
-    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : name === "progress" ? L("Close", "Lukk") : L("Settings", "Innstillinger"));
+    var closes = name === "family" || name === "progress";
+    $("gSettings").innerHTML = closes ? CLOSE : GEAR;
+    $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : name === "everyday" ? (EVERY_CUR && EVERY_CUR[3] === "w:planner" ? L("Planner settings", "Innstillinger for ukeplanen") : EVERY_CUR && /^r:/.test(EVERY_CUR[3] || "") ? L("Routine settings", "Innstillinger for rutinen") : L("Activity settings", "Innstillinger for aktiviteten")) : L("Settings", "Innstillinger"));
     renderHello();
     try { sessionStorage.setItem(TAB, name); } catch (e) {}
     window.scrollTo(0, 0);
@@ -432,10 +441,12 @@
       var b = el("button", "g-actcard g-actcard-soon"); b.type = "button"; b.style.setProperty("--pc", "#89331D");
       b.addEventListener("click", function () {
         try { var u = JSON.parse(localStorage.getItem(USE_KEY)) || {}; u[e[1]] = (u[e[1]] || 0) + 1; localStorage.setItem(USE_KEY, JSON.stringify(u)); } catch (x) {}
+        if (e[3] === "sleep") { showTab("sleep"); if (SLEEP_GO) setTimeout(function () { SLEEP_GO(0, true); }, 30); }
+        else openEveryday(e);
       });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
       if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
-      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", L("Coming soon", "Kommer snart")));
+      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : L("Coming soon", "Kommer snart")));
       b.appendChild(top); b.appendChild(body); eg.appendChild(b);
     });
     main.appendChild(eg);
@@ -472,6 +483,14 @@
     } else {
       box.appendChild(el("p", "g-muted g-side-note", L("Check-ins are turned on from the account page.", "Kartlegging slås på fra kontosiden.")));
     }
+    // Kids Activity: opens the Kid zone (replaces the smiley in the header)
+    var kid = el("button", "g-side-card g-kid-card"); kid.type = "button";
+    var kic = el("span", "g-kid-card-ic", "😊"); kic.setAttribute("aria-hidden", "true"); kid.appendChild(kic);
+    var ktx = el("span", "g-kid-card-tx"); ktx.appendChild(el("b", "", L("Kids Activity", "Barneaktiviteter")));
+    ktx.appendChild(el("span", "g-muted", L("Picture activities for your child", "Bildeaktiviteter for barnet"))); kid.appendChild(ktx);
+    var kgo = el("span", "g-side-more", "›"); kgo.setAttribute("aria-hidden", "true"); kid.appendChild(kgo);
+    kid.addEventListener("click", function () { goChild(); });
+    side.appendChild(kid);
     side.appendChild(box);
   }
   function lowEnergy() {
@@ -495,7 +514,8 @@
   }
   function renderProgress() {
     var p = $("tab-progress"); p.textContent = "";
-    var head = $("gTopTitle"); head.textContent = ""; head.hidden = CUR !== "progress";
+    var sub = CUR === "sleep" || CUR === "everyday";
+    var head = sub ? el("div") : $("gTopTitle"); head.textContent = ""; if (!sub) head.hidden = CUR !== "progress";
     head.appendChild(el("h1", "", L("Progress", "Fremgang")));
     if (!D || !D.care) {
       // the data may have been missed when the page opened (server down for a moment): try again now
@@ -597,6 +617,554 @@
     var p = $("tab-activities"); p.textContent = "";
     if (!D) { p.appendChild(el("p", "g-lead", L("Loading…", "Laster…"))); return; }
     actCards(p, function (id) { return !HOME_ONLY[id]; });
+  }
+
+  /* Sleep & Bedtime Wind-Down: the bedtime routine as a picture slideshow the child uses.
+     The current step sits large in the centre with a glimpse of the one before and after.
+     The child taps "I did it!", calm praise shows, then the next step. All done ends in a quiet good night.
+     The gear in the header opens grown-up settings for this page (kept on this device). */
+  /* Step-by-step picture routines the child uses (bedtime, morning, home from school).
+     Each routine: steps [en, no, emoji placeholder, picture file or null], its own keys, texts and settings. */
+  var ROUTINES = {
+    sleep: { steps: [
+        ["Change into night clothes", "Ta på nattøy", "👕", "images/bedtime/step-1.svg"], ["Go to the bathroom", "Gå på badet", "🚪", "images/bedtime/step-2.svg"],
+        ["Use the toilet", "Gå på do", "🚽", "images/bedtime/step-3.svg"], ["Brush teeth", "Puss tennene", "🪥", "images/bedtime/step-4.svg"],
+        ["Get into bed", "Legg deg i senga", "🛏️", "images/bedtime/step-5.svg"], ["Read a book", "Les en bok", "📚", "images/bedtime/step-6.svg"],
+        ["Say good night, lights off", "Si god natt, lyset av", "🌙", "images/bedtime/step-7.svg"]],
+      doneKey: "ab.bedtime", setKey: "ab.bedSettings", label: ["Bedtime picture routine", "Leggerutine i bilder"],
+      settingsTitle: ["Bedtime settings", "Innstillinger for leggetid"], stepsTitle: ["Steps in tonight's routine", "Steg i kveldens rutine"],
+      clear: ["Clear tonight's ticks", "Fjern kveldens haker"],
+      finale: ["All done!", "Ferdig!", "Good night. Sleep well.", "God natt. Sov godt."], finaleImg: "images/bedtime/cloud.svg",
+      decos: ["moon", "cloud"] },
+    morning: { steps: [
+        ["Wake up and stretch", "Våkne og strekk deg", "🌅", null], ["Use the toilet", "Gå på do", "🚽", null],
+        ["Wash face and hands", "Vask ansikt og hender", "🧼", null], ["Get dressed", "Kle på deg", "👕", null],
+        ["Eat breakfast", "Spis frokost", "🥣", null], ["Brush teeth", "Puss tennene", "🪥", null],
+        ["Pack your bag", "Pakk sekken", "🎒", null], ["Shoes and jacket on", "Sko og jakke på", "👟", null]],
+      doneKey: "ab.morning", setKey: "ab.morningSettings", label: ["Morning picture routine", "Morgenrutine i bilder"],
+      settingsTitle: ["Morning routine settings", "Innstillinger for morgenrutinen"], stepsTitle: ["Steps in the morning routine", "Steg i morgenrutinen"],
+      clear: ["Clear today's ticks", "Fjern dagens haker"],
+      finale: ["All ready!", "Klar!", "Have a good day.", "Ha en fin dag."], finaleEmoji: "☀️" },
+    home: { steps: [
+        ["Shoes and jacket off", "Sko og jakke av", "👟", null], ["Hang up your bag", "Heng opp sekken", "🎒", null],
+        ["Wash hands", "Vask hendene", "🧼", null], ["Snack and a drink", "Mellommåltid og drikke", "🍎", null],
+        ["Quiet rest time", "Rolig hvilestund", "😌", null], ["Tell a grown-up about your day", "Fortell en voksen om dagen", "💬", null],
+        ["Play time", "Lekestund", "🧸", null]],
+      doneKey: "ab.homeRoutine", setKey: "ab.homeSettings", label: ["Home from school picture routine", "Hjem fra skolen i bilder"],
+      settingsTitle: ["Home from school settings", "Innstillinger for hjem fra skolen"], stepsTitle: ["Steps in the routine", "Steg i rutinen"],
+      clear: ["Clear today's ticks", "Fjern dagens haker"],
+      finale: ["All done!", "Ferdig!", "Welcome home. Time to relax.", "Velkommen hjem. Nå kan du slappe av."], finaleEmoji: "🏠" }
+  };
+  function routineSettings(R) {
+    var d = { sound: true, words: true, auto: true, hide: [] };
+    try { var sv = JSON.parse(localStorage.getItem(R.setKey)); if (sv) for (var k in d) if (k in sv) d[k] = sv[k]; } catch (x) {}
+    if (R.setKey === "ab.bedSettings" && localStorage.getItem("ab.bedSound") === "off" && !localStorage.getItem(R.setKey)) d.sound = false;
+    return d;
+  }
+  // a step's picture: the file when there is one, else a soft tile with the emoji (placeholder)
+  function stepPic(st, cls) {
+    if (st[3]) { var im = el("img", cls || ""); im.src = st[3]; im.alt = ""; im.draggable = false; return im; }
+    var t = el("span", "g-bed-ph " + (cls || ""), st[2]); t.setAttribute("aria-hidden", "true"); return t;
+  }
+
+  function renderSleep() {
+    var api = renderRoutine($("tab-sleep"), "sleep", renderSleep);
+    SLEEP_GO = api.go; SLEEP_SETTINGS = api.settings;
+    return api;
+  }
+  // draws routine `rid` into panel p; returns { go, settings }. redraw() re-renders after a settings change.
+  function renderRoutine(p, rid, redraw) {
+    var R = ROUTINES[rid], STEPS_ALL = R.steps, API = {};
+    p.textContent = ""; p.classList.remove("g-bed-finished"); p.classList.add("g-routine");
+    var S = routineSettings(R);
+    // the steps to use, by their number in the routine (done is kept by that number too)
+    var IDS = STEPS_ALL.map(function (x, i) { return i; }).filter(function (i) { return S.hide.indexOf(i) < 0; });
+    if (!IDS.length) IDS = [0];
+    var N = IDS.length, name = function (id) { return L(STEPS_ALL[id][0], STEPS_ALL[id][1]); };
+
+    var wrap = el("div", "g-bed-show");
+    var track = el("ol", "g-bed-track"); track.setAttribute("aria-label", L(R.label[0], R.label[1]));
+    var slides = IDS.map(function (id, i) {
+      var li = el("li", "g-bed-slide");
+      li.appendChild(stepPic(STEPS_ALL[id])); li.setAttribute("aria-label", name(id));
+      var tick = el("span", "g-bed-tick", "✓"); tick.setAttribute("aria-hidden", "true"); li.appendChild(tick);
+      li.addEventListener("click", function () { if (i !== cur) go(i); });
+      track.appendChild(li); return li;
+    });
+    var prev = el("button", "g-bed-arrow prev", "‹"); prev.type = "button"; prev.setAttribute("aria-label", L("Previous step", "Forrige steg"));
+    var next = el("button", "g-bed-arrow next", "›"); next.type = "button"; next.setAttribute("aria-label", L("Next step", "Neste steg"));
+    wrap.appendChild(prev); wrap.appendChild(track); wrap.appendChild(next);
+    var cap = el("div", "g-bed-cap");
+    var num = el("span", "g-bed-count"), lab = el("p", "g-bed-title");
+    cap.appendChild(num); cap.appendChild(lab);
+    var doneBtn = el("button", "g-bed-done"); doneBtn.type = "button";
+    var praise = el("div", "g-bed-praise"); praise.setAttribute("aria-live", "polite");
+    var undo = el("button", "g-bed-undo", L("Not done yet", "Ikke ferdig ennå")); undo.type = "button";
+    var dots = el("div", "g-bed-dots");
+    var dotEls = IDS.map(function (id, i) {
+      var d = el("button", "g-bed-dot"); d.type = "button"; d.setAttribute("aria-label", L("Step ", "Steg ") + (i + 1));
+      d.addEventListener("click", function () { go(i); }); dots.appendChild(d); return d;
+    });
+    var finale = el("div", "g-bed-finale"); finale.hidden = true;
+    if (R.finaleImg) { var fc = el("img"); fc.src = R.finaleImg; fc.alt = ""; finale.appendChild(fc); }
+    else { var fe = el("span", "g-bed-finale-ic", R.finaleEmoji); fe.setAttribute("aria-hidden", "true"); finale.appendChild(fe); }
+    finale.appendChild(el("h2", "", L(R.finale[0], R.finale[1])));
+    finale.appendChild(el("p", "", L(R.finale[2], R.finale[3])));
+    var stars = el("div", "g-bed-finale-stars", IDS.map(function () { return "★"; }).join(" ")); stars.setAttribute("aria-hidden", "true"); finale.appendChild(stars);
+    var again = el("button", "g-bed-again", L("Start again", "Start på nytt")); again.type = "button"; finale.appendChild(again);
+    (R.decos || []).forEach(function (n) {   // soft decorations, behind everything and not clickable
+      var d = el("img", "g-bed-deco " + n); d.src = "images/bedtime/" + n + ".svg"; d.alt = ""; d.setAttribute("aria-hidden", "true"); p.appendChild(d);
+    });
+    var main = el("div", "g-bed-main");
+    main.appendChild(wrap); main.appendChild(cap); main.appendChild(doneBtn); main.appendChild(praise); main.appendChild(undo); main.appendChild(dots);
+    p.appendChild(main); p.appendChild(finale);
+
+    // what is done is kept for tonight only (a new day starts fresh)
+    var DONE_KEY = R.doneKey, today = new Date().toDateString(), done = [];
+    try { var sv = JSON.parse(localStorage.getItem(DONE_KEY)); if (sv && sv.day === today) done = sv.done || []; } catch (x) {}
+    function save() { try { localStorage.setItem(DONE_KEY, JSON.stringify({ day: today, done: done })); } catch (x) {} }
+    function isDone(i) { return done.indexOf(IDS[i]) >= 0; }
+    function allDone() { return IDS.every(function (id) { return done.indexOf(id) >= 0; }); }
+
+    var actx = null;
+    function chime(last) {   // two or three soft, low sine notes; quiet on purpose
+      if (!S.sound) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        (last ? [523.25, 659.25, 783.99] : [523.25, 659.25]).forEach(function (f, k) {
+          var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + k * 0.18;
+          o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.06, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+          o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.75);
+        });
+      } catch (x) {}
+    }
+    var PRAISE = [L("Well done!", "Bra jobba!"), L("Great job!", "Kjempebra!"), L("You did it!", "Du klarte det!"), L("Nice and calm!", "Fint og rolig!"), L("Super!", "Supert!"), L("So good!", "Så flinkt!")];
+    var busy = false, timer = 0, cur = -1;
+    function paintDone() {
+      slides.forEach(function (sl, k) { sl.classList.toggle("done", isDone(k)); });
+      dotEls.forEach(function (d, k) { d.classList.toggle("done", isDone(k)); });
+      var dn = isDone(cur);
+      doneBtn.classList.toggle("is-done", dn);
+      doneBtn.textContent = "";
+      doneBtn.appendChild(el("span", "g-bed-done-ic", "✓"));
+      doneBtn.appendChild(document.createTextNode(dn ? L("Done", "Ferdig") : L("I did it!", "Jeg klarte det!")));
+      doneBtn.setAttribute("aria-pressed", dn ? "true" : "false");
+      undo.hidden = !dn || busy;
+    }
+    function show(i) {
+      if (i === cur) return; cur = i;
+      slides.forEach(function (sl, k) { sl.classList.toggle("on", k === i); sl.setAttribute("aria-current", k === i ? "step" : "false"); });
+      dotEls.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+      num.textContent = L("Step ", "Steg ") + (i + 1) + L(" of ", " av ") + N;
+      lab.textContent = name(IDS[i]);
+      prev.disabled = i === 0; next.disabled = i === N - 1;
+      paintDone();
+    }
+    var lockTo = -1, lockT = 0;   // while the app itself scrolls, the scroll handler must not change the step
+    function go(i, instant) {
+      i = Math.max(0, Math.min(N - 1, i)); show(i);
+      lockTo = i; clearTimeout(lockT); lockT = setTimeout(function () { lockTo = -1; }, instant ? 50 : 900);
+      var sl = slides[i]; track.scrollTo({ left: sl.offsetLeft - (track.clientWidth - sl.offsetWidth) / 2, behavior: instant ? "auto" : "smooth" });
+    }
+    var raf = 0;
+    track.addEventListener("scroll", function () {   // follow a swipe: the slide nearest the centre is current
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        if (lockTo >= 0) return;
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+        slides.forEach(function (sl, k) { var d = Math.abs(sl.offsetLeft + sl.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+        show(best);
+      });
+    });
+    prev.addEventListener("click", function () { go(cur - 1); });
+    next.addEventListener("click", function () { go(cur + 1); });
+    p.onkeydown = function (e) {
+      if (e.target.closest && e.target.closest(".g-bed-sheet")) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+    };
+    doneBtn.addEventListener("click", function () {
+      if (busy || isDone(cur)) return;   // a second tap does nothing (undo is the small link below)
+      done.push(IDS[cur]); save(); paintDone();
+      var all = allDone();
+      slides[cur].classList.remove("cheer"); void slides[cur].offsetWidth; slides[cur].classList.add("cheer");
+      praise.textContent = ""; praise.appendChild(el("span", "g-bed-star", "★"));
+      if (S.words) praise.appendChild(el("span", "g-bed-praise-txt", PRAISE[done.length % PRAISE.length]));
+      praise.classList.add("show");
+      chime(all);
+      busy = true; undo.hidden = true; clearTimeout(timer);
+      timer = setTimeout(function () {
+        busy = false; praise.classList.remove("show"); paintDone();
+        if (all) { finish(); return; }
+        if (!S.auto) return;
+        for (var k = 1; k <= N; k++) { var n = (cur + k) % N; if (!isDone(n)) { go(n); return; } }
+      }, 1700);
+    });
+    undo.addEventListener("click", function () { var k = done.indexOf(IDS[cur]); if (k >= 0) { done.splice(k, 1); save(); paintDone(); } });
+    function finish() { main.hidden = true; finale.hidden = false; p.classList.add("g-bed-finished"); }
+    function restart() { done = []; save(); finale.hidden = true; main.hidden = false; p.classList.remove("g-bed-finished"); cur = -1; go(0, true); }
+    again.addEventListener("click", restart);
+    show(0);
+    if (allDone()) finish();
+    API.go = function (i, instant) {   // opening the page: first step not done yet
+      if (allDone()) { finish(); return; }
+      for (var k = 0; k < N; k++) if (!isDone(k)) { go(k, instant); return; }
+    };
+
+    /* grown-up settings for this page (the gear in the header) */
+    API.settings = function () {
+      var old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
+      var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
+      sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L(R.settingsTitle[0], R.settingsTitle[1]));
+      var hd = el("div", "g-bed-sheet-head");
+      hd.appendChild(el("h2", "", L(R.settingsTitle[0], R.settingsTitle[1])));
+      var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
+      sh.appendChild(hd);
+      var draft = JSON.parse(JSON.stringify(S));
+      function toggle(key, title, help) {
+        var row = el("label", "g-bed-opt");
+        var tx = el("span", "g-bed-opt-tx"); tx.appendChild(el("b", "", title)); tx.appendChild(el("span", "g-muted", help)); row.appendChild(tx);
+        var cb = el("input"); cb.type = "checkbox"; cb.className = "g-bed-switch"; cb.checked = !!draft[key];
+        cb.addEventListener("change", function () { draft[key] = cb.checked; });
+        row.appendChild(cb); sh.appendChild(row);
+      }
+      sh.appendChild(el("h3", "", L("After each step", "Etter hvert steg")));
+      toggle("sound", L("Soft sound", "Myk lyd"), L("A quiet two-note chime when a step is done.", "En stille tone når et steg er ferdig."));
+      toggle("words", L("Praise words", "Rosende ord"), L("Show words like “Well done!” next to the star. Off shows the star only.", "Vis ord som “Bra jobba!” ved stjernen. Av viser bare stjernen."));
+      toggle("auto", L("Go to the next step by itself", "Gå videre av seg selv"), L("Off: your child stays on the step and swipes on when ready.", "Av: barnet blir på steget og blar videre selv."));
+      sh.appendChild(el("h3", "", L(R.stepsTitle[0], R.stepsTitle[1])));
+      var list = el("div", "g-bed-steps-opt");
+      STEPS_ALL.forEach(function (st, id) {
+        var row = el("label", "g-bed-stepopt");
+        var cb = el("input"); cb.type = "checkbox"; cb.checked = draft.hide.indexOf(id) < 0;
+        cb.addEventListener("change", function () {
+          var k = draft.hide.indexOf(id);
+          if (cb.checked && k >= 0) draft.hide.splice(k, 1);
+          if (!cb.checked && k < 0) {
+            if (draft.hide.length >= STEPS_ALL.length - 1) { cb.checked = true; return; }   // keep at least one step
+            draft.hide.push(id);
+          }
+        });
+        var im = stepPic(st, "g-bed-stepopt-pic");
+        row.appendChild(cb); row.appendChild(im); row.appendChild(el("span", "", name(id)));
+        list.appendChild(row);
+      });
+      sh.appendChild(list);
+      var acts = el("div", "g-bed-sheet-acts");
+      var reset = el("button", "g-bed-reset", L(R.clear[0], R.clear[1])); reset.type = "button";
+      var ok = el("button", "g-bed-save", L("Save", "Lagre")); ok.type = "button";
+      acts.appendChild(reset); acts.appendChild(ok); sh.appendChild(acts);
+      bg.appendChild(sh); p.appendChild(bg);
+      function closeSheet() { bg.remove(); $("gSettings").focus(); }
+      x.addEventListener("click", closeSheet);
+      bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
+      sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+      reset.addEventListener("click", function () { try { localStorage.removeItem(DONE_KEY); } catch (e) {} reset.textContent = L("Cleared", "Fjernet"); reset.disabled = true; });
+      ok.addEventListener("click", function () {
+        try { localStorage.setItem(R.setKey, JSON.stringify(draft)); } catch (e) {}
+        var api = redraw(); if (api && api.go) api.go(0, true);
+        $("gSettings").focus();
+      });
+      x.focus();
+    };
+    return API;
+  }
+  var SLEEP_GO = null, SLEEP_SETTINGS = null;
+
+  /* The other everyday activities (home page cards): one page each, same header as Sleep.
+     For now the page shows the card's picture and "Coming soon"; the gear says settings will come. */
+  var EVERY_CUR = null;
+  try { EVERY_CUR = JSON.parse(sessionStorage.getItem("ab.every")); } catch (x) {}
+  function everydayName() { return EVERY_CUR ? L(EVERY_CUR[1], EVERY_CUR[2]) : L("Activity", "Aktivitet"); }
+  function openEveryday(e) {
+    EVERY_CUR = e; try { sessionStorage.setItem("ab.every", JSON.stringify(e)); } catch (x) {}
+    renderEveryday(); showTab("everyday");
+  }
+  function renderEveryday() {
+    var p = $("tab-everyday"); p.textContent = "";
+    if (!EVERY_CUR) return;
+    p.classList.remove("g-routine", "g-bed-finished"); p.onkeydown = null; EVERY_API = null;
+    if (/^r:/.test(EVERY_CUR[3] || "")) { EVERY_API = renderRoutine(p, EVERY_CUR[3].slice(2), renderEveryday); return EVERY_API; }
+    if (EVERY_CUR[3] === "w:planner") { renderWeek(p); return; }
+    if (EVERY_CUR[3] === "daily") { renderRoutineCards(p); return; }
+    var box = el("div", "g-every");
+    if (EVERY_CUR[3]) { var im = el("img"); im.src = "images/home-acts/" + EVERY_CUR[3] + ".svg"; im.alt = ""; box.appendChild(im); }
+    else box.appendChild(el("span", "g-every-ic", EVERY_CUR[0]));
+    box.appendChild(el("h2", "", L("Coming soon", "Kommer snart")));
+    box.appendChild(el("p", "", L("We are building this activity. It will open here.", "Vi lager denne aktiviteten. Den åpnes her.")));
+    p.appendChild(box);
+  }
+  /* Weekly planner (inside Daily activity/routines).
+     A plan for each weekday that repeats every week, kept on this device.
+     Today's column is highlighted; on a phone the days scroll sideways and it opens at today. */
+  var WEEK_KEY = "ab.week";
+  // "img:name" is a picture in images/planner/, anything else is an emoji
+  function weekIcon(ic, cls) {
+    if (ic && ic.indexOf("img:") === 0) { var im = el("img", cls + " is-pic"); im.src = "images/planner/" + ic.slice(4) + ".svg"; im.alt = ""; return im; }
+    return el("span", cls, ic || "⭐");
+  }
+  var WEEK_ICONS = ["img:school", "img:home", "🍳", "🥣", "🍎", "🥪", "🍝", "🪥", "👕", "🚽", "🛁", "🏫", "🚌", "🚗", "🛒", "🛝", "⚽", "🏊", "🎨", "🧩", "📚", "🎵", "📺", "🧸", "🩺", "👵", "🐶", "🌳", "😌", "🌙"];
+  function weekData() {
+    // days[0] = Monday. A new planner starts with School (Mon–Fri) and Home (Sat, Sun) in the first row.
+    var d = { days: [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+      return [i < 5 ? { id: "def-school-" + i, name: L("School", "Skole"), time: "", icon: "img:school", slot: 0 }
+                    : { id: "def-home-" + i, name: L("Home", "Hjemme"), time: "", icon: "img:home", slot: 0 }];
+    }), times: true, sunday: false };
+    try { var sv = JSON.parse(localStorage.getItem(WEEK_KEY)); if (sv) { if (sv.days && sv.days.length === 7) d.days = sv.days; if ("times" in sv) d.times = sv.times; if ("sunday" in sv) d.sunday = sv.sunday; } } catch (x) {}
+    return d;
+  }
+  weekData.fresh = function () { var keep = localStorage.getItem(WEEK_KEY); localStorage.removeItem(WEEK_KEY); var f = weekData().days; if (keep) localStorage.setItem(WEEK_KEY, keep); return f; };
+  function saveWeek(d) { try { localStorage.setItem(WEEK_KEY, JSON.stringify(d)); } catch (x) {} }
+  var DAY_NAMES = [["Monday", "Mandag"], ["Tuesday", "Tirsdag"], ["Wednesday", "Onsdag"], ["Thursday", "Torsdag"], ["Friday", "Fredag"], ["Saturday", "Lørdag"], ["Sunday", "Søndag"]];
+  function dayName(i, short) { var n = L(DAY_NAMES[i][0], DAY_NAMES[i][1]); return short ? n.slice(0, 3) : n; }
+  function todayIdx() { return (new Date().getDay() + 6) % 7; }   // Monday = 0
+  function sortDay(list) {
+    return list.slice().sort(function (a, b) {
+      if (a.time && b.time) return a.time < b.time ? -1 : a.time > b.time ? 1 : 0;
+      if (a.time) return -1; if (b.time) return 1; return 0;
+    });
+  }
+  // every activity sits in one of 5 rows (slot 0..4); older entries without a slot get the first free one
+  var WEEK_ROWS = 5;
+  var WEEK_COLORS = ["#8B3A1F", "#CF5B35", "#D9912A", "#6E9A4B", "#3F6B55", "#2F6C8E", "#74518E"];
+  function slotted(list) {
+    var used = {}, out = [];
+    list.forEach(function (it) { if (typeof it.slot === "number" && it.slot < WEEK_ROWS && !used[it.slot]) { used[it.slot] = 1; out.push(it); } });
+    sortDay(list).forEach(function (it) {
+      if (out.indexOf(it) >= 0) return;
+      for (var k = 0; k < WEEK_ROWS; k++) if (!used[k]) { used[k] = 1; it.slot = k; out.push(it); return; }
+    });
+    return out;
+  }
+  // this week's Oslo forecast by day (0 = Monday), cached for an hour; quietly nothing if offline
+  function weekWeather(cb) {
+    var KEY = "ab.wxWeek", now = new Date(), mon = new Date(now); mon.setHours(12, 0, 0, 0); mon.setDate(mon.getDate() - todayIdx());
+    function iso(dt) { return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
+    function pick(daily) {
+      var out = {};
+      for (var k = 0; k < 7; k++) {
+        var dt = new Date(mon); dt.setDate(mon.getDate() + k);
+        var i = daily.time.indexOf(iso(dt));
+        if (i >= 0 && daily.weather_code[i] != null) out[k] = { code: daily.weather_code[i], max: daily.temperature_2m_max[i] };
+      }
+      return out;
+    }
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(KEY)); } catch (x) {}
+    if (c && c.week === iso(mon) && Date.now() - c.at < 60 * 60 * 1000) { cb(pick(c.daily)); return; }
+    if (c && c.daily) cb(pick(c.daily));
+    if (!navigator.onLine) return;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&daily=weather_code,temperature_2m_max&timezone=Europe%2FOslo&past_days=6&forecast_days=7")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.daily || !d.daily.time) return;
+        try { localStorage.setItem(KEY, JSON.stringify({ week: iso(mon), at: Date.now(), daily: d.daily })); } catch (x) {}
+        cb(pick(d.daily));
+      })
+      .catch(function () {});
+  }
+  function renderWeek(p) {
+    var W = weekData(), T = todayIdx();
+    var order = W.sunday ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
+    var cells = {};   // cells[day][slot] = item
+    order.forEach(function (d) { cells[d] = {}; slotted(W.days[d]).forEach(function (it) { cells[d][it.slot] = it; }); });
+    var wrap = el("div", "g-wtable-wrap");
+    var tb = el("table", "g-wtable");
+    tb.appendChild(el("caption", "g-sr", L("Weekly planner", "Ukeplan")));
+    var thead = el("thead"), hr = el("tr");
+    order.forEach(function (d, ci) {
+      var th = el("th", d === T ? "is-today" : ""); th.scope = "col";
+      th.appendChild(el("span", "g-wday", dayName(d)));
+      var wx = el("span", "g-wday-wx"); wx.dataset.day = d; th.appendChild(wx);
+      th.style.setProperty("--wc", WEEK_COLORS[ci]);
+      if (d === T) th.setAttribute("aria-current", "date");
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr); tb.appendChild(thead);
+    weekWeather(function (byDay) {   // Oslo forecast icon next to each day name (this week's dates)
+      [].forEach.call(hr.querySelectorAll(".g-wday-wx"), function (sp) {
+        var w = byDay[+sp.dataset.day]; if (!w) return;
+        sp.textContent = wxIcon(w.code, true);
+        var t = wxText(w.code) + ", " + Math.round(w.max) + "°C";
+        sp.title = t; sp.setAttribute("aria-label", t); sp.setAttribute("role", "img");
+      });
+    });
+    var tbody = el("tbody");
+    for (var r = 0; r < WEEK_ROWS; r++) {
+      var tr = el("tr");
+      order.forEach(function (d, ci) {
+        var td = el("td", d === T ? "is-today" : ""); td.style.setProperty("--wc", WEEK_COLORS[ci]);
+        var it = cells[d][r], slot = r;
+        var b = el("button", it ? "g-wcell" : "g-wcell g-wcell-add"); b.type = "button";
+        if (it) {
+          b.appendChild(weekIcon(it.icon, "g-wcell-ic"));
+          if (W.times && it.time) b.appendChild(el("span", "g-wcell-time", it.time));
+          b.appendChild(el("span", "g-wcell-name", it.name));
+          b.setAttribute("aria-label", dayName(d) + ": " + (W.times && it.time ? it.time + " " : "") + it.name + ". " + L("Edit", "Endre"));
+          b.addEventListener("click", function () { weekEdit(d, it, slot); });
+        } else {
+          var plus = el("span", "g-wcell-plus", "+"); plus.setAttribute("aria-hidden", "true"); b.appendChild(plus);
+          b.setAttribute("aria-label", L("Add to ", "Legg til på ") + dayName(d) + ", " + L("row ", "rad ") + (slot + 1));
+          b.addEventListener("click", function () { weekEdit(d, null, slot); });
+        }
+        td.appendChild(b); tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+    tb.appendChild(tbody); wrap.appendChild(tb); p.appendChild(wrap);
+    setTimeout(function () {   // on a narrow screen, open at today's column
+      if (wrap.scrollWidth <= wrap.clientWidth) return;
+      var th = hr.children[order.indexOf(T)]; wrap.scrollLeft = Math.max(0, th.offsetLeft - 8);
+    }, 30);
+  }
+  // add or change one activity; "Also on" copies a new one to other days
+  function weekEdit(day, item, slot) {
+    var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
+    var W = weekData();
+    var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
+    var title = item ? L("Change activity", "Endre aktivitet") : L("Add to ", "Legg til på ") + dayName(day);
+    sh.setAttribute("aria-label", title);
+    var hd = el("div", "g-bed-sheet-head"); hd.appendChild(el("h2", "", title));
+    var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
+    sh.appendChild(hd);
+    var f = el("div", "g-week-form");
+    var nl = el("label", "g-week-field"); nl.appendChild(el("span", "", L("What", "Hva")));
+    var name = el("input"); name.type = "text"; name.maxLength = 40; name.placeholder = L("For example: Swimming", "For eksempel: Svømming"); name.value = item ? item.name : "";
+    nl.appendChild(name); f.appendChild(nl);
+    var tl = el("label", "g-week-field"); tl.appendChild(el("span", "", L("Time (if you like)", "Tid (valgfritt)")));
+    var time = el("input"); time.type = "time"; time.value = item && item.time ? item.time : ""; tl.appendChild(time); f.appendChild(tl);
+    f.appendChild(el("span", "g-week-flabel", L("Picture", "Bilde")));
+    var icons = el("div", "g-week-icons"); icons.setAttribute("role", "radiogroup"); icons.setAttribute("aria-label", L("Picture", "Bilde"));
+    var pick = item ? item.icon : WEEK_ICONS[0];
+    WEEK_ICONS.forEach(function (ic) {
+      var b = el("button", "g-week-icbtn"); b.appendChild(weekIcon(ic, "g-week-icpic")); b.type = "button"; b.setAttribute("role", "radio");
+      b.setAttribute("aria-label", ic === "img:school" ? L("School", "Skole") : ic === "img:home" ? L("Home", "Hjemme") : ic);
+      var sel = function () { [].forEach.call(icons.children, function (c) { c.setAttribute("aria-checked", String(c === b)); }); pick = ic; };
+      b.setAttribute("aria-checked", String(ic === pick));
+      b.addEventListener("click", sel); icons.appendChild(b);
+    });
+    f.appendChild(icons);
+    var also = [];
+    if (!item) {
+      f.appendChild(el("span", "g-week-flabel", L("Also on", "Også på")));
+      var dl = el("div", "g-week-also");
+      [0, 1, 2, 3, 4, 5, 6].forEach(function (d) {
+        if (d === day) return;
+        var lb = el("label", "g-week-chip"); var cb = el("input"); cb.type = "checkbox";
+        cb.addEventListener("change", function () { var k = also.indexOf(d); if (cb.checked && k < 0) also.push(d); if (!cb.checked && k >= 0) also.splice(k, 1); });
+        lb.appendChild(cb); lb.appendChild(el("span", "", dayName(d, true))); dl.appendChild(lb);
+      });
+      f.appendChild(dl);
+    }
+    var err = el("p", "g-week-err"); err.hidden = true; f.appendChild(err);
+    sh.appendChild(f);
+    var acts = el("div", "g-bed-sheet-acts");
+    if (item) { var del = el("button", "g-bed-reset", L("Remove", "Fjern")); del.type = "button"; acts.appendChild(del); }
+    else acts.appendChild(el("span"));
+    var ok = el("button", "g-bed-save", L("Save", "Lagre")); ok.type = "button"; acts.appendChild(ok);
+    sh.appendChild(acts);
+    bg.appendChild(sh); p.appendChild(bg);
+    function closeSheet() { bg.remove(); }
+    function redraw() { renderEveryday(); }
+    x.addEventListener("click", closeSheet);
+    bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
+    sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    ok.addEventListener("click", function () {
+      var n = name.value.trim();
+      if (!n) { err.textContent = L("Please write what the activity is.", "Skriv hva aktiviteten er."); err.hidden = false; name.focus(); return; }
+      if (item) {
+        W.days[day].forEach(function (it) { if (it.id === item.id) { it.name = n; it.time = time.value; it.icon = pick; } });
+      } else {
+        var skipped = [];
+        [day].concat(also).forEach(function (d) {
+          var taken = {}; slotted(W.days[d]).forEach(function (it) { taken[it.slot] = 1; });
+          var at = d === day ? slot : (!taken[slot] ? slot : -1);
+          if (at < 0) for (var k = 0; k < WEEK_ROWS; k++) if (!taken[k]) { at = k; break; }
+          if (at < 0 || at === undefined) { skipped.push(dayName(d)); return; }   // that day is full
+          W.days[d].push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n, time: time.value, icon: pick, slot: at });
+        });
+      }
+      saveWeek(W); redraw();
+    });
+    if (del) del.addEventListener("click", function () {
+      W.days[day] = W.days[day].filter(function (it) { return it.id !== item.id; }); saveWeek(W); redraw();
+    });
+    name.focus();
+  }
+  function weekSettings() {
+    var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
+    var W = weekData();
+    var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L("Planner settings", "Innstillinger for ukeplanen"));
+    var hd = el("div", "g-bed-sheet-head"); hd.appendChild(el("h2", "", L("Planner settings", "Innstillinger for ukeplanen")));
+    var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
+    sh.appendChild(hd);
+    function toggle(key, t, help) {
+      var row = el("label", "g-bed-opt");
+      var tx = el("span", "g-bed-opt-tx"); tx.appendChild(el("b", "", t)); tx.appendChild(el("span", "g-muted", help)); row.appendChild(tx);
+      var cb = el("input"); cb.type = "checkbox"; cb.className = "g-bed-switch"; cb.checked = !!W[key];
+      cb.addEventListener("change", function () { W[key] = cb.checked; });
+      row.appendChild(cb); sh.appendChild(row);
+    }
+    toggle("times", L("Show times", "Vis klokkeslett"), L("Off shows only the pictures and names, in the same order.", "Av viser bare bilder og navn, i samme rekkefølge."));
+    toggle("sunday", L("Week starts on Sunday", "Uken starter på søndag"), L("Off starts the week on Monday.", "Av starter uken på mandag."));
+    var acts = el("div", "g-bed-sheet-acts");
+    var clr = el("button", "g-bed-reset", L("Start the week again", "Start uken på nytt")); clr.type = "button";
+    var ok = el("button", "g-bed-save", L("Save", "Lagre")); ok.type = "button";
+    acts.appendChild(clr); acts.appendChild(ok); sh.appendChild(acts);
+    bg.appendChild(sh); p.appendChild(bg);
+    function closeSheet() { bg.remove(); $("gSettings").focus(); }
+    x.addEventListener("click", closeSheet);
+    bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
+    sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    var sure = false;
+    clr.addEventListener("click", function () {
+      if (!sure) { sure = true; clr.textContent = L("Tap again: keeps only School and Home", "Trykk igjen: beholder bare Skole og Hjemme"); return; }
+      // back to a fresh planner: only School (Mon–Fri) and Home (weekend) in the first row
+      W.days = weekData.fresh(); clr.textContent = L("Cleared. Press Save.", "Tømt. Trykk Lagre."); clr.disabled = true;
+    });
+    ok.addEventListener("click", function () { saveWeek(W); renderEveryday(); $("gSettings").focus(); });
+    x.focus();
+  }
+
+  // Daily activity/routines: the child's routines as cards, then the weekly planner
+  function renderRoutineCards(p) {
+    var box = el("div", "g-routine-cards");
+    [["🌅", "Morning routine", "Morgenrutine", "r:morning", ROUTINES.morning.steps.length],
+     ["🏠", "Getting home from school", "Hjem fra skolen", "r:home", ROUTINES.home.steps.length],
+     ["🗓️", "Weekly planner", "Ukeplan", "w:planner", 0]].forEach(function (r) {
+      var b = el("button", "g-routine-card"); b.type = "button";
+      var ic = el("span", "g-routine-ic", r[0]); ic.setAttribute("aria-hidden", "true"); b.appendChild(ic);
+      var tx = el("span"); tx.appendChild(el("b", "", L(r[1], r[2]))); tx.appendChild(el("span", "g-muted", r[4] ? r[4] + L(" picture steps", " bildesteg") : L("Plan the week, day by day", "Planlegg uken, dag for dag"))); b.appendChild(tx);
+      var go = el("span", "g-routine-go", "›"); go.setAttribute("aria-hidden", "true"); b.appendChild(go);
+      var parent = EVERY_CUR;
+      b.addEventListener("click", function () {
+        openEveryday([r[0], r[1], r[2], r[3], parent]);
+        setTimeout(function () { if (EVERY_API && EVERY_API.go) EVERY_API.go(0, true); }, 30);
+      });
+      box.appendChild(b);
+    });
+    p.appendChild(box);
+  }
+  var EVERY_API = null;
+  function everydaySettings() {
+    if (EVERY_CUR && /^r:/.test(EVERY_CUR[3] || "")) { if (EVERY_API) EVERY_API.settings(); return; }
+    if (EVERY_CUR && EVERY_CUR[3] === "w:planner") { weekSettings(); return; }
+    var p = $("tab-everyday"), old = p.querySelector(".g-bed-sheet-bg"); if (old) old.remove();
+    var bg = el("div", "g-bed-sheet-bg"), sh = el("div", "g-bed-sheet");
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L("Activity settings", "Innstillinger for aktiviteten"));
+    var hd = el("div", "g-bed-sheet-head"); hd.appendChild(el("h2", "", everydayName()));
+    var x = el("button", "g-icon-btn g-bed-sheet-x"); x.type = "button"; x.innerHTML = CLOSE; x.setAttribute("aria-label", L("Close", "Lukk")); hd.appendChild(x);
+    sh.appendChild(hd);
+    sh.appendChild(el("p", "g-muted", L("Settings for this activity will be here once the activity is ready.", "Innstillinger for denne aktiviteten kommer når aktiviteten er klar.")));
+    bg.appendChild(sh); p.appendChild(bg);
+    function closeSheet() { bg.remove(); $("gSettings").focus(); }
+    x.addEventListener("click", closeSheet);
+    bg.addEventListener("click", function (e) { if (e.target === bg) closeSheet(); });
+    sh.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    x.focus();
   }
 
   function renderPinCard(p) {
@@ -739,23 +1307,86 @@
         "For ekstra trygghet kan du slå på Veiledet tilgang (Innstillinger, Tilgjengelighet, Veiledet tilgang) og trykke tre ganger på sideknappen mens AutiBoard er åpen."));
   }
 
+  /* Home header: "Hey, <name>" · Oslo weather (Open-Meteo, no key; quietly left out when it can't be reached) */
+  function greetName() {
+    var e = ME && ME.email ? String(ME.email).split("@")[0] : "";
+    var n = e.split(/[._\-+0-9]+/).filter(Boolean)[0] || "";
+    return n ? n.charAt(0).toUpperCase() + n.slice(1).toLowerCase() : "";
+  }
+  function renderGreet() {
+    var n = greetName();
+    $("gGreetHi").textContent = n ? L("Hey, ", "Hei, ") + n : L("Hey there", "Hei");
+    loadWeather();
+  }
+  var WX_KEY = "ab.wxOslo", wxBusy = false;
+  function wxIcon(code, day) {
+    if (code === 0) return day ? "☀️" : "🌙";
+    if (code <= 2) return day ? "🌤️" : "☁️";
+    if (code === 3) return "☁️";
+    if (code === 45 || code === 48) return "🌫️";
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "🌧️";
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "❄️";   // a clear snowflake: the snow cloud looks too much like rain when small
+    if (code >= 95) return "⛈️";
+    return "🌡️";
+  }
+  function wxText(code) {
+    if (code === 0) return L("Clear", "Klart");
+    if (code <= 3) return L("Cloudy", "Skyet");
+    if (code === 45 || code === 48) return L("Fog", "Tåke");
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return L("Rain", "Regn");
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return L("Snow", "Snø");
+    if (code >= 95) return L("Thunder", "Torden");
+    return "";
+  }
+  function showWeather(w) {
+    var box = $("gGreetWx"); box.textContent = "";
+    if (!w) { box.hidden = true; $("gGreet").classList.remove("has-wx"); return; }
+    var ic = el("span", "g-greet-wx-ic", wxIcon(w.code, w.day)); ic.setAttribute("aria-hidden", "true");
+    box.appendChild(ic);
+    box.appendChild(el("span", "", Math.round(w.t) + "°C " + L("in Oslo", "i Oslo")));
+    box.setAttribute("aria-label", Math.round(w.t) + " °C, " + wxText(w.code) + ", Oslo");
+    box.hidden = false; $("gGreet").classList.add("has-wx");
+  }
+  function loadWeather() {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(WX_KEY)); } catch (x) {}
+    if (c && Date.now() - c.at < 30 * 60 * 1000) { showWeather(c); return; }   // fresh enough: at most one call per half hour
+    if (c) showWeather(c);
+    if (wxBusy || !navigator.onLine) return;
+    wxBusy = true;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m,weather_code,is_day&timezone=Europe%2FOslo")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var cu = d && d.current; if (!cu || typeof cu.temperature_2m !== "number") return;
+        var w = { t: cu.temperature_2m, code: cu.weather_code, day: !!cu.is_day, at: Date.now() };
+        try { localStorage.setItem(WX_KEY, JSON.stringify(w)); } catch (x) {}
+        showWeather(w);
+      })
+      .catch(function () {})
+      .then(function () { wxBusy = false; });
+  }
+
   function renderHello() {
     var t = TABS.filter(function (x) { return x[0] === CUR; })[0];
     $("gPage").hidden = CUR === "today";
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
-    if ($("gTopTitle")) $("gTopTitle").hidden = CUR !== "progress" || !$("gTopTitle").firstChild;
-    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress";
+    var sub = CUR === "sleep" || CUR === "everyday";   // activity pages: back arrow, own title, gear
+    if (sub) { var tt = $("gTopTitle"); tt.textContent = ""; tt.appendChild(el("h1", "", CUR === "sleep" ? L("Sleep & Bedtime Wind-Down", "Søvn og leggetid") : everydayName())); }
+    if ($("gTopTitle")) $("gTopTitle").hidden = (CUR !== "progress" && !sub) || !$("gTopTitle").firstChild;
+    document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress" || sub;
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
-    $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities");
+    $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities" || sub);
     $("gActs").classList.toggle("on", CUR === "activities");
-    $("gBack").hidden = CUR !== "progress";
-    $("grown").classList.toggle("g-on-progress", CUR === "progress");
+    $("gBack").hidden = CUR !== "progress" && !sub;
+    $("gGreet").hidden = CUR !== "today"; $("gHome").classList.toggle("g-brand-off", CUR === "today");
+    if (CUR === "today") renderGreet();
+    $("grown").classList.toggle("g-on-progress", CUR === "progress" || sub);   // sub-page header style
     $("gHello").textContent = ME && ME.role === "caregiver"
       ? L("Caregiver", "Omsorgsperson") + (child ? " · " + child : "")
       : (child ? L("Grown-up home · " + child, "Voksensiden · " + child) : L("Grown-up home", "Voksensiden"));
   }
-  function renderAll() { renderTiles(); renderToday(); renderProgress(); renderActivities(); renderFamily(); renderHello(); }
+  function renderAll() { renderTiles(); renderToday(); renderProgress(); renderActivities(); renderSleep(); renderEveryday(); renderFamily(); renderHello(); }
 
   /* ---------- start ---------- */
   // left on the grown-up home for 30 minutes (or reopened later): back to the activities

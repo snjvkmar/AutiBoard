@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="400" height="300" fill="none">
+  <rect width="200" height="150" rx="10" fill="#FAF8F5"/>
+  <rect y="114" width="200" height="36" fill="#EFE6DC"/>
+  <!-- Friendly toilet with child seat -->
+  <rect x="64" y="34" width="38" height="44" rx="6" fill="#FFFFFF" stroke="#9BBAC7" stroke-width="2"/>
+  <rect x="70" y="42" width="12" height="5" rx="2.5" fill="#9BBAC7"/>
+  <path d="M68 78 L128 78 C128 96, 114 106, 94 106 C74 106, 68 96, 68 78 Z" fill="#FFFFFF" stroke="#9BBAC7" stroke-width="2"/>
+  <rect x="78" y="106" width="30" height="16" rx="3" fill="#FFFFFF" stroke="#9BBAC7" stroke-width="2"/>
+  <!-- Soft green child seat ring -->
+  <ellipse cx="100" cy="76" rx="24" ry="5" fill="#BDEDD5" stroke="#6D8A76" stroke-width="1.8"/>
+  <!-- Step stool -->
+  <path d="M124 114 L158 114 L162 126 L120 126 Z" fill="#E6C59E" stroke="#B88E68" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <!-- Calm background -->
+  <rect width="400" height="300" rx="16" fill="#F4F1EC"/>
+
+  <!-- Ground line -->
+  <line x1="80" y1="246" x2="320" y2="246" stroke="#C8BEB0" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Chimney -->
+  <rect x="242" y="76" width="26" height="46" rx="4" fill="#C98A76" stroke="#8C7A6B" stroke-width="3"/>
+
+  <!-- House body -->
+  <rect x="118" y="132" width="164" height="114" rx="6" fill="#FAF8F5" stroke="#8C7A6B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Cozy pitched roof -->
+  <path d="M 102 138 L 200 62 L 298 138 Z" fill="#D47A5E" stroke="#8C7A6B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Front door -->
+  <rect x="146" y="176" width="46" height="70" rx="8" fill="#8FA695" stroke="#8C7A6B" stroke-width="3"/>
+  <circle cx="182" cy="212" r="3" fill="#F2CF8D"/>
+
+  <!-- Warm window -->
+  <rect x="214" y="166" width="44" height="42" rx="6" fill="#F6DFB5" stroke="#8C7A6B" stroke-width="3"/>
+  <line x1="236" y1="166" x2="236" y2="208" stroke="#8C7A6B" stroke-width="2.5"/>
+  <line x1="214" y1="187" x2="258" y2="187" stroke="#8C7A6B" stroke-width="2.5"/>
+</svg>

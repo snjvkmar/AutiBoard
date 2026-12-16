@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="400" height="300" fill="none">
+  <rect width="200" height="150" rx="10" fill="#F4F1EC"/>
+  <rect y="114" width="200" height="36" fill="#E7DED4"/>
+  <!-- Bed frame -->
+  <rect x="30" y="64" width="140" height="58" rx="8" fill="#E6C59E" stroke="#B88E68" stroke-width="1.8"/>
+  <!-- Pillow -->
+  <rect x="40" y="74" width="38" height="20" rx="7" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1.5"/>
+  <!-- Child sitting/getting under blanket -->
+  <circle cx="62" cy="78" r="12" fill="#F0CBB5" stroke="#965E49" stroke-width="1.6"/>
+  <path d="M50 76 C52 66, 70 65, 74 74 C69 70, 56 70, 50 76 Z" fill="#7A5A4A"/>
+  <circle cx="59" cy="78" r="1.2" fill="#4E382E"/>
+  <circle cx="66" cy="78" r="1.2" fill="#4E382E"/>
+  <!-- Sage duvet -->
+  <path d="M40 90 L164 90 L164 116 C164 120, 160 122, 156 122 L40 122 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.8"/>
+  <path d="M40 90 L164 90 L164 99 L40 99 Z" fill="#BDEDD5" stroke="#6D8A76" stroke-width="1.5"/>
+</svg>

@@ -715,3 +715,269 @@ body:has(#grown.g-full #tab-progress:not([hidden])) { background: #FBF9F6; }
 .g-on-progress .g-back, .g-on-progress #gSettings { width: 48px; height: 48px; }
 .g-actcard-soon .g-actcard-top { height: auto; aspect-ratio: 4 / 3; }
 .g-actcard-soon .g-actcard-top.pic { background: #fff; }
+
+/* Sleep & Bedtime Wind-Down page */
+body:has(#grown.g-full #tab-sleep:not([hidden])), body:has(#grown.g-full #tab-everyday:not([hidden])) { background: #FBF9F6; }
+.g-sleep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin: 16px 0 40px; }
+.g-sleep-card { background: #fff; border: 1px solid #E2C9C3; border-radius: 20px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 8px; }
+.g-sleep-ic { width: 52px; height: 52px; border-radius: 14px; background: #EEF0F8; display: grid; place-items: center; font-size: 1.7rem; margin-bottom: 4px; }
+.g-sleep-card h2 { margin: 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-weight: 500; font-size: 1.2rem; line-height: 1.3; color: #1B1C1A; }
+.g-sleep-kind { margin: 0; color: #6B4F48; font-size: .95rem; }
+.g-sleep-mode { align-self: flex-start; background: #F3F0EC; color: #4A3833; font-weight: 700; font-size: .85rem; border-radius: 999px; padding: 5px 12px; }
+.g-sleep-label { margin: 8px 0 0; font-weight: 700; font-size: .9rem; color: #4A3833; }
+.g-sleep-help { margin: 0; color: #56423D; line-height: 1.5; }
+.g-sleep-soon { margin-top: auto; padding-top: 10px; color: #8B6B63; font-size: .85rem; }
+.g-bed-strip { list-style: none; margin: 8px 0 4px; padding: 4px 2px 10px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+.g-bed-step { flex: 1 0 128px; max-width: 200px; scroll-snap-align: start; background: #fff; border: 1px solid #E2C9C3; border-radius: 16px; padding: 8px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
+.g-bed-step img { width: 100%; aspect-ratio: 4 / 3; display: block; border-radius: 10px; }
+.g-bed-num { position: absolute; top: 6px; left: 6px; width: 24px; height: 24px; border-radius: 50%; background: #89331D; color: #fff; font-weight: 700; font-size: .8rem; display: grid; place-items: center; }
+.g-bed-label { font-weight: 700; font-size: .9rem; color: #1B1C1A; text-align: center; line-height: 1.2; }
+
+/* Sleep page: bedtime slideshow (current step centred, neighbours peek in) */
+.g-bed-show { position: relative; margin: 12px -16px 0; }
+.g-bed-track { list-style: none; margin: 0; padding: 12px 0 16px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-inline: calc(50% - min(32vw, 300px)); }
+.g-bed-track::-webkit-scrollbar { display: none; }
+.g-bed-slide { flex: 0 0 min(64vw, 600px); scroll-snap-align: center; background: #fff; border: 1px solid #E2C9C3; border-radius: 24px; padding: 14px;
+  transform: scale(.86); opacity: .5; transition: transform .3s ease, opacity .3s ease, box-shadow .3s ease; cursor: pointer; }
+.g-bed-slide.on { transform: none; opacity: 1; cursor: default; box-shadow: 0 10px 30px rgba(137, 51, 29, .12); }
+.g-bed-slide img { width: 100%; aspect-ratio: 4 / 3; display: block; border-radius: 14px; user-select: none; }
+.g-bed-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 52px; height: 52px; border-radius: 50%; border: 0;
+  background: #fff; color: #89331D; font-size: 2rem; line-height: 1; box-shadow: 0 4px 14px rgba(0,0,0,.12); cursor: pointer; }
+.g-bed-arrow.prev { left: max(12px, calc(50% - min(32vw, 300px) - 26px)); }
+.g-bed-arrow.next { right: max(12px, calc(50% - min(32vw, 300px) - 26px)); }
+.g-bed-arrow:disabled { opacity: 0; pointer-events: none; }
+.g-bed-cap { text-align: center; margin-top: 6px; }
+.g-bed-count { display: inline-block; background: #F3F0EC; color: #4A3833; font-weight: 700; font-size: .9rem; border-radius: 999px; padding: 5px 14px; }
+.g-bed-title { margin: 10px 0 0; font-family: "Poppins", "Avenir Next", var(--font-en); font-size: 1.6rem; font-weight: 500; color: #1B1C1A; }
+.g-bed-dots { display: flex; justify-content: center; gap: 8px; margin: 18px 0 40px; }
+.g-bed-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #DCC3BC; cursor: pointer; }
+.g-bed-dot.on { background: #89331D; width: 26px; border-radius: 999px; }
+@media (max-width: 600px) {
+  .g-bed-track { padding-inline: 17vw; gap: 4px; }
+  .g-bed-slide { flex-basis: 66vw; padding: 10px; }
+  .g-bed-arrow { display: none; }
+  .g-bed-title { font-size: 1.3rem; }
+}
+.g-routine { position: relative; min-height: calc(100vh - 120px); overflow: hidden; }
+.g-routine > :not(.g-bed-deco):not(.g-bed-sheet-bg) { position: relative; z-index: 1; }
+.g-bed-deco { position: absolute; z-index: 0; pointer-events: none; user-select: none; opacity: .85; }
+.g-bed-deco.moon { width: clamp(90px, 12vw, 170px); left: 1%; top: 2px; }
+.g-bed-deco.cloud { width: clamp(130px, 17vw, 240px); right: 2%; top: calc(min(64vw, 600px) * .75 + 150px); }
+@media (max-width: 600px) {
+  .g-bed-deco.moon { width: 84px; left: 14px; top: calc(66vw * .75 + 200px); }
+  .g-bed-deco.cloud { width: 140px; right: 8px; top: calc(66vw * .75 + 230px); }
+}
+
+/* Sleep page: child taps "I did it!", calm praise, ticks, finale */
+.g-bed-done { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 16px auto 0; min-width: 240px; min-height: 64px; padding: 0 32px;
+  border: 0; border-radius: 999px; background: #6E9A4B; color: #fff; font: 700 1.35rem/1 "Poppins", "Avenir Next", var(--font-en); cursor: pointer;
+  box-shadow: 0 6px 0 #557A38; transition: transform .1s ease, box-shadow .1s ease, background .2s ease; }
+.g-bed-done:active { transform: translateY(4px); box-shadow: 0 2px 0 #557A38; }
+.g-bed-done-ic { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; font-size: 1.2rem; }
+.g-bed-done.is-done { background: #E7EFE0; color: #3F6B2B; box-shadow: 0 6px 0 #CFDDC3; }
+.g-bed-done.is-done .g-bed-done-ic { background: #6E9A4B; color: #fff; }
+.g-bed-praise { height: 44px; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; color: #8B3A1F;
+  font: 600 1.3rem/1 "Poppins", "Avenir Next", var(--font-en); }
+.g-bed-praise.show { animation: bedPraise 1.7s ease forwards; }
+.g-bed-star { color: #E3A33B; font-size: 1.8rem; display: inline-block; }
+.g-bed-praise.show .g-bed-star { animation: bedStar 1.2s ease; }
+@keyframes bedPraise { 0% { opacity: 0; transform: translateY(6px); } 15%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes bedStar { 0% { transform: scale(.4) rotate(-20deg); } 50% { transform: scale(1.15) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+.g-bed-slide { position: relative; }
+.g-bed-tick { position: absolute; top: -10px; right: -10px; width: 44px; height: 44px; border-radius: 50%; background: #6E9A4B; color: #fff;
+  font-size: 1.4rem; font-weight: 700; display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.6,1); }
+.g-bed-slide.done .g-bed-tick { transform: scale(1); }
+.g-bed-slide.done img { filter: saturate(.85); }
+.g-bed-slide.cheer.on { animation: bedCheer 1.2s ease; }
+@keyframes bedCheer { 0%, 100% { box-shadow: 0 10px 30px rgba(137,51,29,.12); } 40% { box-shadow: 0 0 0 10px rgba(110,154,75,.25), 0 10px 30px rgba(110,154,75,.25); } }
+.g-bed-dot.done { background: #6E9A4B; }
+.g-bed-dot.done.on { background: #6E9A4B; }
+.g-bed-tools { position: absolute; right: 0; top: 0; z-index: 2; }
+.g-bed-sound { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F3F0EC; font-size: 1.2rem; cursor: pointer; }
+.g-bed-finale { text-align: center; padding: 30px 16px 60px; }
+.g-bed-finale img { width: min(260px, 60vw); animation: bedFloat 4s ease-in-out infinite; }
+.g-bed-finale h2 { margin: 14px 0 4px; font: 600 2.2rem/1.2 "Poppins", "Avenir Next", var(--font-en); color: #1B1C1A; }
+.g-bed-finale p { margin: 0; font-size: 1.25rem; color: #56423D; }
+.g-bed-finale-stars { margin: 16px 0 24px; color: #E3A33B; font-size: 1.6rem; letter-spacing: 4px; }
+.g-bed-again { min-height: 52px; padding: 0 28px; border-radius: 999px; border: 2px solid #89331D; background: #fff; color: #89331D; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+@keyframes bedFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.g-bed-finished .g-bed-deco.cloud { display: none; }
+.g-bed-finished .g-bed-deco.moon { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .g-bed-praise.show, .g-bed-praise.show .g-bed-star, .g-bed-slide.cheer.on, .g-bed-finale img { animation: none; }
+  .g-bed-praise.show { opacity: 1; }
+}
+@media (max-width: 600px) { .g-bed-done { min-width: 0; width: calc(100% - 40px); } .g-bed-finale h2 { font-size: 1.8rem; } }
+/* cloud: smaller and higher so it is always in view and clear of the Done button */
+.g-bed-deco.cloud { width: clamp(100px, 11vw, 160px); right: 2%; top: calc(min(64vw, 600px) * .75 + 70px); }
+@media (max-width: 600px) {
+  .g-bed-deco.moon { width: 64px; left: 10px; top: calc(66vw * .75 + 290px); }
+  .g-bed-deco.cloud { width: 100px; right: 10px; top: calc(66vw * .75 + 285px); }
+}
+/* keep the whole routine (picture, name, button, praise) on one screen: size the slide by height too */
+.g-routine { --bed-w: min(64vw, 600px, calc((100vh - 400px) * 4 / 3)); }
+.g-bed-track { padding-inline: calc(50% - var(--bed-w) / 2); }
+.g-bed-slide { flex-basis: var(--bed-w); }
+.g-bed-arrow.prev { left: max(12px, calc(50% - var(--bed-w) / 2 - 26px)); }
+.g-bed-arrow.next { right: max(12px, calc(50% - var(--bed-w) / 2 - 26px)); }
+.g-bed-deco.cloud { top: calc(var(--bed-w) * .75 + 70px); }
+.g-routine > .g-bed-tools { position: absolute; right: 2%; top: 4px; z-index: 2; }
+@media (max-width: 600px) {
+  .g-routine { --bed-w: 66vw; }
+  .g-bed-track { padding-inline: 17vw; }
+  .g-bed-deco.cloud { top: calc(66vw * .75 + 285px); }
+  .g-routine > .g-bed-tools { right: 6px; top: auto; bottom: 8px; }
+}
+/* the app turns all motion off on purpose, so praise simply appears and fades out by class */
+.g-bed-praise.show { opacity: 1; }
+.g-bed-undo { display: block; margin: -6px auto 0; border: 0; background: none; color: #8B6B63; font-size: .9rem; text-decoration: underline; padding: 6px 10px; cursor: pointer; }
+.g-bed-undo[hidden] { display: none; }
+
+/* Sleep page: grown-up settings sheet */
+.g-bed-sheet-bg { position: fixed; inset: 0; z-index: 50; background: rgba(27, 28, 26, .35); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.g-bed-sheet { background: #fff; border-radius: 24px; width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 22px 24px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+.g-bed-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.g-bed-sheet h2 { margin: 0; font: 600 1.4rem/1.2 "Poppins", "Avenir Next", var(--font-en); color: #1B1C1A; }
+.g-bed-sheet-x { width: 44px; height: 44px; background: #F3F0EC; color: #4A3833; }
+.g-bed-sheet h3 { margin: 20px 0 6px; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: #8B6B63; }
+.g-bed-opt { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #F0E6E2; cursor: pointer; }
+.g-bed-opt-tx { display: flex; flex-direction: column; gap: 2px; }
+.g-bed-opt-tx b { color: #1B1C1A; }
+.g-bed-switch { appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 50px; height: 30px; border-radius: 999px; background: #DCC3BC; position: relative; cursor: pointer; margin: 0; }
+.g-bed-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.g-bed-switch:checked { background: #6E9A4B; }
+.g-bed-switch:checked::after { left: 23px; }
+.g-bed-steps-opt { display: grid; gap: 6px; }
+.g-bed-stepopt { display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 12px; cursor: pointer; }
+.g-bed-stepopt:hover { background: #FBF9F6; }
+.g-bed-stepopt input { width: 22px; height: 22px; accent-color: #89331D; margin: 0; }
+.g-bed-stepopt img { width: 56px; height: 42px; border-radius: 8px; }
+.g-bed-sheet-acts { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.g-bed-reset { border: 0; background: none; color: #89331D; text-decoration: underline; font-weight: 700; padding: 8px 0; cursor: pointer; }
+.g-bed-reset:disabled { color: #8B6B63; text-decoration: none; }
+.g-bed-save { min-height: 48px; padding: 0 32px; border-radius: 999px; border: 0; background: #89331D; color: #fff; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+@media (max-width: 600px) { .g-on-progress .g-top-title h1 { font-size: 1.3rem; } }
+
+/* everyday activity pages (not built yet) */
+#tab-everyday { min-height: calc(100vh - 120px); }
+.g-every { max-width: 520px; margin: 24px auto 40px; text-align: center; }
+.g-every img { width: min(420px, 100%); border-radius: 24px; background: #fff; border: 1px solid #E2C9C3; }
+.g-every-ic { display: inline-grid; place-items: center; width: 160px; height: 160px; border-radius: 40px; background: #fff; border: 1px solid #E2C9C3; font-size: 4.5rem; }
+.g-every h2 { margin: 22px 0 6px; font: 600 1.6rem/1.2 "Poppins", "Avenir Next", var(--font-en); color: #1B1C1A; }
+.g-every p { margin: 0; color: #56423D; font-size: 1.05rem; }
+.g-bed-sheet > .g-muted { margin: 14px 0 4px; line-height: 1.5; }
+
+/* Weekly planner (Daily activity/routines) */
+.g-week-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 0 16px; }
+.g-week-head h2 { margin: 0; font: 600 1.4rem/1.2 "Poppins", "Avenir Next", var(--font-en); color: #1B1C1A; }
+.g-week-head p { margin: 4px 0 0; }
+.g-week-today { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #E2C9C3; background: #fff; color: #89331D; font-weight: 700; }
+.g-week { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 12px; overflow-x: auto; padding: 2px 2px 16px; scroll-snap-type: x proximity; }
+.g-week-day { background: #fff; border: 1px solid #E2C9C3; border-radius: 18px; padding: 12px 10px; display: flex; flex-direction: column; gap: 10px; scroll-snap-align: start; min-height: 260px; }
+.g-week-day.is-today { border: 2px solid #89331D; background: #FFF8F5; box-shadow: 0 6px 18px rgba(137, 51, 29, .10); }
+.g-week-dhead { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 4px; }
+.g-week-dhead b { font-size: 1.05rem; color: #1B1C1A; }
+.g-week-now { background: #89331D; color: #fff; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: 3px 9px; }
+.g-week-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.g-week-empty { color: #8B6B63; font-size: .9rem; padding: 6px 4px; }
+.g-week-item { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid #F0E6E2; background: #FBF9F6; border-radius: 14px; padding: 8px 10px; min-height: 56px; }
+.g-week-item:hover { border-color: #DCC3BC; }
+.g-week-ic { flex: 0 0 38px; height: 38px; border-radius: 10px; background: #fff; display: grid; place-items: center; font-size: 1.4rem; }
+.g-week-tx { display: flex; flex-direction: column; min-width: 0; }
+.g-week-time { font-size: .8rem; font-weight: 700; color: #89331D; }
+.g-week-name { font-weight: 600; color: #1B1C1A; line-height: 1.25; overflow-wrap: anywhere; }
+.g-week-add { min-height: 44px; border-radius: 12px; border: 1.5px dashed #DCC3BC; background: none; color: #89331D; font-weight: 700; }
+.g-week-add:hover { background: #FBF9F6; }
+.g-week-form { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.g-week-field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; color: #4A3833; }
+.g-week-field input { min-height: 48px; border: 1.5px solid #DCC3BC; border-radius: 12px; padding: 0 14px; font: inherit; font-weight: 400; color: #1B1C1A; background: #fff; }
+.g-week-flabel { font-weight: 700; color: #4A3833; margin-top: 2px; }
+.g-week-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
+.g-week-icbtn { height: 46px; border-radius: 12px; border: 1.5px solid #F0E6E2; background: #FBF9F6; font-size: 1.4rem; }
+.g-week-icbtn[aria-checked="true"] { border-color: #89331D; background: #F9DCD5; }
+.g-week-also { display: flex; flex-wrap: wrap; gap: 6px; }
+.g-week-chip { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #F0E6E2; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.g-week-chip input { accent-color: #89331D; margin: 0; }
+.g-week-err { color: #A1312A; margin: 0; font-weight: 700; }
+@media (max-width: 700px) {
+  .g-week { grid-template-columns: repeat(7, 78vw); }
+  .g-week-head { align-items: center; }
+}
+
+/* routine placeholders (until real pictures arrive) */
+.g-bed-ph { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; background: linear-gradient(180deg, #F6F1EC 0 70%, #EDE3DA 70%); font-size: calc(var(--bed-w, 400px) * .22); line-height: 1; }
+.g-bed-stepopt .g-bed-ph { width: 56px; height: 42px; aspect-ratio: auto; font-size: 1.5rem; border-radius: 8px; }
+.g-bed-finale-ic { display: inline-grid; place-items: center; width: 150px; height: 150px; border-radius: 50%; background: #fff; border: 1px solid #E2C9C3; font-size: 4.6rem; }
+.g-bed-stepopt-pic { width: 56px; height: 42px; border-radius: 8px; }
+/* Daily page: routine cards above the weekly planner */
+.g-routine-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 8px 0 22px; }
+.g-routine-card { display: flex; align-items: center; gap: 14px; text-align: left; background: #fff; border: 1px solid #E2C9C3; border-radius: 18px; padding: 14px 16px; min-height: 84px; }
+.g-routine-card:hover { border-color: #89331D; }
+.g-routine-card .g-routine-ic { flex: 0 0 56px; height: 56px; border-radius: 14px; background: #FBF2EE; display: grid; place-items: center; font-size: 1.9rem; }
+.g-routine-card b { display: block; font-size: 1.1rem; color: #1B1C1A; }
+.g-routine-card .g-muted { font-size: .9rem; }
+.g-routine-card .g-routine-go { margin-left: auto; color: #89331D; font-size: 1.5rem; }
+
+/* home: Kids Activity card above Progress */
+.g-home-side { display: flex; flex-direction: column; gap: 16px; }
+.g-kid-card { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer; padding: 16px 18px; }
+.g-kid-card:hover { border-color: #89331D; }
+.g-kid-card-ic { flex: 0 0 52px; height: 52px; border-radius: 14px; background: #FBF2EE; display: grid; place-items: center; font-size: 1.8rem; }
+.g-kid-card-tx { display: flex; flex-direction: column; gap: 2px; }
+.g-kid-card-tx b { font-size: 1.15rem; color: #1B1C1A; }
+.g-kid-card .g-side-more { margin-left: auto; font-size: 1.5rem; color: #89331D; }
+#gKid[hidden] { display: none; }
+
+/* home header greeting: Hey, name · weather */
+.g-brand.g-brand-off { display: none; }
+.g-greet { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-family: "Poppins", "Avenir Next", var(--font-en); color: var(--ink); }
+.g-greet[hidden] { display: none; }
+.g-greet-hi { font-size: 1.35rem; font-weight: 600; }
+.g-greet-dot { width: 6px; height: 6px; border-radius: 50%; background: #89331D; flex: 0 0 6px; display: none; }
+.g-greet.has-wx .g-greet-dot { display: block; }
+.g-greet-wx { display: inline-flex; align-items: center; gap: 6px; font-size: 1.05rem; font-weight: 500; color: #56423D; }
+.g-greet-wx-ic { font-size: 1.3rem; line-height: 1; }
+@media (max-width: 600px) { .g-greet { gap: 8px; } .g-greet-hi { font-size: 1.15rem; } .g-greet-wx { font-size: .95rem; } }
+
+/* weekly planner as a table: coloured day headers, 5 rows of slots */
+.g-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.g-wtable-wrap { overflow-x: auto; margin: 8px 0 32px; padding-bottom: 6px; }
+.g-wtable { width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 8px; table-layout: fixed; }
+.g-wtable th { background: var(--wc); color: #fff; font-weight: 700; font-size: 1rem; padding: 14px 8px; border-radius: 14px; text-align: center; }
+.g-wtable th.is-today { box-shadow: 0 0 0 3px #FBF9F6, 0 0 0 6px var(--wc); }
+.g-wtable td { padding: 0; vertical-align: top; }
+.g-wcell { width: 100%; min-height: 96px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--wc) 35%, #fff); background: color-mix(in srgb, var(--wc) 10%, #fff);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 6px; text-align: center; }
+.g-wcell:hover { border-color: var(--wc); }
+.g-wcell-add { background: #fff; border-style: dashed; }
+.g-wcell-plus { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--wc) 14%, #fff); color: var(--wc); font-size: 1.5rem; font-weight: 700; line-height: 1; }
+td.is-today .g-wcell-add { background: color-mix(in srgb, var(--wc) 5%, #fff); }
+.g-wcell-ic { font-size: 1.6rem; line-height: 1; }
+.g-wcell-time { font-size: .78rem; font-weight: 700; color: var(--wc); }
+.g-wcell-name { font-weight: 600; font-size: .92rem; color: #1B1C1A; line-height: 1.2; overflow-wrap: anywhere; }
+/* weekly planner: a real table with grid lines (cells touch, lines between all rows and columns) */
+.g-wtable { border-collapse: collapse; border-spacing: 0; border: 1.5px solid #DCC3BC; border-radius: 0; background: #fff; }
+.g-wtable th { border-radius: 0; border: 1.5px solid #DCC3BC; padding: 12px 6px; box-shadow: none; }
+.g-wtable th.is-today { box-shadow: inset 0 -5px 0 #1B1C1A33; text-decoration: underline; text-underline-offset: 4px; }
+.g-wtable td { border: 1.5px solid #DCC3BC; }
+.g-wtable td.is-today { background: color-mix(in srgb, var(--wc) 7%, #fff); }
+.g-wcell { border: 0; border-radius: 0; min-height: 92px; background: transparent; }
+.g-wcell:not(.g-wcell-add) { background: color-mix(in srgb, var(--wc) 12%, #fff); }
+.g-wcell:hover { background: color-mix(in srgb, var(--wc) 8%, #fff); border: 0; }
+.g-wcell-add { border-style: none; background: transparent; }
+td.is-today .g-wcell-add { background: transparent; }
+.g-wtable-wrap { border-radius: 12px; }
+
+img.g-wcell-ic.is-pic { width: 64px; height: 48px; object-fit: contain; border-radius: 6px; }
+img.g-week-icpic.is-pic { width: 34px; height: 26px; object-fit: contain; display: block; margin: auto; }
+
+.g-wtable th { white-space: nowrap; }
+.g-wday-wx { display: inline-block; margin-left: 8px; font-size: 1.15rem; line-height: 1; vertical-align: -2px; }
+.g-wday-wx:empty { display: none; }
+/* bigger day weather icons on a white circle so rain and snow are easy to tell apart */
+.g-wtable th { padding: 10px 6px; }
+.g-wday-wx { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: 10px; border-radius: 50%; background: #fff; font-size: 1.7rem; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.g-wday-wx:empty { display: none; }
+.g-wday-wx { background: none; box-shadow: none; border-radius: 0; width: auto; height: auto; font-size: 1.9rem; }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="400" height="300" fill="none">
+  <rect width="200" height="150" rx="10" fill="#F4F1EC"/>
+  <rect y="114" width="200" height="36" fill="#E7DED4"/>
+  <!-- Bed & pillow -->
+  <rect x="30" y="66" width="140" height="56" rx="8" fill="#E6C59E" stroke="#B88E68" stroke-width="1.8"/>
+  <rect x="42" y="72" width="36" height="18" rx="6" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1.5"/>
+  <!-- Child reading open starry book -->
+  <circle cx="64" cy="68" r="12" fill="#F0CBB5" stroke="#965E49" stroke-width="1.6"/>
+  <path d="M52 66 C54 56, 72 55, 76 64 C71 60, 58 60, 52 66 Z" fill="#7A5A4A"/>
+  <path d="M40 88 L164 88 L164 116 L40 116 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.8"/>
+  <!-- Open picture book -->
+  <path d="M74 78 L100 84 L126 78 L126 104 L100 108 L74 104 Z" fill="#7D9BAE" stroke="#5F7E91" stroke-width="1.8"/>
+  <path d="M78 81 L100 86 L122 81 L122 101 L100 105 L78 101 Z" fill="#FFFFFF"/>
+  <line x1="100" y1="86" x2="100" y2="105" stroke="#DCC0BA" stroke-width="1.5"/>
+  <circle cx="89" cy="93" r="3" fill="#E6C59E"/>
+  <circle cx="111" cy="93" r="3" fill="#D47A5E"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="400" height="300" fill="none">
+  <rect width="200" height="150" rx="10" fill="#FAF8F5"/>
+  <rect y="114" width="200" height="36" fill="#EFE6DC"/>
+  <!-- Child brushing teeth -->
+  <path d="M64 88 C60 100, 62 114, 70 118 L94 118 C98 106, 96 94, 88 86 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.8"/>
+  <circle cx="79" cy="64" r="16" fill="#F0CBB5" stroke="#965E49" stroke-width="1.8"/>
+  <path d="M63 62 C66 48, 88 46, 95 59 C88 53, 71 53, 63 62 Z" fill="#7A5A4A"/>
+  <circle cx="74" cy="64" r="1.5" fill="#4E382E"/>
+  <circle cx="84" cy="64" r="1.5" fill="#4E382E"/>
+  <!-- Toothbrush -->
+  <path d="M90 88 L104 72" stroke="#F0CBB5" stroke-width="6" stroke-linecap="round"/>
+  <line x1="80" y1="73" x2="114" y2="69" stroke="#7D9BAE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="76" y="69" width="10" height="5" rx="2" fill="#FFFFFF" stroke="#9BBAC7" stroke-width="1"/>
+  <!-- Rinse cup on right -->
+  <path d="M136 86 L156 86 L153 114 L139 114 Z" fill="#9BBAC7" stroke="#5F7E91" stroke-width="1.8"/>
+</svg>

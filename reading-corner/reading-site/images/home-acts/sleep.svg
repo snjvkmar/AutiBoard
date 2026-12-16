@@ -14,7 +14,7 @@
   <circle cx="122" cy="68" r="1.8" fill="#F6DFB5"/>
   <circle cx="64" cy="108" r="2" fill="#F6DFB5"/>
 
-  <!-- Bed frame & headboard -->
+  <!-- Bed frame & headboard (kept like before) -->
   <rect x="136" y="138" width="218" height="96" rx="10" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
   <!-- Pillow -->
   <rect x="150" y="156" width="54" height="28" rx="10" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1.5"/>
@@ -32,10 +32,4 @@
   <!-- Soft sage duvet blanket -->
   <path d="M150 182 L344 182 L344 226 C344 232, 338 236, 332 236 L150 236 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.5"/>
   <path d="M150 182 L344 182 L344 196 L150 196 Z" fill="#BDEDD5" stroke="#6D8A76" stroke-width="1.5"/>
-
-  <!-- Warm bedside table & glowing lamp -->
-  <rect x="48" y="176" width="64" height="60" rx="6" fill="#E6C59E" stroke="#B88E68" stroke-width="1.5"/>
-  <rect x="76" y="152" width="8" height="24" fill="#965E49"/>
-  <path d="M62 152 L98 152 L90 128 L70 128 Z" fill="#F6DFB5" stroke="#D48A29" stroke-width="1.5"/>
-  <circle cx="80" cy="144" r="24" fill="#F6DFB5" fill-opacity="0.22"/>
 </svg>

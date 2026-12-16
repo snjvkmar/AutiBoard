@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="400" height="300" fill="none">
+  <!-- Dimmed calm night room -->
+  <rect width="200" height="150" rx="10" fill="#E9E5DF"/>
+  <rect y="114" width="200" height="36" fill="#DDD4CA"/>
+  <!-- Night window with moon -->
+  <rect x="22" y="20" width="46" height="54" rx="5" fill="#3B4D6B" stroke="#DCC0BA" stroke-width="2"/>
+  <path d="M38 32 C32 34, 30 41, 34 45 C38 49, 44 48, 46 44 C41 45, 37 41, 37 37 C37 35, 38 33, 38 32 Z" fill="#F6DFB5"/>
+  <circle cx="56" cy="36" r="1.8" fill="#F6DFB5"/>
+  <!-- Bed & sleeping child -->
+  <rect x="74" y="70" width="104" height="50" rx="8" fill="#E6C59E" stroke="#B88E68" stroke-width="1.8"/>
+  <rect x="82" y="78" width="28" height="15" rx="5" fill="#FFFFFF" stroke="#DCC0BA" stroke-width="1.2"/>
+  <circle cx="98" cy="84" r="10" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+  <path d="M88 82 C90 74, 105 73, 108 81 C104 77, 93 77, 88 82 Z" fill="#7A5A4A"/>
+  <path d="M93 85 Q95 87 97 85" stroke="#4E382E" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M100 85 Q102 87 104 85" stroke="#4E382E" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M84 93 L172 93 L172 116 L84 116 Z" fill="#8FA695" stroke="#6D8A76" stroke-width="1.6"/>
+  <!-- Parent waving goodnight gently -->
+  <circle cx="48" cy="92" r="10" fill="#F0CBB5" stroke="#965E49" stroke-width="1.5"/>
+  <path d="M36 104 L60 104 L64 124 L32 124 Z" fill="#B87B64" stroke="#965E49" stroke-width="1.5"/>
+  <path d="M58 104 L68 92" stroke="#F0CBB5" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
