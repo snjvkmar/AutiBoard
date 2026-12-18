@@ -58,6 +58,13 @@
   function completed(checkins) {
     return (checkins || []).filter(function (c) { return c.completedAt; }).sort(function (a, b) { return a.completedAt - b.completedAt; });
   }
+  // completed check-ins, then an unfinished one (if any): its answers count as the latest, so
+  // Progress, the spider chart and the home panel move as soon as an answer is saved
+  function withOpen(checkins) {
+    var open = (checkins || []).filter(function (c) { return !c.completedAt && c.answers && Object.keys(c.answers).length; })
+      .sort(function (a, b) { return (a.startedAt || 0) - (b.startedAt || 0); });
+    return completed(checkins).concat(open);
+  }
   function mean(xs) { return xs.length ? xs.reduce(function (a, b) { return a + b; }, 0) / xs.length : null; }
   // average level of the answered questions in a list; "not sure" (null) and unanswered are left out
   // every answer is put on one 0..3 line: parent questions are 1..3 already; skill items with their
@@ -71,7 +78,7 @@
   function dimQuestions(dim) { var q = []; dim.skills.forEach(function (s) { q = q.concat(s.questions); }); return q; }
   // per dimension: the latest completed check-in that covered it, and the one before
   function dimScores(fw, checkins) {
-    var done = completed(checkins);
+    var done = withOpen(checkins);
     return fw.dimensions.map(function (dim) {
       var qs = dimQuestions(dim), hits = [];
       done.forEach(function (c) { var s = scoreOf(c, qs); if (s.answered) hits.push({ c: c, s: s }); });
@@ -86,7 +93,7 @@
   }
   function skillScore(checkin, skill) { return scoreOf(checkin, skill.questions).score; }
   function skillHistory(checkins, skill) {
-    return completed(checkins).map(function (c) { return { at: c.completedAt, score: skillScore(c, skill) }; })
+    return withOpen(checkins).map(function (c) { return { at: c.completedAt || null, score: skillScore(c, skill) }; })
       .filter(function (h) { return h.score !== null; });
   }
   function latestSkill(checkins, skill) { var h = skillHistory(checkins, skill); return h.length ? h[h.length - 1].score : null; }
@@ -179,8 +186,8 @@
     opts = opts || {};
     var w = svg.clientWidth || 320, mini = w < 300;
     var pad = mini ? w * 0.25 : Math.min(120, w * 0.27);
-    var h = opts.dotsOnly ? w * 0.84 : Math.min(w * 0.86, 560);
-    var r = opts.dotsOnly ? w * 0.29 : Math.min(w / 2 - pad, h / 2 - (mini ? 22 : 34)), cx = w / 2, cy = h / 2, n = rows.length;
+    var h = opts.dotsOnly ? w * (opts.big ? 0.9 : 0.84) : Math.min(w * 0.86, 560);
+    var r = opts.dotsOnly ? w * (opts.big ? 0.34 : 0.29) : Math.min(w / 2 - pad, h / 2 - (mini ? 22 : 34)), cx = w / 2, cy = h / 2, n = rows.length;
     svg.setAttribute("viewBox", "0 0 " + w + " " + h); svg.setAttribute("height", h);
     function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r * v / 3, cy + Math.sin(a) * r * v / 3]; }
     function poly(vals) { return vals.map(function (v, i) { return pt(i, v || 0).join(","); }).join(" "); }
@@ -251,7 +258,7 @@
   setTimeout(flush, 3000);
 
   window.Care = {
-    api: api, load: load, dimScores: dimScores, skillHistory: skillHistory, latestSkill: latestSkill, skillScore: skillScore,
+    api: api, load: load, withOpen: withOpen, dimScores: dimScores, skillHistory: skillHistory, latestSkill: latestSkill, skillScore: skillScore,
     word: word, step: step, norm: norm, qMax: qMax, suggest: suggest, candidates: candidates, todayItems: todayItems, actById: actById,
     lastCheckin: lastCheckin, nextCheckin: nextCheckin, completed: completed, practiceCounts: practiceCounts,
     fmtDate: fmtDate, spider: spiderLive, pillarColor: pillarColor, addPractice: addPractice, esc: esc, DAY: DAY,

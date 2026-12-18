@@ -288,6 +288,7 @@
     if (CUR === "family") { showTab(PREV); return; }
     if (CUR === "progress") { showTab("today"); return; }
     if (CUR === "sleep") { if (SLEEP_SETTINGS) SLEEP_SETTINGS(); return; }   // this page's own grown-up settings
+    if (CUR === "everyday" && EVERY_CUR && /^out(:|$)/.test(EVERY_CUR[3] || "")) { showTab("today"); return; }
     if (CUR === "everyday") { everydaySettings(); return; }
     PREV = CUR; SET = "home"; try { sessionStorage.setItem("ab.set", "home"); } catch (e) {}
     renderFamily(); showTab("family");
@@ -320,7 +321,8 @@
     TABS.forEach(function (t) { $("tab-" + t[0]).hidden = t[0] !== name; });
     $("homeCards").hidden = true;   // home now shows the activities and progress directly (homeLayout)
     // on settings and on Progress the gear becomes a close (X)
-    var closes = name === "family" || name === "progress";
+    var outPg = name === "everyday" && EVERY_CUR && /^out(:|$)/.test(EVERY_CUR[3] || "");   // Out & About: a close (X) instead of the gear
+    var closes = name === "family" || name === "progress" || outPg;
     $("gSettings").innerHTML = closes ? CLOSE : GEAR;
     $("gSettings").setAttribute("aria-label", name === "family" ? L("Close settings", "Lukk innstillinger") : closes ? L("Close", "Lukk") : name === "sleep" ? L("Bedtime settings", "Innstillinger for leggetid") : name === "everyday" ? (EVERY_CUR && EVERY_CUR[3] === "w:planner" ? L("Planner settings", "Innstillinger for ukeplanen") : EVERY_CUR && /^r:/.test(EVERY_CUR[3] || "") ? L("Routine settings", "Innstillinger for rutinen") : L("Activity settings", "Innstillinger for aktiviteten")) : L("Settings", "Innstillinger"));
     renderHello();
@@ -384,7 +386,7 @@
       return;
     }
     // no check-in card on home: the Progress card on home says Start / Continue (renderTiles),
-    // and the Progress page has New check-in / Change the plan
+    // and the Progress page has New check-in
   }
   /* activity cards grouped by pillar (the Activities section). keep(dimId) picks the pillars to show.
      Home shows two pillars; the grid icon in the header opens the rest (renderActivities). */
@@ -446,7 +448,7 @@
       });
       var top = el("span", "g-actcard-top", e[3] ? null : e[0]); top.setAttribute("aria-hidden", "true");
       if (e[3]) { var im = el("img"); im.src = "images/home-acts/" + e[3] + ".svg"; im.alt = ""; top.appendChild(im); top.classList.add("pic"); }
-      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : L("Coming soon", "Kommer snart")));
+      var body = el("span", "g-actcard-body"); body.appendChild(el("b", "", L(e[1], e[2]))); body.appendChild(el("span", "g-muted", e[3] === "sleep" ? L("Bedtime routine", "Leggerutine") : e[3] === "daily" ? L("Weekly planner and routines", "Ukeplan og rutiner") : e[3] === "out" ? L("Preview trips before you go", "Forbered turer før dere drar") : L("Coming soon", "Kommer snart")));
       b.appendChild(top); b.appendChild(body); eg.appendChild(b);
     });
     main.appendChild(eg);
@@ -517,6 +519,7 @@
     var sub = CUR === "sleep" || CUR === "everyday";
     var head = sub ? el("div") : $("gTopTitle"); head.textContent = ""; if (!sub) head.hidden = CUR !== "progress";
     head.appendChild(el("h1", "", L("Progress", "Fremgang")));
+    if (!sub) head.appendChild(el("span", "g-top-center", L("Strengths map", "Styrkekart")));   // centred in the header on Progress
     if (!D || !D.care) {
       // the data may have been missed when the page opened (server down for a moment): try again now
       if (window.Care && STARTED && CUR === "progress" && !RELOADING) {
@@ -534,15 +537,18 @@
     if (!D.care.consent) { card(p, L("Progress", "Fremgang"), L("Progress needs check-ins, which a parent turns on from the account page.", "Fremgang krever kartlegging, som en forelder slår på fra kontosiden.")); return; }
     if (!can("seeProgress")) { card(p, L("Progress", "Fremgang"), L("A parent can let you see progress from their account page.", "En forelder kan gi deg tilgang til fremgang fra kontosiden sin.")); return; }
     var rows = Care.dimScores(D.fw, D.care.checkins), last = Care.lastCheckin(D);
-    if (!last) {
+    var openCi = (D.care.checkins || []).filter(function (x) { return !x.completedAt; })[0];
+    var openN = openCi ? Object.keys(openCi.answers || {}).length : 0;
+    if (!last && !openN) {
       var c0 = card(p, L("Progress over time", "Fremgang over tid"), L("After the first check-in, a chart of your child across ten areas shows here, and how it changes from one check-in to the next.",
         "Etter den første kartleggingen vises et diagram over barnet innen ti områder her, og hvordan det endrer seg fra gang til gang."));
       if (can("checkIn")) linkBtn(c0, "checkin", L("Start the check-in", "Start kartleggingen"));
       return;
     }
     var nChecked = rows.filter(function (r) { return r.now !== null; }).length;
-    head.appendChild(el("p", "", L("Last check-in " + Care.fmtDate(last.completedAt) + " · " + nChecked + " of " + rows.length + " pillars checked",
-      "Siste kartlegging " + Care.fmtDate(last.completedAt) + " · " + nChecked + " av " + rows.length + " områder kartlagt")));
+    head.appendChild(el("p", "", (openN ? L("Check-in in progress (" + openN + " answers so far)", "Kartlegging pågår (" + openN + " svar så langt)")
+      : L("Last check-in " + Care.fmtDate(last.completedAt), "Siste kartlegging " + Care.fmtDate(last.completedAt))) + " · " +
+      L(nChecked + " of " + rows.length + " pillars checked", nChecked + " av " + rows.length + " områder kartlagt")));
     var c = el("div", "g-prog"); p.appendChild(c);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "spider");
     var grid = el("div", "g-prog-grid"), chart = el("div", "g-prog-chart");
@@ -553,7 +559,7 @@
     ch.appendChild(cht);
     chart.appendChild(ch);
     chart.appendChild(svg); grid.appendChild(chart); c.appendChild(grid);
-    Care.spider(svg, rows, { dotsOnly: true });
+    Care.spider(svg, rows, { dotsOnly: true, big: true });
     if (!checked) chart.appendChild(el("p", "g-map-empty", L("Your child's strengths shape will appear here as soon as you check your first pillar.",
       "Barnets styrkeprofil vises her så snart du har kartlagt det første området.")));
     var legend = el("ul", "g-legend");
@@ -564,14 +570,31 @@
     });
     chart.appendChild(legend);
     // each area: tap for its skills and their history
-    var list = el("div", "g-dims");
+    var list = el("div", "g-dims g-dims-table");
+    // table header: Pillar · Answered · Progress
+    var th = el("div", "g-dims-head"); th.setAttribute("aria-hidden", "true");
+    th.appendChild(el("span", "", "")); th.appendChild(el("span", "", L("Pillar", "Område")));
+    th.appendChild(el("span", "", L("Answered", "Besvart"))); th.appendChild(el("span", "", L("Progress", "Fremgang")));
+    list.appendChild(th);
+    var ALLCI = Care.withOpen(D.care.checkins);
+    function answeredIn(dim) {   // answers in the latest check-in that has any for this pillar
+      var qs = []; dim.skills.forEach(function (s) { qs = qs.concat(s.questions); });
+      for (var k = ALLCI.length - 1; k >= 0; k--) {
+        var n = qs.filter(function (q) { return q.id in (ALLCI[k].answers || {}); }).length;
+        if (n) return [n, qs.length];
+      }
+      return [0, qs.length];
+    }
     rows.forEach(function (r, i) {
       var det = el("details", "g-dim"), sum = el("summary"), col = Care.pillarColor(i);
       det.style.setProperty("--pc", col);
       var ic = el("span", "g-dim-ic"); ic.setAttribute("aria-hidden", "true"); sum.appendChild(ic);
-      var nm = el("span", "g-dim-name"); nm.appendChild(el("b", "", tx(r.dim.title)));
-      var bar = el("span", "g-dim-bar"), fill = el("span"); fill.style.width = (r.now === null ? 0 : Math.round(r.now / 3 * 100)) + "%";
-      bar.appendChild(fill); nm.appendChild(bar); sum.appendChild(nm);
+      var nm = el("span", "g-dim-name"); nm.appendChild(el("b", "", tx(r.dim.title))); sum.appendChild(nm);
+      var an = answeredIn(r.dim); sum.appendChild(el("span", "g-dim-ans", an[0] + " / " + an[1]));
+      var pct = r.now === null ? 0 : Math.round(r.now / 3 * 100);
+      var pc = el("span", "g-dim-prog");
+      var bar = el("span", "g-dim-bar"), fill = el("span"); fill.style.width = pct + "%";
+      bar.appendChild(fill); pc.appendChild(bar); pc.appendChild(el("span", "g-dim-pct", r.now === null ? "–" : pct + "%")); sum.appendChild(pc);
       var w = Care.word(r.now); if (r.prev !== null && Care.step(r.prev) !== Care.step(r.now)) w = Care.word(r.prev) + " → " + w;
       sum.appendChild(el("span", "g-muted", w));
       if (can("checkIn")) {   // arrow: straight to this pillar's questions
@@ -593,6 +616,17 @@
       det.appendChild(ul);
       list.appendChild(det);
     });
+    // when the answers behind this page last changed (the newest answer, or the last check-in finished)
+    var upd = 0, ts = ""; (D.care.checkins || []).forEach(function (c) { upd = Math.max(upd, c.updatedAt || 0, c.completedAt || 0); });
+    if (upd) {
+      var when = new Date(upd), loc = window.LANG === "no" ? "nb-NO" : "en-GB";
+      try { ts = when.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" }) + ", " + when.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" }); } catch (e) { ts = when.toString(); }
+    }
+    var updP = el("p", "g-dims-upd");
+    if (ts) updP.appendChild(el("span", "", L("Last updated " + ts, "Sist oppdatert " + ts)));
+    // Update now: continues the open check-in, or starts a new one (checkin.html decides)
+    if (can("checkIn")) { var upA = el("a", "g-dims-upd-go", L("Update now", "Oppdater nå")); upA.href = "checkin?go=1"; updP.appendChild(upA); }
+    if (updP.childNodes.length) list.appendChild(updP);
     grid.appendChild(list);
     // the plan and practice since the last check-in
     if (D.care.plan) {
@@ -600,17 +634,13 @@
       var ul2 = el("ul", "g-skills");
       D.care.plan.focus.forEach(function (f) {
         var sk = D.skills[f.skill]; if (!sk) return;
-        var n = Care.practiceCounts(D, f.skill, last.completedAt);
+        var n = Care.practiceCounts(D, f.skill, last ? last.completedAt : 0);
         var li = el("li"); li.appendChild(el("span", "", tx(sk.skill.title)));
         li.appendChild(el("span", "g-muted", L("alone " + n.alone + " · with help " + n.help + " · not today " + n["not-today"], "selv " + n.alone + " · med hjelp " + n.help + " · ikke i dag " + n["not-today"])));
         ul2.appendChild(li);
       });
       cp.appendChild(ul2);
     }
-    var row = el("div", "g-row g-prog-foot");
-    if (can("checkIn")) { linkBtn(row, "checkin", L("New check-in", "Ny kartlegging"), true); linkBtn(row, "checkin?view=plan", L("Change the plan", "Endre planen"), true); }
-    linkBtn(row, "summary", L("Summary for a meeting", "Sammendrag til et møte"), true);
-    p.appendChild(row);
   }
 
   function renderActivities() {
@@ -888,6 +918,8 @@
     if (/^r:/.test(EVERY_CUR[3] || "")) { EVERY_API = renderRoutine(p, EVERY_CUR[3].slice(2), renderEveryday); return EVERY_API; }
     if (EVERY_CUR[3] === "w:planner") { renderWeek(p); return; }
     if (EVERY_CUR[3] === "daily") { renderRoutineCards(p); return; }
+    if (EVERY_CUR[3] === "out") { renderOutWelcome(p); return; }
+    if (EVERY_CUR[3] === "out:places") { renderOutPlaces(p); return; }
     var box = el("div", "g-every");
     if (EVERY_CUR[3]) { var im = el("img"); im.src = "images/home-acts/" + EVERY_CUR[3] + ".svg"; im.alt = ""; box.appendChild(im); }
     else box.appendChild(el("span", "g-every-ic", EVERY_CUR[0]));
@@ -1129,24 +1161,195 @@
     x.focus();
   }
 
-  // Daily activity/routines: the child's routines as cards, then the weekly planner
+  /* Daily activity/routines landing page.
+     First visit: a short welcome that explains picture strips with an example, the weekly planner ready to use,
+     and example routines a parent adds with one tap. Added routines move up into "Your routines".
+     Which routines are added is kept on this device (ab.myRoutines); a routine already used counts as added. */
+  var ROUTINE_EXAMPLES = [
+    ["morning", "🌅", "Morning routine", "Morgenrutine", "Every school day, from waking up to leaving the house", "Hver skoledag, fra du våkner til du går ut døra"],
+    ["home", "🏠", "Getting home from school", "Hjem fra skolen", "Every school day, from the front door to play time", "Hver skoledag, fra ytterdøra til lekestund"]];
+  function myRoutines() {
+    var a = null; try { a = JSON.parse(localStorage.getItem("ab.myRoutines")); } catch (x) {}
+    if (Array.isArray(a)) return a;
+    // families who used a routine before this page existed keep it
+    return ROUTINE_EXAMPLES.filter(function (r) { return localStorage.getItem(ROUTINES[r[0]].doneKey) || localStorage.getItem(ROUTINES[r[0]].setKey); }).map(function (r) { return r[0]; });
+  }
+  function saveMyRoutines(a) { try { localStorage.setItem("ab.myRoutines", JSON.stringify(a)); } catch (x) {} }
+  function routineStrip(steps, n) {
+    var s = el("div", "g-strip"); s.setAttribute("aria-hidden", "true");
+    steps.slice(0, n).forEach(function (st, i) {
+      if (i) s.appendChild(el("span", "g-strip-arrow", "›"));
+      if (i === n - 1 && steps.length > n) { s.appendChild(el("span", "g-strip-more", "+" + (steps.length - i))); return; }
+      var c = el("span", "g-strip-step"); c.appendChild(el("span", "g-strip-pic", st[2])); c.appendChild(el("span", "g-strip-word", L(st[0], st[1]))); s.appendChild(c);
+    });
+    return s;
+  }
   function renderRoutineCards(p) {
-    var box = el("div", "g-routine-cards");
-    [["🌅", "Morning routine", "Morgenrutine", "r:morning", ROUTINES.morning.steps.length],
-     ["🏠", "Getting home from school", "Hjem fra skolen", "r:home", ROUTINES.home.steps.length],
-     ["🗓️", "Weekly planner", "Ukeplan", "w:planner", 0]].forEach(function (r) {
+    var mine = myRoutines(), first = !mine.length, parent = EVERY_CUR;
+    function open(r) {
+      openEveryday([r[0], r[1], r[2], r[3], parent]);
+      setTimeout(function () { if (EVERY_API && EVERY_API.go) EVERY_API.go(0, true); }, 30);
+    }
+    function openCard(r, sub, badge) {
       var b = el("button", "g-routine-card"); b.type = "button";
       var ic = el("span", "g-routine-ic", r[0]); ic.setAttribute("aria-hidden", "true"); b.appendChild(ic);
-      var tx = el("span"); tx.appendChild(el("b", "", L(r[1], r[2]))); tx.appendChild(el("span", "g-muted", r[4] ? r[4] + L(" picture steps", " bildesteg") : L("Plan the week, day by day", "Planlegg uken, dag for dag"))); b.appendChild(tx);
+      var tx = el("span"); var t = el("b", "", L(r[1], r[2])); tx.appendChild(t);
+      if (badge) t.appendChild(el("span", "g-routine-badge", badge));
+      tx.appendChild(el("span", "g-muted", sub)); b.appendChild(tx);
       var go = el("span", "g-routine-go", "›"); go.setAttribute("aria-hidden", "true"); b.appendChild(go);
-      var parent = EVERY_CUR;
-      b.addEventListener("click", function () {
-        openEveryday([r[0], r[1], r[2], r[3], parent]);
-        setTimeout(function () { if (EVERY_API && EVERY_API.go) EVERY_API.go(0, true); }, 30);
-      });
-      box.appendChild(b);
+      b.addEventListener("click", function () { open(r); });
+      return b;
+    }
+    var planner = ["🗓️", "Weekly planner", "Ukeplan", "w:planner"];
+
+    if (first) {
+      var w = el("section", "g-routine-intro");
+      w.appendChild(el("h2", "", L("Picture strips for your child's day", "Bildestriper for barnets dag")));
+      w.appendChild(el("p", "", L("A picture strip shows the steps of a routine one picture at a time, so your child can see what comes next. Make strips for things you do every day, like the morning, and plan the whole week in the weekly planner.",
+        "En bildestripe viser stegene i en rutine, ett bilde om gangen, så barnet ser hva som kommer etterpå. Lag striper for ting dere gjør hver dag, som morgenen, og planlegg hele uka i ukeplanen.")));
+      var ex = el("div", "g-routine-example");
+      ex.appendChild(el("span", "g-routine-example-label", L("For example, a morning strip:", "For eksempel en morgenstripe:")));
+      ex.appendChild(routineStrip(ROUTINES.morning.steps, 6));
+      w.appendChild(ex);
+      var how = el("ol", "g-routine-how");
+      [["Pick an example below, or start with the weekly planner.", "Velg et eksempel under, eller begynn med ukeplanen."],
+       ["Change the steps so they fit your child, using the gear.", "Endre stegene så de passer barnet, med tannhjulet."],
+       ["Open it with your child and tap \"I did it!\" after each step.", "Åpne den sammen med barnet og trykk «Jeg klarte det!» etter hvert steg."]].forEach(function (h) { how.appendChild(el("li", "", L(h[0], h[1]))); });
+      w.appendChild(how);
+      p.appendChild(w);
+    }
+
+    // ready to use: the weekly planner, plus any routines the family added
+    p.appendChild(el("h3", "g-routine-h", first ? L("Ready to use", "Klar til bruk") : L("Your routines", "Rutinene dine")));
+    var box = el("div", "g-routine-cards");
+    box.appendChild(openCard(planner, L("Plan the week, day by day", "Planlegg uka, dag for dag"), first ? L("Ready", "Klar") : null));
+    ROUTINE_EXAMPLES.forEach(function (e) {
+      if (mine.indexOf(e[0]) < 0) return;
+      box.appendChild(openCard([e[1], e[2], e[3], "r:" + e[0]], ROUTINES[e[0]].steps.length + L(" picture steps", " bildesteg")));
     });
     p.appendChild(box);
+
+    // examples not added yet
+    var left = ROUTINE_EXAMPLES.filter(function (e) { return mine.indexOf(e[0]) < 0; });
+    if (!left.length) return;
+    p.appendChild(el("h3", "g-routine-h", first ? L("Start from an example", "Begynn med et eksempel") : L("Add another routine", "Legg til en rutine til")));
+    p.appendChild(el("p", "g-muted g-routine-sub", L("Add one, then change the steps to fit your child.", "Legg til en, og endre stegene så de passer barnet.")));
+    var exs = el("div", "g-routine-cards");
+    left.forEach(function (e) {
+      var c = el("div", "g-routine-excard");
+      var hd = el("div", "g-routine-exhead");
+      var ic = el("span", "g-routine-ic", e[1]); ic.setAttribute("aria-hidden", "true"); hd.appendChild(ic);
+      var tx = el("span"); tx.appendChild(el("b", "", L(e[2], e[3]))); tx.appendChild(el("span", "g-muted", L(e[4], e[5]))); hd.appendChild(tx);
+      c.appendChild(hd);
+      c.appendChild(routineStrip(ROUTINES[e[0]].steps, 4));
+      var add = el("button", "g-btn small", L("+ Add", "+ Legg til")); add.type = "button";
+      add.setAttribute("aria-label", L("Add " + e[2], "Legg til " + e[3].toLowerCase()));
+      add.addEventListener("click", function () {
+        var m = myRoutines(); if (m.indexOf(e[0]) < 0) m.push(e[0]); saveMyRoutines(m);
+        renderEveryday();
+        var nb = $("tab-everyday").querySelectorAll(".g-routine-card"); if (nb.length) nb[nb.length - 1].focus();
+      });
+      c.appendChild(add);
+      exs.appendChild(c);
+    });
+    p.appendChild(exs);
+  }
+  /* Out & About / Community Trips: first page (welcome), from Ashlesha's mockup.
+     A short welcome and the button to add the first trip.
+     The trip templates and the trip builder come next; for now the chips and the button say so. */
+  var OUT_ICONS = {
+    arrow: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  };
+  function renderOutWelcome(p) {
+    var w = el("div", "g-out");
+    var hero = el("section", "g-out-hero");
+    var pic = el("img", "g-out-pic"); pic.src = "images/home-acts/out.svg"; pic.alt = ""; hero.appendChild(pic);
+    var ht = el("div", "g-out-hero-tx");
+    ht.appendChild(el("p", "g-out-eyebrow", L("Your Out & About Library", "Ditt bibliotek for turer")));
+    ht.appendChild(el("h2", "g-out-title", L("Build a personal library of everyday trips", "Lag ditt eget bibliotek med hverdagsturer")));
+    ht.appendChild(el("p", "g-out-lead", L("Save the places your family visits most\u2014especially spots with waiting, bright lights, loud sounds, or tough transitions.",
+      "Lagre stedene familien besøker oftest, særlig steder med venting, sterkt lys, høye lyder eller vanskelige overganger.")));
+    hero.appendChild(ht); w.appendChild(hero);
+
+    var foot = el("div", "g-out-foot");
+    var add = el("button", "g-btn g-out-add"); add.type = "button";
+    add.appendChild(el("span", "", L("Add your first trip", "Legg til din første tur")));
+    var ar = el("span", "g-out-arrow"); ar.innerHTML = OUT_ICONS.arrow; ar.setAttribute("aria-hidden", "true"); add.appendChild(ar);
+    add.addEventListener("click", openOutPlaces);
+    foot.appendChild(add);
+    w.appendChild(foot);
+    p.appendChild(w);
+  }
+  /* Out & About: "Which places do you visit most?" (opened by "Add your first trip"), from Ashlesha's mockup.
+     Tap a place to add it to the family's library; picks save at once on this device (ab.outPlaces). No back arrow, only the close (X).
+     The trip library itself comes next. */
+  var OUT_CATS = [["all", "All places", "Alle steder"], ["med", "Medical & Care", "Helse og omsorg"], ["errand", "Errands & Food", "Ærender og mat"],
+    ["play", "Play & Social", "Lek og sosialt"], ["travel", "Travel & Commuting", "Reise og transport"]];
+  var OUT_PLACES = [["doctor", "med", "Doctor / Clinic", "Lege / legekontor"], ["dentist", "med", "Dentist", "Tannlege"], ["haircut", "med", "Haircuts", "Frisør"], ["pharmacy", "med", "Pharmacy", "Apotek"],
+    ["grocery", "errand", "Grocery store", "Matbutikk"], ["restaurant", "errand", "Restaurants & Cafés", "Restauranter og kafeer"], ["carwash", "errand", "Car wash & Gas", "Bilvask og bensinstasjon"], ["post", "errand", "Post office / Bank", "Post / bank"],
+    ["playground", "play", "Playgrounds", "Lekeplasser"], ["library", "play", "Public library", "Bibliotek"], ["pool", "play", "Pool / Play center", "Svømmehall / lekeland"], ["relatives", "play", "Relatives' homes", "Hjemme hos familie"],
+    ["party", "play", "Birthday parties", "Bursdager"], ["bus", "travel", "Bus & Train", "Buss og tog"], ["car", "travel", "Car rides", "Biltur"], ["school", "travel", "School drop-off", "Levering på skolen"]];
+  var OUT_KEY = "ab.outPlaces", OUT_CAT = "all";
+  function outPlaces() { var a = null; try { a = JSON.parse(localStorage.getItem(OUT_KEY)); } catch (x) {} return Array.isArray(a) ? a : []; }
+  function openOutPlaces() {
+    openEveryday(["🚌", "Out & About / Community Trips", "Ute og på tur", "out:places", EVERY_CUR]);
+  }
+  function renderOutPlaces(p) {
+    var w = el("div", "g-places");
+    w.appendChild(el("h2", "g-places-title", L("Which places do you visit most?", "Hvilke steder besøker dere oftest?")));
+    w.appendChild(el("p", "g-places-lead", L("Tap any place to add it to your personal visual preview library.", "Trykk på et sted for å legge det til i ditt eget bibliotek med bildeforberedelser.")));
+    var tabs = el("div", "g-places-tabs"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", L("Show places", "Vis steder"));
+    var grid = el("div", "g-places-grid");
+    var count = el("p", "g-places-count"); count.setAttribute("aria-live", "polite");
+    var go = el("button", "g-btn g-out-add"); go.type = "button";
+    var note = el("p", "g-out-note g-muted"); note.setAttribute("role", "status");
+    function sync() {
+      var n = outPlaces().length;
+      count.textContent = n === 1 ? L("1 place selected", "1 sted valgt") : L(n + " places selected", n + " steder valgt");
+      go.disabled = !n;
+    }
+    function draw() {
+      grid.textContent = "";
+      var mine = outPlaces();
+      OUT_PLACES.forEach(function (pl) {
+        if (OUT_CAT !== "all" && pl[1] !== OUT_CAT) return;
+        var on = mine.indexOf(pl[0]) >= 0;
+        var b = el("button", "g-place" + (on ? " on" : "")); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
+        var chk = el("span", "g-place-check"); chk.setAttribute("aria-hidden", "true");
+        chk.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>';
+        b.appendChild(chk);
+        var im = el("img", "g-place-pic"); im.src = "images/places/" + pl[0] + ".svg"; im.alt = ""; b.appendChild(im);
+        b.appendChild(el("span", "g-place-name", L(pl[2], pl[3])));
+        b.addEventListener("click", function () {
+          var m = outPlaces(), i = m.indexOf(pl[0]);
+          if (i >= 0) m.splice(i, 1); else m.push(pl[0]);
+          try { localStorage.setItem(OUT_KEY, JSON.stringify(m)); } catch (x) {}
+          var now = i < 0; b.classList.toggle("on", now); b.setAttribute("aria-pressed", now ? "true" : "false");
+          note.textContent = ""; sync();
+        });
+        grid.appendChild(b);
+      });
+    }
+    OUT_CATS.forEach(function (c) {
+      var t = el("button", "g-places-tab" + (OUT_CAT === c[0] ? " on" : ""), L(c[1], c[2])); t.type = "button";
+      t.setAttribute("aria-pressed", OUT_CAT === c[0] ? "true" : "false");
+      t.addEventListener("click", function () {
+        OUT_CAT = c[0];
+        [].forEach.call(tabs.children, function (x) { var on = x === t; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+        draw();
+      });
+      tabs.appendChild(t);
+    });
+    w.appendChild(tabs); w.appendChild(grid);
+    var foot = el("div", "g-places-foot");
+    foot.appendChild(count);
+    go.appendChild(el("span", "", L("Open my trip library", "Åpne turbiblioteket")));
+    var ar = el("span", "g-out-arrow"); ar.innerHTML = OUT_ICONS.arrow; ar.setAttribute("aria-hidden", "true"); go.appendChild(ar);
+    go.addEventListener("click", function () { note.textContent = L("Your trip library is coming next. It will open here.", "Turbiblioteket kommer snart. Det åpnes her."); });
+    foot.appendChild(go);
+    w.appendChild(foot); w.appendChild(note);
+    draw(); sync();
+    p.appendChild(w);
   }
   var EVERY_API = null;
   function everydaySettings() {
@@ -1372,13 +1575,18 @@
     $("gPage").textContent = CUR === "today" ? "" : t[1];
     $("gHello").hidden = true;                          // no "Grown-up home · name" line (removed on request)
     var sub = CUR === "sleep" || CUR === "everyday";   // activity pages: back arrow, own title, gear
-    if (sub) { var tt = $("gTopTitle"); tt.textContent = ""; tt.appendChild(el("h1", "", CUR === "sleep" ? L("Sleep & Bedtime Wind-Down", "Søvn og leggetid") : everydayName())); }
+    if (sub) {
+      var tt = $("gTopTitle"); tt.textContent = "";
+      // Out & About shows no title in the header (on request); it stays for screen readers
+      var noTitle = CUR === "everyday" && EVERY_CUR && /^out(:|$)/.test(EVERY_CUR[3] || "");
+      tt.appendChild(el("h1", noTitle ? "g-sr" : "", CUR === "sleep" ? L("Sleep & Bedtime Wind-Down", "Søvn og leggetid") : everydayName()));
+    }
     if ($("gTopTitle")) $("gTopTitle").hidden = (CUR !== "progress" && !sub) || !$("gTopTitle").firstChild;
     document.querySelector("#grown .g-head").hidden = CUR === "today" || CUR === "family" || CUR === "progress" || sub;
     $("grown").classList.toggle("g-wide", CUR === "family" || CUR === "today" || CUR === "progress");
     $("grown").classList.toggle("g-full", CUR === "progress" || CUR === "today" || CUR === "activities" || sub);
     $("gActs").classList.toggle("on", CUR === "activities");
-    $("gBack").hidden = CUR !== "progress" && !sub;
+    $("gBack").hidden = (CUR !== "progress" && !sub) || (CUR === "everyday" && EVERY_CUR && /^out(:|$)/.test(EVERY_CUR[3] || ""));   // Out & About pages: close only
     $("gGreet").hidden = CUR !== "today"; $("gHome").classList.toggle("g-brand-off", CUR === "today");
     if (CUR === "today") renderGreet();
     $("grown").classList.toggle("g-on-progress", CUR === "progress" || sub);   // sub-page header style

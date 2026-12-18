@@ -383,7 +383,7 @@ async function getCare(env, ctx) {
   ];
   if (ctx.seeHealth) q.push(
     env.DB.prepare("SELECT id, framework_version, dims, started_at, completed_at FROM checkins WHERE family_id = ? ORDER BY started_at").bind(fam),
-    env.DB.prepare("SELECT a.checkin_id, a.question_id, a.level FROM checkin_answers a JOIN checkins c ON c.id = a.checkin_id WHERE c.family_id = ?").bind(fam));
+    env.DB.prepare("SELECT a.checkin_id, a.question_id, a.level, a.answered_at FROM checkin_answers a JOIN checkins c ON c.id = a.checkin_id WHERE c.family_id = ?").bind(fam));
   const [pl, pr, ch, an] = await env.DB.batch(q);
   const p = pl.results[0];
   if (p) out.plan = { focus: parseJ(p.focus, []), checkinId: p.checkin_id, createdAt: p.created_at, reviewAt: p.review_at };
@@ -391,7 +391,11 @@ async function getCare(env, ctx) {
   if (ch) {
     const byId = {};
     out.checkins = ch.results.map((c) => (byId[c.id] = { id: c.id, version: c.framework_version, dims: parseJ(c.dims, []), startedAt: c.started_at, completedAt: c.completed_at, answers: {} }));
-    for (const a of an.results) if (byId[a.checkin_id]) byId[a.checkin_id].answers[a.question_id] = a.level;
+    for (const a of an.results) if (byId[a.checkin_id]) {
+      const c = byId[a.checkin_id];
+      c.answers[a.question_id] = a.level;
+      if (a.answered_at && (!c.updatedAt || a.answered_at > c.updatedAt)) c.updatedAt = a.answered_at;   // last answer saved
+    }
   }
   return out;
 }
